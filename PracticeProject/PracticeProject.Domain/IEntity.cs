@@ -1,7 +1,6 @@
-﻿namespace PracticeProject.Domain
+﻿namespace PracticeProject.Domain;
+
+public interface IEntity
 {
-    public interface IEntity
-    {
-        int Id { get; set; }
-    }
+    int Id { get; set; }
 }

@@ -1,9 +1,8 @@
 ﻿using PracticeProject.Domain.BaseInfo.Logs;
 
-namespace PracticeProject.Application.BaseInfos
+namespace PracticeProject.Application.BaseInfos;
+
+public interface ILogDataAccess
 {
-    public interface ILogDataAccess
-    {
-        void Create(Log log);
-    }
+    void Create(Log log);
 }

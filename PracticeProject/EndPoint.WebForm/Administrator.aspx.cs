@@ -6,17 +6,14 @@ using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
 using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
-using PracticeProject.Domain.BaseInfo.Exceptions;
+using PracticeProject.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
 
 public partial class Administrator : AdminBasePage
 {
     public IDeleteUser DeleteUser { get; set; }
-    public ISearchUsers SearchUsers { get; set; }
-    public ISearchPersons SearchPersons { get; set; }
     public IGetUsersPage GetUsersPage { get; set; }
-
     private int CurrentPage
     {
         get => ViewState["CurrentPage"] is null ? 1 : (int)ViewState["CurrentPage"];

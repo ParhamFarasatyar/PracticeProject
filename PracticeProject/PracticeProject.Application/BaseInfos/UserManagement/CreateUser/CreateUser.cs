@@ -1,8 +1,8 @@
 ﻿using System.Data;
 using PracticeProject.Application.BaseInfos.Security;
-using PracticeProject.Domain.BaseInfo.Exceptions;
-using PracticeProject.Domain.BaseInfos.Persons;
-using PracticeProject.Domain.BaseInfos.Users;
+using PracticeProject.Domain.BaseInfo.Persons;
+using PracticeProject.Domain.BaseInfo.Users;
+using PracticeProject.Domain.Exceptions;
 
 namespace PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 

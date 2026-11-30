@@ -6,5 +6,8 @@ namespace PracticeProject.Persistence.DataAccess.BaseInfos.LogManagement;
 
 public class LogDataAccess(IDb db) : ILogDataAccess
 {
-    public void Create(Log log) => db.Add(log);
+    public void Create(Log log)
+    {
+        db.Add(log);
+    }
 }

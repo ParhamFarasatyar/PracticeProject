@@ -1,23 +1,19 @@
 ﻿using System.Data.Entity;
 using System.Linq;
 using PracticeProject.Application;
-using PracticeProject.Domain.BaseInfos.Persons;
-using PracticeProject.Domain.BaseInfos.Users;
+using PracticeProject.Domain.BaseInfo.Persons;
+using PracticeProject.Domain.BaseInfo.Users;
 using PracticeProject.Persistence.EntityConfigurations.Logs;
 using PracticeProject.Persistence.EntityConfigurations.Persons;
 using PracticeProject.Persistence.EntityConfigurations.Users;
 
 namespace PracticeProject.Persistence.Contexts;
 
-public class DataBaseContext : DbContext, IDb
+public class DataBaseContext() : DbContext("name=PracticeProject"), IDb
 {
-    public DataBaseContext() : base("name=PracticeProject")
-    {
-    }
-
     public DbSet<User> Users { get; set; }
 
-    public DbSet<Person> People { get; set; }
+    public DbSet<Person> Persons { get; set; }
 
     IQueryable<TEntity> IDb.Query<TEntity>()
     {
@@ -57,7 +53,7 @@ public class DataBaseContext : DbContext, IDb
 
     void IDb.Update<TEntity>(TEntity entity)
     {
-        base.Entry(entity).State = EntityState.Modified;
+        Entry(entity).State = EntityState.Modified;
     }
 
     protected override void OnModelCreating(DbModelBuilder modelBuilder)

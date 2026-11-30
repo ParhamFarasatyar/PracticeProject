@@ -1,6 +1,6 @@
 ﻿using System.Linq;
-using PracticeProject.Domain.BaseInfos.Persons;
-using PracticeProject.Domain.BaseInfos.Users;
+using PracticeProject.Domain.BaseInfo.Persons;
+using PracticeProject.Domain.BaseInfo.Users;
 
 namespace PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
 

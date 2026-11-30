@@ -1,8 +1,7 @@
-﻿namespace PracticeProject.Domain.BaseInfos.Persons
+﻿namespace PracticeProject.Domain.BaseInfo.Persons;
+
+public enum Gender
 {
-    public enum Gender
-    {
-        Male,
-        Female
-    }
+    Male,
+    Female
 }

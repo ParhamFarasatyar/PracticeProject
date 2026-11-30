@@ -3,9 +3,9 @@ using System.Drawing;
 using EndPoint.WebForm.Extensions;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUserById;
 using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
-using PracticeProject.Domain.BaseInfo.Exceptions;
-using PracticeProject.Domain.BaseInfos.Persons;
-using PracticeProject.Domain.BaseInfos.Users;
+using PracticeProject.Domain.BaseInfo.Persons;
+using PracticeProject.Domain.BaseInfo.Users;
+using PracticeProject.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
 
@@ -13,7 +13,7 @@ public partial class EditUser : AdminBasePage
 {
     public IGetUserById GetUserById { get; set; }
     public IUpdateUser UpdateUser { get; set; }
-    private int _userId => Request.QueryString.GetId();
+    private int UserId => Request.QueryString.GetId();
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -21,7 +21,7 @@ public partial class EditUser : AdminBasePage
             return;
         try
         {
-            var user = GetUserById.Execute(_userId);
+            var user = GetUserById.Execute(UserId);
 
             tboxFirstName.Text = user.Person.FirstName;
             tboxLastName.Text = user.Person.LastName;
@@ -49,7 +49,7 @@ public partial class EditUser : AdminBasePage
         {
             var request = new IUpdateUser.Request
             {
-                Id = _userId,
+                Id = UserId,
                 FirstName = string.IsNullOrWhiteSpace(tboxFirstName.Text) ? null : tboxFirstName.Text.Trim(),
                 LastName = string.IsNullOrWhiteSpace(tboxLastName.Text) ? null : tboxLastName.Text.Trim(),
                 Age = string.IsNullOrWhiteSpace(tboxAge.Text) ? null : Convert.ToInt32(tboxAge.Text),

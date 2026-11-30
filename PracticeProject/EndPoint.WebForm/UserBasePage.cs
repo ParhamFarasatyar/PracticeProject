@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Web.UI;
-using PracticeProject.Domain.BaseInfos.Users;
+using PracticeProject.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm;
 

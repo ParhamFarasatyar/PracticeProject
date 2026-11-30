@@ -1,22 +1,15 @@
 ﻿using System.Linq;
 using PracticeProject.Application;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
-using PracticeProject.Domain.BaseInfos.Persons;
+using PracticeProject.Domain.BaseInfo.Persons;
 
-namespace PracticeProject.Persistence.DataAccess.BaseInfos.Security.BaseInfos.PersonManagement;
+namespace PracticeProject.Persistence.DataAccess.BaseInfos.PersonManagement;
 
-public class SearchPersons : ISearchPersons
+public class SearchPersons(IDb db) : ISearchPersons
 {
-    private readonly IDb _db;
-
-    public SearchPersons(IDb db)
-    {
-        _db = db;
-    }
-
     public IQueryable<Person> Respond(ISearchPersons.Request request = null)
     {
-        return Respond(request, _db.Query<Person>());
+        return Respond(request, db.Query<Person>());
     }
 
     private IQueryable<Person> Respond(ISearchPersons.Request request, IQueryable<Person> items)

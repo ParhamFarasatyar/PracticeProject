@@ -2,7 +2,7 @@
 using PracticeProject.Application;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
-using PracticeProject.Domain.BaseInfos.Users;
+using PracticeProject.Domain.BaseInfo.Users;
 
 namespace PracticeProject.Persistence.DataAccess.BaseInfos.UserManagement;
 

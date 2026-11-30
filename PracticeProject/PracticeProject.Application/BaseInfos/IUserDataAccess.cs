@@ -1,4 +1,4 @@
-﻿using PracticeProject.Domain.BaseInfos.Users;
+﻿using PracticeProject.Domain.BaseInfo.Users;
 
 namespace PracticeProject.Application.BaseInfos;
 

@@ -15,12 +15,11 @@ using PracticeProject.Persistence.Contexts;
 using PracticeProject.Persistence.DataAccess.BaseInfos.LogManagement;
 using PracticeProject.Persistence.DataAccess.BaseInfos.PersonManagement;
 using PracticeProject.Persistence.DataAccess.BaseInfos.Security;
-using PracticeProject.Persistence.DataAccess.BaseInfos.Security.BaseInfos.PersonManagement;
 using PracticeProject.Persistence.DataAccess.BaseInfos.UserManagement;
 
-namespace EndPoint.WebForm.App_Start;
+namespace EndPoint.WebForm;
 
-public class AutofacConfig
+public static class AutofacConfig
 {
     public static IContainer BuildContainer()
     {

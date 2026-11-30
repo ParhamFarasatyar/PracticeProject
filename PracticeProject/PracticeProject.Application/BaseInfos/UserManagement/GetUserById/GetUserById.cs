@@ -1,5 +1,5 @@
-﻿using PracticeProject.Domain.BaseInfo.Exceptions;
-using PracticeProject.Domain.BaseInfos.Users;
+﻿using PracticeProject.Domain.BaseInfo.Users;
+using PracticeProject.Domain.Exceptions;
 
 namespace PracticeProject.Application.BaseInfos.UserManagement.GetUserById;
 

@@ -1,8 +1,8 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Web;
 using Autofac;
 using Autofac.Integration.Web;
-using EndPoint.WebForm.App_Start;
 using PracticeProject.Application.BaseInfos.LogManagement;
 
 namespace EndPoint.WebForm;
@@ -46,7 +46,8 @@ public class Global : HttpApplication, IContainerProviderAccessor
 
             int? userId = null;
 
-            if (context.Session?["UserId"] is not null && int.TryParse(context.Session["UserId"].ToString(), out int id))
+            if (context.Session?["UserId"] is not null &&
+                int.TryParse(context.Session["UserId"].ToString(), out var id))
                 userId = id;
 
             createLog.Execute(new ICreateLog.Request
@@ -63,7 +64,7 @@ public class Global : HttpApplication, IContainerProviderAccessor
         }
         catch (Exception logException)
         {
-            System.Diagnostics.Trace.TraceError($"Failed to save application log: {logException}");
+            Trace.TraceError($"Failed to save application log: {logException}");
         }
     }
 

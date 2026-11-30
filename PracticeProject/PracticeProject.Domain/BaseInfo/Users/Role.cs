@@ -1,8 +1,7 @@
-﻿namespace PracticeProject.Domain.BaseInfos.Users
+﻿namespace PracticeProject.Domain.BaseInfo.Users;
+
+public enum Role
 {
-    public enum Role
-    {
-        Admin,
-        User
-    }
+    Admin,
+    User
 }

@@ -2,8 +2,8 @@
 using System.Drawing;
 using System.Web.UI;
 using PracticeProject.Application.BaseInfos.UserManagement.LoginUser;
-using PracticeProject.Domain.BaseInfo.Exceptions;
-using PracticeProject.Domain.BaseInfos.Users;
+using PracticeProject.Domain.BaseInfo.Users;
+using PracticeProject.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
 

@@ -4,15 +4,8 @@ using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
 
 namespace PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
 
-public class GetUsersPage : IGetUsersPage
+public class GetUsersPage(ISearchUsers searchUsers) : IGetUsersPage
 {
-    private readonly ISearchUsers _searchUsers;
-
-    public GetUsersPage(ISearchUsers searchUsers)
-    {
-        _searchUsers = searchUsers;
-    }
-
     public IGetUsersPage.Response Respond(IGetUsersPage.Request request)
     {
         if (request is null)
@@ -21,7 +14,7 @@ public class GetUsersPage : IGetUsersPage
         var pageSize = 5;
         var pageNumber = Math.Max(1, request.PageNumber);
 
-        var items = _searchUsers.Respond(request.SearchRequest);
+        var items = searchUsers.Respond(request.SearchRequest);
 
         var totalCount = items.Count();
 
