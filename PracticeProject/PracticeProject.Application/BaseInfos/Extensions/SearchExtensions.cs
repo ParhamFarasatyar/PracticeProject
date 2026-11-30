@@ -5,7 +5,7 @@ namespace PracticeProject.Application.BaseInfos.Extensions;
 
 public static class SearchExtensions
 {
-    public static IQueryable<TEntity> FilterById<TEntity>(this IQueryable<TEntity> items, int? id) where TEntity : IEntity
+    public static IQueryable<TEntity> FilterById<TEntity>(this IQueryable<TEntity> items, int? id) where TEntity : class, IEntity
     {
         if (!id.HasValue)
             return items;
