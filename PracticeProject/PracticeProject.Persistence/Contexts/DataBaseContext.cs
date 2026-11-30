@@ -3,6 +3,7 @@ using System.Linq;
 using PracticeProject.Application;
 using PracticeProject.Domain.BaseInfos.Persons;
 using PracticeProject.Domain.BaseInfos.Users;
+using PracticeProject.Persistence.EntityConfigurations.Logs;
 using PracticeProject.Persistence.EntityConfigurations.Persons;
 using PracticeProject.Persistence.EntityConfigurations.Users;
 
@@ -63,6 +64,7 @@ public class DataBaseContext : DbContext, IDb
     {
         modelBuilder.Configurations.Add(new UserConfiguration());
         modelBuilder.Configurations.Add(new PersonConfiguration());
+        modelBuilder.Configurations.Add(new LogConfiguration());
 
         base.OnModelCreating(modelBuilder);
     }
