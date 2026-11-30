@@ -6,11 +6,6 @@ namespace PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
 
 public static class SearchUsersExtensions
 {
-    public static IQueryable<User> FilterById(this IQueryable<User> items, int? id)
-    {
-        return items.Where(r => r.Id == id);
-    }
-
     public static IQueryable<User> FilterByEmail(this IQueryable<User> items, string keyword)
     {
         return items.Where(r => r.Email.Contains(keyword));

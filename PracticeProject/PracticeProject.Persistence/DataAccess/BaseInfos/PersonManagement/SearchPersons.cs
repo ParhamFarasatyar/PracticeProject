@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using PracticeProject.Application;
+using PracticeProject.Application.BaseInfos.Extensions;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Domain.BaseInfo.Persons;
 
