@@ -2,7 +2,7 @@
 using System.Data;
 using PracticeProject.Application.BaseInfos.Security;
 using PracticeProject.Domain.BaseInfo.Exceptions;
-using PracticeProject.Domain.BaseInfos.People;
+using PracticeProject.Domain.BaseInfos.Persons;
 using PracticeProject.Domain.BaseInfos.Users;
 
 namespace PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;

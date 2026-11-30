@@ -1,4 +1,4 @@
-﻿namespace PracticeProject.Domain.BaseInfos.People
+﻿namespace PracticeProject.Domain.BaseInfos.Persons
 {
     public enum Gender
     {

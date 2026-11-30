@@ -1,5 +1,5 @@
 ﻿using System.Data.Entity.ModelConfiguration;
-using PracticeProject.Domain.BaseInfos.People;
+using PracticeProject.Domain.BaseInfos.Persons;
 
 namespace PracticeProject.Persistence.EntityConfigurations.People;
 

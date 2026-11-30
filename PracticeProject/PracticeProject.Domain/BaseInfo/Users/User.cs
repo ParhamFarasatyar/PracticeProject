@@ -1,5 +1,5 @@
 ﻿using System;
-using PracticeProject.Domain.BaseInfos.People;
+using PracticeProject.Domain.BaseInfos.Persons;
 
 namespace PracticeProject.Domain.BaseInfos.Users
 {

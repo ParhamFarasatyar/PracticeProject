@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Web.UI;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 using PracticeProject.Domain.BaseInfo.Exceptions;
-using PracticeProject.Domain.BaseInfos.People;
+using PracticeProject.Domain.BaseInfos.Persons;
 using PracticeProject.Domain.BaseInfos.Users;
 
 namespace EndPoint.WebForm;

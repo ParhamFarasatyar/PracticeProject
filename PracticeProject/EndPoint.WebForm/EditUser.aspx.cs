@@ -4,7 +4,7 @@ using EndPoint.WebForm.Extensions;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUserById;
 using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
 using PracticeProject.Domain.BaseInfo.Exceptions;
-using PracticeProject.Domain.BaseInfos.People;
+using PracticeProject.Domain.BaseInfos.Persons;
 using PracticeProject.Domain.BaseInfos.Users;
 
 namespace EndPoint.WebForm;

@@ -1,5 +1,5 @@
 ﻿using System.Linq;
-using PracticeProject.Domain.BaseInfos.People;
+using PracticeProject.Domain.BaseInfos.Persons;
 using PracticeProject.Domain.BaseInfos.Users;
 
 namespace PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;

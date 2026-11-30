@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using PracticeProject.Application;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
-using PracticeProject.Domain.BaseInfos.People;
+using PracticeProject.Domain.BaseInfos.Persons;
 
 namespace PracticeProject.Persistence.DataAccess.BaseInfos.Security.BaseInfos.PersonManagement;
 

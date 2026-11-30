@@ -1,7 +1,7 @@
 ﻿using System.Data.Entity;
 using System.Linq;
 using PracticeProject.Application;
-using PracticeProject.Domain.BaseInfos.People;
+using PracticeProject.Domain.BaseInfos.Persons;
 using PracticeProject.Domain.BaseInfos.Users;
 using PracticeProject.Persistence.EntityConfigurations.People;
 using PracticeProject.Persistence.EntityConfigurations.Users;
