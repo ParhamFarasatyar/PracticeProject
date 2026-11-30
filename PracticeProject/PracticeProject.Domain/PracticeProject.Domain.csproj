@@ -52,6 +52,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BaseInfo\Exceptions\AppException.cs" />
+    <Compile Include="BaseInfo\Logs\Log.cs" />
     <Compile Include="BaseInfo\Persons\Gender.cs" />
     <Compile Include="IEntity.cs" />
     <Compile Include="BaseInfo\Persons\Person.cs" />
