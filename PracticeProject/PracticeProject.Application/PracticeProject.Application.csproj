@@ -57,6 +57,8 @@
     <Compile Include="BaseInfos\IPersonDataAccess.cs" />
     <Compile Include="BaseInfos\LogManagement\CreateLog\CreateLog.cs" />
     <Compile Include="BaseInfos\LogManagement\CreateLog\ICreateLog.cs" />
+    <Compile Include="BaseInfos\LogManagement\GetLogs\GetLogs.cs" />
+    <Compile Include="BaseInfos\LogManagement\GetLogs\IGetLogs.cs" />
     <Compile Include="BaseInfos\PersonManagement\SearchPersons\ISearchPersons.cs" />
     <Compile Include="BaseInfos\PersonManagement\SearchPersons\SearchPersonsExtensions.cs" />
     <Compile Include="BaseInfos\Security\IPasswordHasher.cs" />
