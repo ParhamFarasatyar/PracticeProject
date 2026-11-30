@@ -2,7 +2,7 @@
 using System.Data;
 using PracticeProject.Domain.BaseInfo.Logs;
 
-namespace PracticeProject.Application.BaseInfos.LogManagement;
+namespace PracticeProject.Application.BaseInfos.LogManagement.CreateLog;
 
 public class CreateLog(ILogDataAccess logDataAccess, IDb db) : ICreateLog
 {
