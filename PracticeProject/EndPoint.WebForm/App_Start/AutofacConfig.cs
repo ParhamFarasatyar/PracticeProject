@@ -1,6 +1,7 @@
 ﻿using Autofac;
 using PracticeProject.Application;
 using PracticeProject.Application.BaseInfos;
+using PracticeProject.Application.BaseInfos.LogManagement;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.Security;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
@@ -11,6 +12,7 @@ using PracticeProject.Application.BaseInfos.UserManagement.LoginUser;
 using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
 using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
 using PracticeProject.Persistence.Contexts;
+using PracticeProject.Persistence.DataAccess.BaseInfos.LogManagement;
 using PracticeProject.Persistence.DataAccess.BaseInfos.PersonManagement;
 using PracticeProject.Persistence.DataAccess.BaseInfos.Security;
 using PracticeProject.Persistence.DataAccess.BaseInfos.Security.BaseInfos.PersonManagement;
@@ -47,6 +49,10 @@ public class AutofacConfig
         builder.RegisterType<PersonDataAccess>().As<IPersonDataAccess>().InstancePerRequest();
 
         builder.RegisterType<GetUsersPage>().As<IGetUsersPage>().InstancePerRequest();
+
+        builder.RegisterType<CreateLog>().As<ICreateLog>().InstancePerRequest();
+
+        builder.RegisterType<LogDataAccess>().As<ILogDataAccess>().InstancePerRequest();
 
         return builder.Build();
     }
