@@ -53,6 +53,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Contexts\DataBaseContext.cs" />
+    <Compile Include="DataAccess\BaseInfos\LogManagement\LogDataAccess.cs" />
     <Compile Include="DataAccess\BaseInfos\PersonManagement\PersonDataAccess.cs" />
     <Compile Include="DataAccess\BaseInfos\PersonManagement\SearchPersons.cs" />
     <Compile Include="DataAccess\BaseInfos\Security\Pbkdf2PasswordHasher.cs" />

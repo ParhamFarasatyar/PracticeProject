@@ -1,0 +1,10 @@
+﻿using PracticeProject.Application;
+using PracticeProject.Application.BaseInfos;
+using PracticeProject.Domain.BaseInfo.Logs;
+
+namespace PracticeProject.Persistence.DataAccess.BaseInfos.LogManagement;
+
+public class LogDataAccess(IDb db) : ILogDataAccess
+{
+    public void Create(Log log) => db.Add(log);
+}
