@@ -363,3 +363,5 @@ FodyWeavers.xsd
 # Build artifacts
 *.dll
 *.exe
+
+.idea/
