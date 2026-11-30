@@ -14,6 +14,6 @@ public class LogDataAccess(IDb db) : ILogDataAccess
 
     public IQueryable<Log> GetLogs()
     {
-        db.Query<Log>();
+        return db.Query<Log>();
     }
 }
