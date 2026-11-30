@@ -1,7 +1,8 @@
 ﻿using Autofac;
 using PracticeProject.Application;
 using PracticeProject.Application.BaseInfos;
-using PracticeProject.Application.BaseInfos.LogManagement;
+using PracticeProject.Application.BaseInfos.LogManagement.CreateLog;
+using PracticeProject.Application.BaseInfos.LogManagement.GetLogs;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.Security;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
@@ -52,6 +53,8 @@ public static class AutofacConfig
         builder.RegisterType<CreateLog>().As<ICreateLog>().InstancePerRequest();
 
         builder.RegisterType<LogDataAccess>().As<ILogDataAccess>().InstancePerRequest();
+
+        builder.RegisterType<GetLogs>().As<IGetLogs>().InstancePerRequest();
 
         return builder.Build();
     }
