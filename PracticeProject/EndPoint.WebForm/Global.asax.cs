@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Web;
+using Autofac;
 using Autofac.Integration.Web;
 using EndPoint.WebForm.App_Start;
+using PracticeProject.Application.BaseInfos.LogManagement;
 
 namespace EndPoint.WebForm;
 
@@ -32,6 +34,37 @@ public class Global : HttpApplication, IContainerProviderAccessor
 
     protected void Application_Error(object sender, EventArgs e)
     {
+        var context = HttpContext.Current;
+        var exception = Server.GetLastError();
+
+        if (context is null || exception is null)
+            return;
+
+        try
+        {
+            var createLog = ContainerProvider.RequestLifetime.Resolve<ICreateLog>();
+
+            int? userId = null;
+
+            if (context.Session?["UserId"] is not null && int.TryParse(context.Session["UserId"].ToString(), out int id))
+                userId = id;
+
+            createLog.Execute(new ICreateLog.Request
+            {
+                Location = context.Request.Url?.AbsolutePath,
+                Ip = context.Request.UserHostAddress,
+                Description = exception.Message,
+                ExceptionType = exception.GetType().FullName,
+                StackTrace = exception.ToString(),
+                RequestMethod = context.Request.HttpMethod,
+                UserId = userId,
+                UserAgent = Context.Request.UserAgent
+            });
+        }
+        catch (Exception logException)
+        {
+            System.Diagnostics.Trace.TraceError($"Failed to save application log: {logException}");
+        }
     }
 
     protected void Session_End(object sender, EventArgs e)
