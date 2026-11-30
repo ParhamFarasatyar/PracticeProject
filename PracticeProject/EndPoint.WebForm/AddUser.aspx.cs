@@ -21,7 +21,6 @@ public partial class AddUser : AdminBasePage
             return;
         try
         {
-
             var request = new ICreateUser.Request
             {
                 FirstName = tboxFirstName.Text.Trim(),

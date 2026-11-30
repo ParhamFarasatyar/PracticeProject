@@ -1,5 +1,5 @@
-﻿using PracticeProject.Domain.BaseInfo.Logs;
-using System.Linq;
+﻿using System.Linq;
+using PracticeProject.Domain.BaseInfo.Logs;
 
 namespace PracticeProject.Application.BaseInfos.LogManagement.GetLogs;
 

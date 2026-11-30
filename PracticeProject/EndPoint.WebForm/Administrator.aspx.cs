@@ -14,6 +14,7 @@ public partial class Administrator : AdminBasePage
 {
     public IDeleteUser DeleteUser { get; set; }
     public IGetUsersPage GetUsersPage { get; set; }
+
     private int CurrentPage
     {
         get => ViewState["CurrentPage"] is null ? 1 : (int)ViewState["CurrentPage"];
