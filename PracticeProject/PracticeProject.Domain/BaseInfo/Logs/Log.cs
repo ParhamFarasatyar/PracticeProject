@@ -2,7 +2,7 @@
 
 namespace PracticeProject.Domain.BaseInfo.Logs
 {
-    public class Log
+    public class Log : IEntity
     {
         public int Id { get; set; }
         public DateTime Date { get; set; }
