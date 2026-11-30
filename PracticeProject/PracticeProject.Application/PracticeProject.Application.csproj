@@ -54,6 +54,7 @@
   <ItemGroup>
     <Compile Include="BaseInfos\ILogDataAccess.cs" />
     <Compile Include="BaseInfos\IPersonDataAccess.cs" />
+    <Compile Include="BaseInfos\LogManagement\CreateLog.cs" />
     <Compile Include="BaseInfos\LogManagement\ICreateLog.cs" />
     <Compile Include="BaseInfos\PersonManagement\SearchPersons\ISearchPersons.cs" />
     <Compile Include="BaseInfos\PersonManagement\SearchPersons\SearchPersonsExtensions.cs" />
