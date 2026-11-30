@@ -3,7 +3,7 @@ using System.Linq;
 using PracticeProject.Application;
 using PracticeProject.Domain.BaseInfos.Persons;
 using PracticeProject.Domain.BaseInfos.Users;
-using PracticeProject.Persistence.EntityConfigurations.People;
+using PracticeProject.Persistence.EntityConfigurations.Persons;
 using PracticeProject.Persistence.EntityConfigurations.Users;
 
 namespace PracticeProject.Persistence.Contexts;

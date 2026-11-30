@@ -1,7 +1,7 @@
 ﻿using System.Data.Entity.ModelConfiguration;
 using PracticeProject.Domain.BaseInfos.Persons;
 
-namespace PracticeProject.Persistence.EntityConfigurations.People;
+namespace PracticeProject.Persistence.EntityConfigurations.Persons;
 
 public class PersonConfiguration : EntityTypeConfiguration<Person>
 {
