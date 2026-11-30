@@ -19,20 +19,20 @@ public partial class AddUser : AdminBasePage
     {
         if (!Page.IsValid)
             return;
-
-        var request = new ICreateUser.Request
-        {
-            FirstName = tboxFirstName.Text.Trim(),
-            LastName = tboxLastName.Text.Trim(),
-            Age = Convert.ToInt32(tboxAge.Text),
-            Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
-            Role = Role.User,
-            Email = tboxEmail.Text.Trim().ToLower(),
-            Password = tboxPassword.Text.Trim()
-        };
-
         try
         {
+
+            var request = new ICreateUser.Request
+            {
+                FirstName = tboxFirstName.Text.Trim(),
+                LastName = tboxLastName.Text.Trim(),
+                Age = Convert.ToInt32(tboxAge.Text),
+                Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
+                Role = Role.User,
+                Email = tboxEmail.Text.Trim().ToLower(),
+                Password = tboxPassword.Text.Trim()
+            };
+
             CreateUser.Execute(request);
 
             Response.Redirect("./Administrator.aspx");
