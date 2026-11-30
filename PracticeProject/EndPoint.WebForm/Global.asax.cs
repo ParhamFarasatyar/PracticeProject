@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Web;
 using Autofac;
 using Autofac.Integration.Web;
-using PracticeProject.Application.BaseInfos.LogManagement;
+using PracticeProject.Application.BaseInfos.LogManagement.CreateLog;
 
 namespace EndPoint.WebForm;
 
