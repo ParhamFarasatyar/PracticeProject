@@ -177,41 +177,6 @@
     font-size: 12px;
 }
 
-.logout-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    min-height: 43px;
-    padding: 10px 19px;
-    color: #f87171;
-    background: rgba(239, 68, 68, .07);
-    border: 1px solid rgba(239, 68, 68, .45);
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 650;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all .25s ease;
-}
-
-.logout-button:hover {
-    color: #fff;
-    background: #dc2626;
-    border-color: #ef4444;
-    box-shadow: 0 5px 18px rgba(239, 68, 68, .22);
-    transform: translateY(-2px);
-}
-
-.logout-button:active {
-    transform: scale(.97);
-}
-
-.logout-button svg {
-    flex-shrink: 0;
-}
-
 .page-footer {
     display: flex;
     justify-content: space-between;
@@ -242,10 +207,6 @@
     .footer-section {
         align-items: stretch;
         flex-direction: column;
-    }
-
-    .logout-button {
-        width: 100%;
     }
 
     .page-footer {

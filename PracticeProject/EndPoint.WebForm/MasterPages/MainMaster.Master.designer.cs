@@ -42,6 +42,51 @@ namespace EndPoint.WebForm.MasterPages
         protected global::System.Web.UI.HtmlControls.HtmlForm mainForm;
 
         /// <summary>
+        /// phAdminNavbar control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.PlaceHolder phAdminNavbar;
+
+        /// <summary>
+        /// lblAdminFullName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblAdminFullName;
+
+        /// <summary>
+        /// hlAdminNavigation control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink hlAdminNavigation;
+
+        /// <summary>
+        /// btnMasterLogout control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnMasterLogout;
+
+        /// <summary>
+        /// phGuestNavbar control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.PlaceHolder phGuestNavbar;
+
+        /// <summary>
         /// MainContent control.
         /// </summary>
         /// <remarks>
@@ -50,14 +95,8 @@ namespace EndPoint.WebForm.MasterPages
         /// </remarks>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
 
-        protected global::System.Web.UI.WebControls.PlaceHolder phGuestNavbar;
+        protected global::System.Web.UI.WebControls.PlaceHolder phUserNavbar;
 
-        protected global::System.Web.UI.WebControls.PlaceHolder phAdminNavbar;
-
-        protected global::System.Web.UI.WebControls.Label lblAdminFullName;
-
-        protected global::System.Web.UI.WebControls.HyperLink hlAdminNavigation;
-
-        protected global::System.Web.UI.WebControls.LinkButton btnMasterLogout;
+        protected global::System.Web.UI.WebControls.Label lblUserFullName;
     }
 }
