@@ -19,8 +19,7 @@ public class SearchUsers(IDb db, ISearchPersons searchPersons) : ISearchUsers
         if (request is null)
             return items;
 
-        if (request.Id.HasValue)
-            items = items.FilterById(request.Id);
+        items = items.FilterById(request.Id);
 
         if (!string.IsNullOrWhiteSpace(request.KeyWord))
             items = items.FilterByEmail(request.KeyWord);
