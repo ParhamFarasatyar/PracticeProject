@@ -34,7 +34,7 @@ textarea {
 
 .navbar {
     width: 100%;
-    padding: 25px 8%;
+    padding: 22px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -64,29 +64,33 @@ textarea {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 25px;
+    justify-content: flex-end;
+    gap: 18px;
+    margin-left: auto;
+    width: auto;
+    flex: 0 0 auto;
     color: #94a3b8;
     font-size: 14px;
 }
 
-.nav-links a {
-    transition: color .25s ease;
-}
+    .nav-links a {
+        transition: all .25s ease;
+    }
 
-.nav-links a:hover {
-    color: #60a5fa;
-}
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
 
 .nav-register {
-    padding: 10px 20px;
+    padding: 9px 18px;
     border: 1px solid rgba(96, 165, 250, .5);
     border-radius: 9px;
     color: #60a5fa !important;
 }
 
-.nav-register:hover {
-    background: rgba(37, 99, 235, .15);
-}
+    .nav-register:hover {
+        background: rgba(37, 99, 235, .15);
+    }
 
 .password-field {
     position: relative;
@@ -173,3 +177,35 @@ textarea {
         font-size: 12px;
     }
 }
+
+.nav-user-name {
+    color: #f1f5f9;
+    font-size: 14px;
+    font-weight: 750;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.nav-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    gap: 5px;
+    color: #f87171;
+    background: rgba(248, 113, 113, .08);
+    border: 1px solid rgba(248, 113, 113, .35);
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: all .2s ease;
+}
+
+    .nav-logout:hover
+    {
+        color: white !important;
+        background: #dc2626;
+        border-color: #dc2626;
+    }

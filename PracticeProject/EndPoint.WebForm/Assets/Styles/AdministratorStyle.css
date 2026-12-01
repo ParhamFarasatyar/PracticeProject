@@ -69,8 +69,7 @@ h1 {
 }
 
 .search-button,
-.add-user-button,
-.logout-button {
+.add-user-button{
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -104,8 +103,7 @@ h1 {
 }
 
 .search-button:active,
-.add-user-button:active,
-.logout-button:active {
+.add-user-button:active{
     transform: scale(0.96);
 }
 
@@ -121,24 +119,6 @@ h1 {
     border-color: #16a34a;
     box-shadow: 0 5px 18px rgba(22, 163, 74, 0.2);
     transform: translateY(-2px);
-}
-
-.logout-button {
-    color: #f87171;
-    background: rgba(239, 68, 68, 0.08);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-}
-
-.logout-button:hover {
-    color: white;
-    background: #dc2626;
-    border-color: #dc2626;
-    box-shadow: 0 5px 18px rgba(220, 38, 38, 0.2);
-    transform: translateY(-2px);
-}
-
-.logout-button svg {
-    flex-shrink: 0;
 }
 
 .users-grid {

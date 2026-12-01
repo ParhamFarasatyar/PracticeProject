@@ -49,5 +49,15 @@ namespace EndPoint.WebForm.MasterPages
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
+
+        protected global::System.Web.UI.WebControls.PlaceHolder phGuestNavbar;
+
+        protected global::System.Web.UI.WebControls.PlaceHolder phAdminNavbar;
+
+        protected global::System.Web.UI.WebControls.Label lblAdminFullName;
+
+        protected global::System.Web.UI.WebControls.HyperLink hlAdminNavigation;
+
+        protected global::System.Web.UI.WebControls.LinkButton btnMasterLogout;
     }
 }
