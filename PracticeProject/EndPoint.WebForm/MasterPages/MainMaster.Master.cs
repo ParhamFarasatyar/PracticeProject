@@ -1,11 +1,7 @@
-﻿using PracticeProject.Domain.BaseInfo.Users;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.IO;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
+using PracticeProject.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm.MasterPages;
 
@@ -18,7 +14,7 @@ public partial class MainMaster : MasterPage
 
     private void ConfigureNavbar()
     {
-        bool isAuthenticated =
+        var isAuthenticated =
             Session["IsAuthenticated"] is bool authenticated &&
             authenticated;
 
@@ -26,8 +22,8 @@ public partial class MainMaster : MasterPage
             ? role
             : null;
 
-        bool isAdmin = isAuthenticated && userRole == Role.Admin;
-        bool isUser = isAuthenticated && userRole == Role.User;
+        var isAdmin = isAuthenticated && userRole == Role.Admin;
+        var isUser = isAuthenticated && userRole == Role.User;
 
         phGuestNavbar.Visible = !isAuthenticated;
         phAdminNavbar.Visible = isAdmin;
@@ -36,18 +32,18 @@ public partial class MainMaster : MasterPage
         if (!isAuthenticated)
             return;
 
-        string fullName = Session["UserFullName"]?.ToString() ?? "";
+        var fullName = Session["UserFullName"]?.ToString() ?? "";
 
         if (isAdmin)
         {
             lblAdminFullName.Text = fullName;
 
-            string currentPage =
+            var currentPage =
                 Path.GetFileName(Request.AppRelativeCurrentExecutionFilePath);
 
             if (currentPage.Equals(
-                "Logs.aspx",
-                StringComparison.OrdinalIgnoreCase))
+                    "Logs.aspx",
+                    StringComparison.OrdinalIgnoreCase))
             {
                 hlAdminNavigation.Text = "Admin";
                 hlAdminNavigation.NavigateUrl = "~/Administrator.aspx";
@@ -59,7 +55,9 @@ public partial class MainMaster : MasterPage
             }
         }
         else if (isUser)
+        {
             lblUserFullName.Text = fullName;
+        }
     }
 
     protected void btnMasterLogout_Click(object sender, EventArgs e)

@@ -124,9 +124,9 @@
     color: #34d399;
 }
 
-    .register-button:hover {
-        background: rgba(16, 185, 129, .12);
-    }
+.register-button:hover {
+    background: rgba(16, 185, 129, .12);
+}
 
 @keyframes fadeUp {
     from {

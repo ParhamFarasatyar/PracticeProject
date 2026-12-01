@@ -9,7 +9,10 @@ namespace PracticeProject.Persistence.DataAccess.BaseInfos.UserManagement;
 
 public class UserDataAccess(IDb db, ISearchUsers searchUsers) : IUserDataAccess
 {
-    public void Create(User user) => db.Add(user);
+    public void Create(User user)
+    {
+        db.Add(user);
+    }
 
     public void Delete(int id)
     {
@@ -37,7 +40,10 @@ public class UserDataAccess(IDb db, ISearchUsers searchUsers) : IUserDataAccess
         }).SingleOrDefault(r => r.Email == email);
     }
 
-    public void Update(User user) => db.Update(user);
+    public void Update(User user)
+    {
+        db.Update(user);
+    }
 
     public bool ExistsByEmail(string email)
     {

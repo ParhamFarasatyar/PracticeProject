@@ -5,7 +5,10 @@ using PracticeProject.Domain.Exceptions;
 
 namespace PracticeProject.Application.BaseInfos.UserManagement.LoginUser;
 
-public class LoginUser(IUserDataAccess userDataAccess, IPasswordHasher passwordHasher, IPersonDataAccess personDataAccess) : ILoginUser
+public class LoginUser(
+    IUserDataAccess userDataAccess,
+    IPasswordHasher passwordHasher,
+    IPersonDataAccess personDataAccess) : ILoginUser
 {
     public User Execute(ILoginUser.LoginUserRequest request)
     {

@@ -69,7 +69,7 @@ h1 {
 }
 
 .search-button,
-.add-user-button{
+.add-user-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -103,7 +103,7 @@ h1 {
 }
 
 .search-button:active,
-.add-user-button:active{
+.add-user-button:active {
     transform: scale(0.96);
 }
 
@@ -134,40 +134,40 @@ h1 {
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-    .users-grid th {
-        padding: 16px 12px;
-        color: #cbd5e1;
-        background: rgba(15, 23, 42, 0.9);
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
+.users-grid th {
+    padding: 16px 12px;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.9);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
 
-    .users-grid td {
-        padding: 14px 12px;
-        color: #cbd5e1;
-        background: rgba(30, 41, 59, 0.45);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
+.users-grid td {
+    padding: 14px 12px;
+    color: #cbd5e1;
+    background: rgba(30, 41, 59, 0.45);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
 
-    .users-grid tr:last-child td {
-        border-bottom: none;
-    }
+.users-grid tr:last-child td {
+    border-bottom: none;
+}
 
-    .users-grid tr:hover td {
-        background: rgba(51, 65, 85, 0.55);
-    }
+.users-grid tr:hover td {
+    background: rgba(51, 65, 85, 0.55);
+}
 
-    .users-grid.table {
-        --bs-table-bg: transparent;
-        --bs-table-color: #e2e8f0;
-        --bs-table-striped-bg: transparent;
-        --bs-table-striped-color: #e2e8f0;
-        --bs-table-hover-bg: transparent;
-        --bs-table-hover-color: #e2e8f0;
-        margin-bottom: 20px;
-    }
+.users-grid.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #e2e8f0;
+    --bs-table-striped-bg: transparent;
+    --bs-table-striped-color: #e2e8f0;
+    --bs-table-hover-bg: transparent;
+    --bs-table-hover-color: #e2e8f0;
+    margin-bottom: 20px;
+}
 
 .action-button {
     width: 36px;
@@ -241,9 +241,9 @@ h1 {
         flex-wrap: wrap;
     }
 
-        #searchBox input[type="text"] {
-            flex-basis: 100%;
-        }
+    #searchBox input[type="text"] {
+        flex-basis: 100%;
+    }
 
     .users-grid {
         display: block;
