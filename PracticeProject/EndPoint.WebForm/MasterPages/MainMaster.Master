@@ -9,11 +9,11 @@
             PracticeProject
         </asp:ContentPlaceHolder>
     </title>
-    <link href="./Assets/Styles/HomePageStyle.css" rel="stylesheet" />
+    <link href="../Assets/Styles/MasterPageStyle.css" rel="stylesheet" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
 </head>
 <body>
-    <form id="mainForm" runat="server">
+    <form id="mainForm" runat="server" class="site-form">
         <div>
             <nav class="navbar">
                 <a href="HomePage.aspx" class="logo">
@@ -27,7 +27,9 @@
             </nav>
         </div>
 
-        <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
     </form>
 </body>
 </html>
