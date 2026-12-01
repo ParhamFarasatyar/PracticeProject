@@ -111,6 +111,7 @@
     <Content Include="Assets\Styles\HomePageStyle.css" />
     <Content Include="Assets\Styles\LoginStyle.css" />
     <Content Include="Assets\Styles\LogsStyle.css" />
+    <Content Include="Assets\Styles\MasterPageStyle.css" />
     <Content Include="Assets\Videos\usersPageVideo.mp4" />
     <Content Include="EditUser.aspx" />
     <Content Include="HomePage.aspx" />

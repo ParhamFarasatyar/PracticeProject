@@ -1,44 +1,43 @@
-﻿* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+﻿
+/* ==============================
+   Logs Container
+================================ */
+
+.logs-container {
+    width: min(94%, 1200px);
+    margin: 45px auto 60px;
+    animation: fadeIn .6s ease;
 }
 
-body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    min-height: 100vh;
-    background: radial-gradient(circle at 20% 20%, #1e293b 0%, transparent 40%), radial-gradient(circle at 80% 80%, #31202b 0%, transparent 40%), #0b1120;
-    color: #f8fafc;
-}
+    .logs-container h1 {
+        margin: 0 0 30px;
+        color: #f8fafc;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 750;
+        letter-spacing: -1px;
+        text-align: center;
+    }
 
-h1 {
-    width: fit-content;
-    margin: 5rem auto 3.5rem;
-    font-size: clamp(2.5rem, 6vw, 4rem);
-    font-weight: 750;
-    color: #f8fafc;
-    letter-spacing: -1px;
-    animation: fadeIn 0.6s ease;
-}
+/* ==============================
+   Logs Card
+================================ */
 
-#adminForm {
-    width: min(94%, 1100px);
-    margin: 0 auto 4rem;
-    padding: 35px;
-    background: rgba(30, 41, 59, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+.logs-card {
+    width: 100%;
+    padding: 28px;
+    background: rgba(30, 41, 59, .65);
+    border: 1px solid rgba(255, 255, 255, .08);
     border-radius: 20px;
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    animation: fadeIn 0.6s ease;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .04);
 }
 
 .logs-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .logs-count {
@@ -47,69 +46,65 @@ h1 {
     font-weight: 600;
 }
 
-.logs-count span {
-    color: #60a5fa;
-    margin-left: 5px;
-    font-size: 17px;
-}
+    .logs-count span {
+        color: #60a5fa;
+        margin-left: 5px;
+        font-size: 17px;
+    }
 
-.logs-card {
-    width: min(94%, 1100px);
-    margin: 0 auto 4rem;
-    padding: 35px;
-    background: rgba(30, 41, 59, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    animation: fadeIn 0.6s ease;
-}
+/* ==============================
+   Logs Table
+================================ */
 
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
 }
 
-#gvLogs {
+.logs-grid {
     width: 100%;
-    margin: 0 auto 20px;
+    min-width: 850px;
     color: #e2e8f0;
     text-align: center;
     vertical-align: middle;
     border-collapse: separate;
     border-spacing: 0;
-    overflow: hidden;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .08);
 }
 
-#gvLogs th {
-    padding: 16px 12px;
-    color: #cbd5e1;
-    background: rgba(15, 23, 42, 0.9);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    white-space: nowrap;
-}
+    .logs-grid th {
+        padding: 16px 14px;
+        color: #cbd5e1;
+        background: rgba(15, 23, 42, .9);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .3px;
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+        white-space: nowrap;
+    }
 
-#gvLogs td {
-    padding: 14px 12px;
-    color: #cbd5e1;
-    background: rgba(30, 41, 59, 0.45);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    font-size: 13px;
-}
+    .logs-grid td {
+        padding: 14px;
+        color: #cbd5e1;
+        background: rgba(30, 41, 59, .45);
+        border-bottom: 1px solid rgba(255, 255, 255, .06);
+        font-size: 13px;
+        white-space: nowrap;
+    }
 
-#gvLogs tr:last-child td {
-    border-bottom: none;
-}
+    .logs-grid tr:last-child td {
+        border-bottom: none;
+    }
 
-#gvLogs tr:hover td {
-    background: rgba(51, 65, 85, 0.55);
-}
+    .logs-grid tr:hover td {
+        background: rgba(51, 65, 85, .55);
+    }
+
+/* ==============================
+   Details Button
+================================ */
 
 .action-button {
     display: inline-flex;
@@ -122,21 +117,25 @@ h1 {
     text-decoration: none;
     font-size: 12px;
     font-weight: 600;
-    transition: all 0.2s ease;
+    transition: all .2s ease;
 }
 
 .detail-button {
     color: #60a5fa;
-    background: rgba(59, 130, 246, 0.08);
-    border: 1px solid rgba(59, 130, 246, 0.4);
+    background: rgba(59, 130, 246, .08);
+    border: 1px solid rgba(59, 130, 246, .4);
 }
 
-.detail-button:hover {
-    color: white;
-    background: #2563eb;
-    border-color: #2563eb;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-}
+    .detail-button:hover {
+        color: white;
+        background: #2563eb;
+        border-color: #2563eb;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, .2);
+    }
+
+/* ==============================
+   Details Modal
+================================ */
 
 .modal-overlay {
     display: none;
@@ -148,14 +147,14 @@ h1 {
     justify-content: center;
     align-items: center;
     padding: 20px;
-    background: rgba(11, 17, 32, 0.85);
+    background: rgba(11, 17, 32, .85);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
 }
 
-.modal-overlay.active {
-    display: flex;
-}
+    .modal-overlay.active {
+        display: flex;
+    }
 
 .modal {
     width: min(100%, 800px);
@@ -164,9 +163,9 @@ h1 {
     margin: auto;
     padding: 28px;
     background: #1e293b;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, .1);
     border-radius: 18px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .4);
 }
 
 .modal-header {
@@ -176,76 +175,67 @@ h1 {
     margin-bottom: 25px;
 }
 
-.modal-header h2 {
-    color: #f8fafc;
-    font-size: 22px;
-}
+    .modal-header h2 {
+        color: #f8fafc;
+        font-size: 22px;
+    }
 
 .close-button {
     color: #f87171;
     text-decoration: none;
     font-size: 28px;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
-.close-button:hover {
-    color: #ef4444;
-    transform: scale(1.1);
-}
+    .close-button:hover {
+        color: #ef4444;
+        transform: scale(1.1);
+    }
 
 .detail-item {
     margin-bottom: 20px;
 }
 
-.detail-item label {
-    display: block;
-    margin-bottom: 8px;
-    color: #60a5fa;
-    font-size: 13px;
-    font-weight: 650;
-}
-
-.detail-item pre {
-    padding: 14px;
-    color: #cbd5e1;
-    background: rgba(11, 17, 32, 0.75);
-    border: 1px solid rgba(148, 163, 184, 0.12);
-    border-radius: 9px;
-    font-family: Consolas, monospace;
-    font-size: 12px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    max-height: 250px;
-    overflow-y: auto;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
+    .detail-item label {
+        display: block;
+        margin-bottom: 8px;
+        color: #60a5fa;
+        font-size: 13px;
+        font-weight: 650;
     }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    .detail-item pre {
+        padding: 14px;
+        color: #cbd5e1;
+        background: rgba(11, 17, 32, .75);
+        border: 1px solid rgba(148, 163, 184, .12);
+        border-radius: 9px;
+        font-family: Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        max-height: 250px;
+        overflow-y: auto;
     }
-}
+
+/* ==============================
+   Responsive
+================================ */
 
 @media (max-width: 768px) {
-    h1 {
-        margin: 3rem auto 2.5rem;
+    .logs-container {
+        width: 96%;
+        margin: 30px auto 40px;
     }
+
+        .logs-container h1 {
+            margin-bottom: 22px;
+            font-size: 2rem;
+        }
 
     .logs-card {
-        width: 96%;
-        padding: 18px;
-    }
-
-    #gvLogs {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
+        padding: 16px;
     }
 
     .modal {

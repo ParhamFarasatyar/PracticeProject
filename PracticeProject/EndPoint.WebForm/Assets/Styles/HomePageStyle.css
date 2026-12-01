@@ -1,80 +1,4 @@
-﻿* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    direction: ltr;
-}
-
-body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    min-height: 100vh;
-    color: #f1f5f9;
-    background: radial-gradient(circle at 15% 20%, rgba(37, 99, 235, .17), transparent 35%), radial-gradient(circle at 85% 75%, rgba(96, 165, 250, .10), transparent 35%), #0b1120;
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-.navbar {
-    width: 100%;
-    padding: 25px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, .06);
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: .5px;
-}
-
-.logo-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg, #2563eb, #60a5fa);
-    font-size: 23px;
-    box-shadow: 0 5px 25px rgba(37, 99, 235, .35);
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    color: #94a3b8;
-    font-size: 14px;
-}
-
-.nav-links a {
-    transition: .25s;
-}
-
-.nav-links a:hover {
-    color: #60a5fa;
-}
-
-.nav-register {
-    padding: 10px 20px;
-    border: 1px solid rgba(96, 165, 250, .5);
-    border-radius: 9px;
-    color: #60a5fa !important;
-}
-
-.nav-register:hover {
-    background: rgba(37, 99, 235, .15);
-}
-
-.hero {
+﻿.hero {
     max-width: 1100px;
     margin: 85px auto 70px;
     padding: 0 25px;
@@ -151,12 +75,12 @@ a {
     margin-bottom: 23px;
 }
 
-.login-icon {
+.auth-card .login-icon {
     background: rgba(37, 99, 235, .17);
     color: #60a5fa;
 }
 
-.register-icon {
+.auth-card .register-icon {
     background: rgba(16, 185, 129, .13);
     color: #34d399;
 }
@@ -184,13 +108,13 @@ a {
     transition: .25s;
 }
 
-.login-button {
+.auth-card .login-button {
     background: linear-gradient(135deg, #2563eb, #3b82f6);
     color: white;
     box-shadow: 0 5px 20px rgba(37, 99, 235, .2);
 }
 
-.login-button:hover {
+.auth-card .login-button:hover {
     box-shadow: 0 7px 25px rgba(37, 99, 235, .4);
     filter: brightness(1.12);
 }
@@ -200,9 +124,9 @@ a {
     color: #34d399;
 }
 
-.register-button:hover {
-    background: rgba(16, 185, 129, .12);
-}
+    .register-button:hover {
+        background: rgba(16, 185, 129, .12);
+    }
 
 @keyframes fadeUp {
     from {
@@ -217,15 +141,6 @@ a {
 }
 
 @media (max-width: 650px) {
-    .navbar {
-        padding: 20px 5%;
-    }
-
-    .nav-links {
-        gap: 12px;
-        font-size: 12px;
-    }
-
     .hero {
         margin-top: 65px;
     }

@@ -1,15 +1,14 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AddUser.aspx.cs" Inherits="EndPoint.WebForm.AddUser" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="AddUser.aspx.cs" Inherits="EndPoint.WebForm.AddUser" %>
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
-<head runat="server">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PracticeProject - Add User</title>
+<asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/AddUserStyle.css" rel="stylesheet" />
-</head>
-<body>
+</asp:Content>
 
+<asp:Content runat="server" ID="TitleSection" ContentPlaceHolderID="TitleContent">
+    PracticeProject - Add User
+</asp:Content>
+
+<asp:Content runat="server" ID="AddUserContent" ContentPlaceHolderID="MainContent">
     <header class="page-header">
         <div class="header-icon">
             <svg viewBox="0 0 24 24">
@@ -29,12 +28,12 @@
             runat="server"
             NavigateUrl="~/Administrator.aspx"
             CssClass="back-button">
-            <span class="back-icon">&#8592;</span>
-            Back to Admin
+        <span class="back-icon">&#8592;</span>
+        Back to Admin
         </asp:HyperLink>
     </div>
 
-    <form id="addForm" runat="server">
+    <div id="addForm">
 
         <div class="form-card">
 
@@ -53,7 +52,7 @@
                         <label for="<%= tboxFirstName.ClientID %>">First Name</label>
                         <asp:TextBox ID="tboxFirstName" runat="server"
                             placeholder="Enter first name"
-                            CssClass="form-control" MaxLength="100"/>
+                            CssClass="form-control" MaxLength="100" />
                         <asp:RequiredFieldValidator ID="rfvFirstName" runat="server"
                             ErrorMessage="First name is required"
                             ForeColor="Red"
@@ -66,14 +65,14 @@
                         <label for="<%= tboxLastName.ClientID %>">Last Name</label>
                         <asp:TextBox ID="tboxLastName" runat="server"
                             placeholder="Enter last name"
-                            CssClass="form-control" MaxLength="100"/>
+                            CssClass="form-control" MaxLength="100" />
                     </div>
 
                     <div class="form-group">
                         <label for="<%= tboxAge.ClientID %>">Age</label>
                         <asp:TextBox ID="tboxAge" TextMode="Number" runat="server"
                             placeholder="Enter age"
-                            CssClass="form-control" min="18" max="80"/>
+                            CssClass="form-control" min="18" max="80" />
                         <asp:RequiredFieldValidator ID="rfvAge" runat="server"
                             ErrorMessage="Age is required"
                             ForeColor="Red"
@@ -127,7 +126,7 @@
                     <label for="<%= tboxEmail.ClientID %>">Email Address</label>
                     <asp:TextBox ID="tboxEmail" runat="server"
                         placeholder="example@example.com"
-                        CssClass="form-control" MaxLength="250"/>
+                        CssClass="form-control" MaxLength="250" />
 
                     <asp:RequiredFieldValidator ID="rfvEmail" runat="server"
                         ErrorMessage="Email is required"
@@ -154,7 +153,7 @@
                             <asp:TextBox ID="tboxPassword" runat="server"
                                 placeholder="Create password"
                                 CssClass="form-control"
-                                TextMode="Password" MaxLength="150"/>
+                                TextMode="Password" MaxLength="150" />
 
                             <button type="button"
                                 class="password-toggle"
@@ -198,7 +197,7 @@
                             <asp:TextBox ID="tboxConfirmPassword" runat="server"
                                 placeholder="Repeat password"
                                 CssClass="form-control"
-                                TextMode="Password" MaxLength="150"/>
+                                TextMode="Password" MaxLength="150" />
 
                             <button type="button"
                                 class="password-toggle"
@@ -249,7 +248,7 @@
 
         </div>
 
-    </form>
+    </div>
 
     <script>
         function togglePassword(button) {
@@ -267,6 +266,4 @@
             );
         }
     </script>
-
-</body>
-</html>
+</asp:Content>

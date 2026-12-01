@@ -1,15 +1,17 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Logs.aspx.cs" Inherits="EndPoint.WebForm.Logs" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Logs.aspx.cs" Inherits="EndPoint.WebForm.Logs" %>
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
-<head runat="server">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Logs Page</title>
+<asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/LogsStyle.css" rel="stylesheet" />
-</head>
-<body>
-    <form id="form1" runat="server">
+</asp:Content>
+
+<asp:Content runat="server" ID="TitleSection" ContentPlaceHolderID="TitleContent">
+    PracticeProject - Logs
+</asp:Content>
+
+
+<asp:Content runat="server" ID="LogsPageContent" ContentPlaceHolderID="MainContent">
+
+    <div class="logs-container">
 
         <h1>Logs Page</h1>
 
@@ -64,57 +66,57 @@
                                 </asp:LinkButton>
                             </ItemTemplate>
                         </asp:TemplateField>
-
                     </Columns>
+
                 </asp:GridView>
 
             </div>
         </div>
 
-        <asp:Panel
-            ID="pnlDetails"
-            runat="server"
-            ClientIDMode="Static"
-            CssClass="modal-overlay">
+    </div>
 
-            <div class="modal">
+    <asp:Panel
+        ID="pnlDetails"
+        runat="server"
+        ClientIDMode="Static"
+        CssClass="modal-overlay">
 
-                <div class="modal-header">
-                    <h2>Log Details</h2>
+        <div class="modal">
 
-                    <asp:LinkButton
-                        ID="btnClose"
-                        runat="server"
-                        CssClass="close-button"
-                        OnClick="btnClose_Click"
-                        CausesValidation="false">
-                        ×
-                    </asp:LinkButton>
-                </div>
+            <div class="modal-header">
+                <h2>Log Details</h2>
 
-                <div class="detail-item">
-                    <label>Description</label>
-                    <pre><asp:Literal ID="litDescription" runat="server" /></pre>
-                </div>
-
-                <div class="detail-item">
-                    <label>Exception Type</label>
-                    <pre><asp:Literal ID="litExceptionType" runat="server" /></pre>
-                </div>
-
-                <div class="detail-item">
-                    <label>Stack Trace</label>
-                    <pre><asp:Literal ID="litStackTrace" runat="server" /></pre>
-                </div>
-
-                <div class="detail-item">
-                    <label>User Agent</label>
-                    <pre><asp:Literal ID="litUserAgent" runat="server" /></pre>
-                </div>
-
+                <asp:LinkButton
+                    ID="btnClose"
+                    runat="server"
+                    CssClass="close-button"
+                    OnClick="btnClose_Click"
+                    CausesValidation="false">
+                    ×
+                </asp:LinkButton>
             </div>
-        </asp:Panel>
 
-    </form>
-</body>
-</html>
+            <div class="detail-item">
+                <label>Description</label>
+                <pre><asp:Literal ID="litDescription" runat="server" /></pre>
+            </div>
+
+            <div class="detail-item">
+                <label>Exception Type</label>
+                <pre><asp:Literal ID="litExceptionType" runat="server" /></pre>
+            </div>
+
+            <div class="detail-item">
+                <label>Stack Trace</label>
+                <pre><asp:Literal ID="litStackTrace" runat="server" /></pre>
+            </div>
+
+            <div class="detail-item">
+                <label>User Agent</label>
+                <pre><asp:Literal ID="litUserAgent" runat="server" /></pre>
+            </div>
+
+        </div>
+    </asp:Panel>
+
+</asp:Content>

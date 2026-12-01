@@ -1,16 +1,15 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EditUser.aspx.cs" Inherits="EndPoint.WebForm.EditUser" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="EditUser.aspx.cs" Inherits="EndPoint.WebForm.EditUser" %>
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
-<head runat="server">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PracticeProject - Edit User</title>
+<asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/EditUserStyle.css" rel="stylesheet" />
-</head>
+</asp:Content>
 
-<body>
-    <form id="editForm" runat="server">
+<asp:Content runat="server" ID="TitleSection" ContentPlaceHolderID="TitleContent">
+    PracticeProject - Edit User
+</asp:Content>
+
+<asp:Content runat="server" ID="EditUserContent" ContentPlaceHolderID="MainContent">
+    <div id="editForm">
 
         <main class="page-container">
 
@@ -20,8 +19,8 @@
                     runat="server"
                     NavigateUrl="~/Administrator.aspx"
                     CssClass="back-button">
-                    <span class="back-icon">&#8592;</span>
-                    Back to Admin
+                <span class="back-icon">&#8592;</span>
+                Back to Admin
                 </asp:HyperLink>
             </div>
 
@@ -51,20 +50,20 @@
                         <div class="form-group">
                             <label for="<%= tboxFirstName.ClientID %>">First Name</label>
                             <asp:TextBox ID="tboxFirstName" runat="server"
-                                placeholder="Enter first name" CssClass="form-control" MaxLength="100"/>
+                                placeholder="Enter first name" CssClass="form-control" MaxLength="100" />
                         </div>
 
                         <div class="form-group">
                             <label for="<%= tboxLastName.ClientID %>">Last Name</label>
                             <asp:TextBox ID="tboxLastName" runat="server"
-                                placeholder="Enter last name" CssClass="form-control" MaxLength="100"/>
+                                placeholder="Enter last name" CssClass="form-control" MaxLength="100" />
                         </div>
 
                         <div class="form-group">
                             <label for="<%= tboxAge.ClientID %>">Age</label>
                             <asp:TextBox ID="tboxAge" runat="server"
                                 TextMode="Number" placeholder="Enter age"
-                                CssClass="form-control" min="18" max="80"/>
+                                CssClass="form-control" min="18" max="80" />
                             <asp:RangeValidator
                                 ID="rvAge" runat="server"
                                 ErrorMessage="Age should be between 18 to 80"
@@ -108,7 +107,7 @@
                             <label for="<%= tboxEmail.ClientID %>">Email Address</label>
                             <asp:TextBox ID="tboxEmail" runat="server"
                                 TextMode="Email" placeholder="name@example.com"
-                                CssClass="form-control" MaxLength="250"/>
+                                CssClass="form-control" MaxLength="250" />
                             <asp:RegularExpressionValidator
                                 ID="revEmail" runat="server"
                                 ErrorMessage="Your email should look like this: abc123@example.com"
@@ -125,7 +124,7 @@
                                 <asp:TextBox ID="tboxPassword" runat="server"
                                     placeholder="Enter new password"
                                     CssClass="form-control"
-                                    TextMode="Password" MaxLength="150"/>
+                                    TextMode="Password" MaxLength="150" />
                                 <button type="button" class="password-toggle"
                                     onclick="togglePassword(this)"
                                     aria-label="Show password">
@@ -157,7 +156,7 @@
                                 <asp:TextBox ID="tboxConfirmPassword" runat="server"
                                     placeholder="Confirm new password"
                                     CssClass="form-control"
-                                    TextMode="Password" MaxLength="150"/>
+                                    TextMode="Password" MaxLength="150" />
                                 <button type="button" class="password-toggle"
                                     onclick="togglePassword(this)"
                                     aria-label="Show password">
@@ -197,7 +196,7 @@
                 </div>
             </section>
         </main>
-    </form>
+    </div>
     <script>
         function togglePassword(button) {
             const wrapper = button.closest(".password-field");
@@ -213,5 +212,4 @@
             );
         }
     </script>
-</body>
-</html>
+</asp:Content>
