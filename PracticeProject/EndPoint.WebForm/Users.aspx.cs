@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PracticeProject.Domain.BaseInfo.Users;
+using System;
 
 namespace EndPoint.WebForm;
 
@@ -12,6 +13,7 @@ public partial class Users : UserBasePage
     {
         Session["UserId"] = null;
         Session["UserRole"] = null;
+        Session["FullName"] = null;
         Session["IsAuthenticated"] = false;
 
         Response.Redirect("./Login.aspx");

@@ -38,6 +38,7 @@ public partial class Register : Page
 
             Session["UserId"] = createdUser.Id;
             Session["UserRole"] = createdUser.Role;
+            Session["FullName"] = createdUser.Person.FirstName + " " + createdUser.Person.LastName;
             Session["IsAuthenticated"] = true;
 
             if (createdUser.Role == Role.User)

@@ -32,6 +32,7 @@ public partial class Login : Page
 
             Session["UserId"] = user.Id;
             Session["UserRole"] = user.Role;
+            Session["FullName"] = user.Person.FirstName + " " + user.Person.LastName;
             Session["IsAuthenticated"] = true;
 
             if (user.Role == Role.Admin)

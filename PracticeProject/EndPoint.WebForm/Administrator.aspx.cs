@@ -1,12 +1,13 @@
-﻿using System;
-using System.Drawing;
-using System.Linq;
-using System.Web.UI.WebControls;
-using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
+﻿using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
 using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
+using PracticeProject.Domain.BaseInfo.Users;
 using PracticeProject.Domain.Exceptions;
+using System;
+using System.Drawing;
+using System.Linq;
+using System.Web.UI.WebControls;
 
 namespace EndPoint.WebForm;
 
@@ -121,6 +122,7 @@ public partial class Administrator : AdminBasePage
                     {
                         Session["UserId"] = null;
                         Session["UserRole"] = null;
+                        Session["FullName"] = null;
                         Session["IsAuthenticated"] = false;
                         Response.Redirect("./Login.aspx");
                         return;
@@ -149,6 +151,7 @@ public partial class Administrator : AdminBasePage
     {
         Session["UserId"] = null;
         Session["UserRole"] = null;
+        Session["FullName"] = null;
         Session["IsAuthenticated"] = false;
 
         Response.Redirect("./Login.aspx");
