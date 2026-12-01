@@ -13,7 +13,7 @@ public partial class Users : UserBasePage
     {
         Session["UserId"] = null;
         Session["UserRole"] = null;
-        Session["FullName"] = null;
+        Session["UserFullName"] = null;
         Session["IsAuthenticated"] = false;
 
         Response.Redirect("./Login.aspx");

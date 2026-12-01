@@ -122,7 +122,7 @@ public partial class Administrator : AdminBasePage
                     {
                         Session["UserId"] = null;
                         Session["UserRole"] = null;
-                        Session["FullName"] = null;
+                        Session["UserFullName"] = null;
                         Session["IsAuthenticated"] = false;
                         Response.Redirect("./Login.aspx");
                         return;
@@ -151,7 +151,7 @@ public partial class Administrator : AdminBasePage
     {
         Session["UserId"] = null;
         Session["UserRole"] = null;
-        Session["FullName"] = null;
+        Session["UserFullName"] = null;
         Session["IsAuthenticated"] = false;
 
         Response.Redirect("./Login.aspx");
