@@ -1,10 +1,11 @@
-﻿using System;
-using System.Diagnostics;
-using System.Web;
-using Autofac;
+﻿using Autofac;
 using Autofac.Integration.Web;
 using PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
 using PracticeProject.Domain.Exceptions;
+using System;
+using System.Diagnostics;
+using System.Runtime.Remoting.Contexts;
+using System.Web;
 
 namespace EndPoint.WebForm;
 
@@ -37,10 +38,31 @@ public class Global : HttpApplication, IContainerProviderAccessor
     {
         try
         {
-            var context = HttpContext.Current;
+            
             var exception = Server.GetLastError();
 
-            if (context is null || exception is null)
+            if (exception is null)
+                return;
+
+            LogException(exception);
+        }
+        catch (AppException ex)
+        {
+            Trace.TraceError(ex.Message);
+        }
+        catch (Exception logException)
+        {
+            Trace.TraceError($"Failed to save application log: {logException}");
+        }
+    }
+
+    private void LogException(Exception exception)
+    {
+        try
+        {
+            var context = HttpContext.Current;
+
+            if (context is null)
                 return;
 
             var createLog = ContainerProvider.RequestLifetime.Resolve<ICreateLog>();
