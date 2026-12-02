@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Drawing;
 using System.Web.UI;
 using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.Helpers;

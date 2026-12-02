@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Drawing;
 using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;

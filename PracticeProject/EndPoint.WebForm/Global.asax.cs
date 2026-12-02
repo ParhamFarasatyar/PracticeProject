@@ -1,9 +1,9 @@
 ﻿using Autofac.Integration.Web;
-using EndPoint.WebForm.Helpers;
-using PracticeProject.Domain.Exceptions;
 using System;
 using System.Diagnostics;
 using System.Web;
+using EndPoint.WebForm.Helpers;
+using PracticeProject.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
 
