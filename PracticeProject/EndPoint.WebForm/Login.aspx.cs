@@ -20,14 +20,14 @@ public partial class Login : Page
         if (!Page.IsValid)
             return;
 
-        var request = new ILoginUser.LoginUserRequest
-        {
-            Email = tboxEmail.Text.Trim().ToLower(),
-            Password = tboxPassword.Text.Trim()
-        };
-
         try
         {
+            var request = new ILoginUser.LoginUserRequest
+            {
+                Email = tboxEmail.Text.Trim().ToLower(),
+                Password = tboxPassword.Text.Trim()
+            };
+
             var user = LoginUser.Execute(request);
 
             Session["UserId"] = user.Id;
@@ -45,6 +45,11 @@ public partial class Login : Page
         {
             lblMessage.ForeColor = Color.Red;
             lblMessage.Text = ex.Message;
+        }
+        catch (Exception)
+        {
+            lblMessage.ForeColor = Color.Red;
+            lblMessage.Text = "Something went wrong!\nTry again later.";
         }
     }
 }
