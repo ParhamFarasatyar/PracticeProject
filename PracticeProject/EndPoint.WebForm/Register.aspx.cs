@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Web.UI;
+using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
@@ -52,13 +53,11 @@ public partial class Register : Page
         }
         catch (AppException ex)
         {
-            lblMessage.ForeColor = Color.Red;
-            lblMessage.Text = ex.Message;
+            lblMessage.ShowError(ex.Message);
         }
         catch (Exception ex)
         {
-            lblMessage.ForeColor = Color.Red;
-            lblMessage.Text = "Something went wrong!\nTry again later.";
+            lblMessage.ShowError("Something went wrong!\nTry again later.");
 
             ExceptionLoggers.LogException(ex);
         }

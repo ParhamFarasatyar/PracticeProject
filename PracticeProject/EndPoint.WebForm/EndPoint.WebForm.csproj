@@ -156,6 +156,7 @@
     <Compile Include="EditUser.aspx.designer.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Extensions\LabelExtensions.cs" />
     <Compile Include="Extensions\QueryStringExtensions.cs" />
     <Compile Include="Helpers\ExceptionLoggers.cs" />
     <Compile Include="HomePage.aspx.cs">

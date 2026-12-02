@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Linq;
 using System.Web.UI.WebControls;
+using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
@@ -50,8 +51,7 @@ public partial class Administrator : AdminBasePage
 
         if (response is null)
         {
-            lblMessage.ForeColor = Color.Red;
-            lblMessage.Text = "Request failed.";
+            lblMessage.ShowError("Request failed.");
             return;
         }
 
@@ -102,8 +102,7 @@ public partial class Administrator : AdminBasePage
                 }
                 catch (Exception ex)
                 {
-                    lblMessage.ForeColor = Color.Red;
-                    lblMessage.Text = "Something went wrong!\nTry again later.";
+                    lblMessage.ShowError("Something went wrong!\nTry again later.");
 
                     ExceptionLoggers.LogException(ex);
                 }
@@ -140,13 +139,11 @@ public partial class Administrator : AdminBasePage
                 }
                 catch (AppException ex)
                 {
-                    lblMessage.ForeColor = Color.Red;
-                    lblMessage.Text = ex.Message;
+                    lblMessage.ShowError(ex.Message);
                 }
                 catch (Exception ex)
                 {
-                    lblMessage.ForeColor = Color.Red;
-                    lblMessage.Text = "Something went wrong!\nTry again later.";
+                    lblMessage.ShowError("Something went wrong!\nTry again later.");
 
                     ExceptionLoggers.LogException(ex);
                 }

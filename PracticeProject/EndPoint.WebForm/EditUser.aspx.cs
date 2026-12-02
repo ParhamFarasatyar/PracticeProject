@@ -32,8 +32,7 @@ public partial class EditUser : AdminBasePage
         }
         catch (AppException ex)
         {
-            lblMessage.ForeColor = Color.Red;
-            lblMessage.Text = ex.Message;
+            lblMessage.ShowError(ex.Message);
         }
         catch (Exception ex)
         {
@@ -89,8 +88,7 @@ public partial class EditUser : AdminBasePage
         }
         catch (AppException ex)
         {
-            lblMessage.ForeColor = Color.Red;
-            lblMessage.Text = ex.Message;
+            lblMessage.ShowError(ex.Message);
         }
         catch (Exception ex)
         {
