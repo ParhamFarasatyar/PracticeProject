@@ -1,8 +1,6 @@
 ﻿using Autofac;
 using PracticeProject.Application;
 using PracticeProject.Application.BaseInfos;
-using PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
-using PracticeProject.Application.SystemManagement.LogManagement.GetLogs;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.Security;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
@@ -12,6 +10,8 @@ using PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
 using PracticeProject.Application.BaseInfos.UserManagement.LoginUser;
 using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
 using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
+using PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
+using PracticeProject.Application.SystemManagement.LogManagement.GetLogs;
 using PracticeProject.Persistence.Contexts;
 using PracticeProject.Persistence.DataAccess.BaseInfos.LogManagement;
 using PracticeProject.Persistence.DataAccess.BaseInfos.PersonManagement;
