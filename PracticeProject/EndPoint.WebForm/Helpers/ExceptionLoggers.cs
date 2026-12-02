@@ -1,10 +1,8 @@
-﻿using Autofac.Integration.Web;
+﻿using System;
+using System.Diagnostics;
+using System.Web;
 using PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
 using PracticeProject.Domain.Exceptions;
-using System;
-using System.Diagnostics;
-using System.Runtime.Remoting.Contexts;
-using System.Web;
 
 namespace EndPoint.WebForm.Helpers;
 
