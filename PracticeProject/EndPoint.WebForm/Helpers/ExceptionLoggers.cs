@@ -1,14 +1,15 @@
-﻿using System;
-using System.Diagnostics;
-using System.Web;
+﻿using Autofac;
+using Autofac.Integration.Web;
 using PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
 using PracticeProject.Domain.Exceptions;
+using System;
+using System.Diagnostics;
+using System.Web;
 
 namespace EndPoint.WebForm.Helpers;
 
 public static class ExceptionLoggers
 {
-    public static ICreateLog CreateLog { get; set; }
     public static void LogException(Exception exception)
     {
         try
@@ -18,13 +19,19 @@ public static class ExceptionLoggers
             if (context is null)
                 return;
 
+            var containerProvider = ((IContainerProviderAccessor)context.ApplicationInstance).ContainerProvider;
+
+            var createLog = containerProvider
+                .RequestLifetime
+                .Resolve<ICreateLog>();
+
             int? userId = null;
 
             if (context.Session?["UserId"] is not null &&
                 int.TryParse(context.Session["UserId"].ToString(), out var id))
                 userId = id;
 
-            CreateLog.Execute(new ICreateLog.Request
+            createLog.Execute(new ICreateLog.Request
             {
                 Location = context.Request.Url?.AbsolutePath,
                 Ip = context.Request.UserHostAddress,
