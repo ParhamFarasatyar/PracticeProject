@@ -55,7 +55,9 @@ public partial class MainMaster : MasterPage
             }
         }
         else if (isUser)
+        {
             lblUserFullName.Text = fullName;
+        }
     }
 
     protected void btnMasterLogout_Click(object sender, EventArgs e)
