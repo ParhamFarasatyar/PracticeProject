@@ -1,8 +1,8 @@
 ﻿using Autofac;
 using PracticeProject.Application;
 using PracticeProject.Application.BaseInfos;
-using PracticeProject.Application.BaseInfos.LogManagement.CreateLog;
-using PracticeProject.Application.BaseInfos.LogManagement.GetLogs;
+using PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
+using PracticeProject.Application.SystemManagement.LogManagement.GetLogs;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.Security;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;

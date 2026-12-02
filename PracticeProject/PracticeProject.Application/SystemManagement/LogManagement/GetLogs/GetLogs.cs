@@ -1,7 +1,8 @@
 ﻿using System.Linq;
-using PracticeProject.Domain.BaseInfo.Logs;
+using PracticeProject.Application.BaseInfos;
+using PracticeProject.Domain.SystemManagement.Logs;
 
-namespace PracticeProject.Application.BaseInfos.LogManagement.GetLogs;
+namespace PracticeProject.Application.SystemManagement.LogManagement.GetLogs;
 
 public class GetLogs(ILogDataAccess logDataAccess) : IGetLogs
 {

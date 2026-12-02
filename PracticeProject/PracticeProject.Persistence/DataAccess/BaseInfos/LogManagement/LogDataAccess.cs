@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using PracticeProject.Application;
 using PracticeProject.Application.BaseInfos;
-using PracticeProject.Domain.BaseInfo.Logs;
+using PracticeProject.Domain.SystemManagement.Logs;
 
 namespace PracticeProject.Persistence.DataAccess.BaseInfos.LogManagement;
 

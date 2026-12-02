@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Web.UI.WebControls;
-using PracticeProject.Application.BaseInfos.LogManagement.GetLogs;
+using PracticeProject.Application.SystemManagement.LogManagement.GetLogs;
 
 namespace EndPoint.WebForm;
 

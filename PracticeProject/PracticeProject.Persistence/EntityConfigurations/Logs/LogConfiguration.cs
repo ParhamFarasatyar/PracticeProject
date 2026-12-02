@@ -1,5 +1,5 @@
 ﻿using System.Data.Entity.ModelConfiguration;
-using PracticeProject.Domain.BaseInfo.Logs;
+using PracticeProject.Domain.SystemManagement.Logs;
 
 namespace PracticeProject.Persistence.EntityConfigurations.Logs;
 

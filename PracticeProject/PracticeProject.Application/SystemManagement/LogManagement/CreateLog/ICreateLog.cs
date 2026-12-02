@@ -1,4 +1,4 @@
-﻿namespace PracticeProject.Application.BaseInfos.LogManagement.CreateLog;
+﻿namespace PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
 
 public interface ICreateLog
 {

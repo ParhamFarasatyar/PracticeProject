@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace PracticeProject.Domain.BaseInfo.Logs;
+namespace PracticeProject.Domain.SystemManagement.Logs;
 
 public class Log : IEntity
 {

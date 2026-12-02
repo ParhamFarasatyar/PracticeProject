@@ -1,5 +1,5 @@
 ﻿using System.Linq;
-using PracticeProject.Domain.BaseInfo.Logs;
+using PracticeProject.Domain.SystemManagement.Logs;
 
 namespace PracticeProject.Application.BaseInfos;
 

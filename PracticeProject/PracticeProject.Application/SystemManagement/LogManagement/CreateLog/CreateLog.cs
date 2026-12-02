@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Data;
-using PracticeProject.Domain.BaseInfo.Logs;
+using PracticeProject.Application.BaseInfos;
+using PracticeProject.Domain.SystemManagement.Logs;
 
-namespace PracticeProject.Application.BaseInfos.LogManagement.CreateLog;
+namespace PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
 
 public class CreateLog(ILogDataAccess logDataAccess, IDb db) : ICreateLog
 {
