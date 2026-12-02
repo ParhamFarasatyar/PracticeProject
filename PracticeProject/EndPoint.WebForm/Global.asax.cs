@@ -4,6 +4,7 @@ using System.Web;
 using Autofac;
 using Autofac.Integration.Web;
 using PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
+using PracticeProject.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
 
@@ -34,14 +35,14 @@ public class Global : HttpApplication, IContainerProviderAccessor
 
     protected void Application_Error(object sender, EventArgs e)
     {
-        var context = HttpContext.Current;
-        var exception = Server.GetLastError();
-
-        if (context is null || exception is null)
-            return;
-
         try
         {
+            var context = HttpContext.Current;
+            var exception = Server.GetLastError();
+
+            if (context is null || exception is null)
+                return;
+
             var createLog = ContainerProvider.RequestLifetime.Resolve<ICreateLog>();
 
             int? userId = null;
@@ -61,6 +62,10 @@ public class Global : HttpApplication, IContainerProviderAccessor
                 UserId = userId,
                 UserAgent = Context.Request.UserAgent
             });
+        }
+        catch (AppException ex)
+        {
+            Trace.TraceError(ex.Message);
         }
         catch (Exception logException)
         {
