@@ -43,9 +43,12 @@ public partial class Register : Page
             Session["IsAuthenticated"] = true;
 
             if (createdUser.Role == Role.User)
-                Response.Redirect("./Users.aspx");
+                Response.Redirect("./Users.aspx", false);
             else
-                Response.Redirect("./Administrator.aspx");
+                Response.Redirect("./Administrator.aspx", false);
+
+            Context.ApplicationInstance.CompleteRequest();
+            return;
         }
         catch (AppException ex)
         {

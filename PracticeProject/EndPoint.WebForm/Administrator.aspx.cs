@@ -104,7 +104,9 @@ public partial class Administrator : AdminBasePage
                 {
                     var userId = Convert.ToInt32(e.CommandArgument);
 
-                    Response.Redirect($"./EditUser.aspx?id={userId}");
+                    Response.Redirect($"./EditUser.aspx?id={userId}", false);
+                    Context.ApplicationInstance.CompleteRequest();
+                    return;
                 }
                 catch (Exception ex)
                 {
@@ -135,7 +137,8 @@ public partial class Administrator : AdminBasePage
                         Session["UserRole"] = null;
                         Session["UserFullName"] = null;
                         Session["IsAuthenticated"] = false;
-                        Response.Redirect("./Login.aspx");
+                        Response.Redirect("./Login.aspx", false);
+                        Context.ApplicationInstance.CompleteRequest();
                         return;
                     }
 
@@ -162,7 +165,9 @@ public partial class Administrator : AdminBasePage
 
     protected void btnAddUser_Click(object sender, EventArgs e)
     {
-        Response.Redirect("./AddUser.aspx");
+        Response.Redirect("./AddUser.aspx", false);
+        Context.ApplicationInstance.CompleteRequest();
+        return;
     }
 
     protected void btnPrevious_Click(object sender, EventArgs e)

@@ -12,10 +12,16 @@ public class UserBasePage : Page
 
         if (Session["UserId"] is null || Session["UserRole"] is null)
         {
-            Response.Redirect("./Login.aspx");
+            Response.Redirect("./Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
             return;
         }
 
-        if ((Role)Session["UserRole"] != Role.User) Response.Redirect("./AccessDenied.aspx");
+        if ((Role)Session["UserRole"] != Role.User)
+        {
+            Response.Redirect("./AccessDenied.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
+        }
     }
 }

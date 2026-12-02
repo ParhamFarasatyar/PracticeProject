@@ -15,6 +15,8 @@ public partial class Users : UserBasePage
         Session["UserFullName"] = null;
         Session["IsAuthenticated"] = false;
 
-        Response.Redirect("./Login.aspx");
+        Response.Redirect("./Login.aspx", false)
+        Context.ApplicationInstance.CompleteRequest();
+        return;
     }
 }

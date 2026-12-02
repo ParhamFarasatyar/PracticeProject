@@ -37,10 +37,13 @@ public partial class Login : Page
             Session["IsAuthenticated"] = true;
 
             if (user.Role == Role.Admin)
-                Response.Redirect("./Administrator.aspx");
+                Response.Redirect("./Administrator.aspx", false);
 
             else
-                Response.Redirect("./Users.aspx");
+                Response.Redirect("./Users.aspx", false);
+
+            Context.ApplicationInstance.CompleteRequest();
+            return;
         }
         catch (AppException ex)
         {

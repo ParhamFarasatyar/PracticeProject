@@ -35,7 +35,10 @@ public partial class AddUser : AdminBasePage
 
             CreateUser.Execute(request);
 
-            Response.Redirect("./Administrator.aspx");
+            Response.Redirect("./Administrator.aspx", false);
+
+            Context.ApplicationInstance.CompleteRequest();
+            return;
         }
         catch (AppException ex)
         {

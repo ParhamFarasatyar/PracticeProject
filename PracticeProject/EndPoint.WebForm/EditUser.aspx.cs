@@ -37,9 +37,11 @@ public partial class EditUser : AdminBasePage
         }
         catch (Exception ex)
         {
-            Response.Redirect("./Administrator.aspx");
+            Response.Redirect("./Administrator.aspx",false);
 
             ExceptionLoggers.LogException(ex);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
         }
     }
 
@@ -73,14 +75,17 @@ public partial class EditUser : AdminBasePage
                     Password: null
                 })
             {
-                Response.Redirect("./Administrator.aspx");
+                Response.Redirect("./Administrator.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
 
             UpdateUser.Execute(request);
 
-            Response.Redirect("./Administrator.aspx");
+            Response.Redirect("./Administrator.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
         }
         catch (AppException ex)
         {
@@ -89,9 +94,11 @@ public partial class EditUser : AdminBasePage
         }
         catch (Exception ex)
         {
-            Response.Redirect("./Administrator.aspx");
+            Response.Redirect("./Administrator.aspx", false);
 
             ExceptionLoggers.LogException(ex);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
         }
     }
 }
