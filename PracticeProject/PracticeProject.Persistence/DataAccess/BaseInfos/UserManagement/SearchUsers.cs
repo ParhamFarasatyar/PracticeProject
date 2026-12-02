@@ -21,6 +21,9 @@ public class SearchUsers(IDb db, ISearchPersons searchPersons) : ISearchUsers
 
         items = items.FilterById(request.Id);
 
+        if (request.Email is not null)
+            items = items.Where(i => i.Email.Contains(request.Email));
+
         if (request.KeyWords is not null)
             items = items.FilterByEmail(request.KeyWords);
 

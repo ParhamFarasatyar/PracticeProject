@@ -57,9 +57,8 @@ public class UserDataAccess(IDb db, ISearchUsers searchUsers) : IUserDataAccess
     {
         return searchUsers.Respond(new ISearchUsers.Request
         {
-            Id = excludedUserId,
             Email = email
-        }).Any(u => u.Id != excludedUserId);
+        }).Any(u => u.Email == email && u.Id != excludedUserId);
     }
 
     public IQueryable<User> GetAll()
