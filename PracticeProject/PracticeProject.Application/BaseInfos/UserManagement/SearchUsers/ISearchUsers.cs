@@ -11,7 +11,8 @@ public interface ISearchUsers
     public class Request
     {
         public int? Id { get; set; }
-        public string KeyWord { get; set; }
+        public string Email { get; set; }
+        public string[] KeyWords { get; set; }
         public ISearchPersons.Request PersonRequest { get; set; }
     }
 }

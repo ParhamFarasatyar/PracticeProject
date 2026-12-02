@@ -31,30 +31,22 @@ public partial class Administrator : AdminBasePage
         }
     }
 
-    private void BindUsers(string keyword = "")
+    private void BindUsers(string keyword = null)
     {
         var response = GetUsersPage.Respond(new IGetUsersPage.Request
         {
             PageNumber = CurrentPage,
             SearchRequest = new ISearchUsers.Request
             {
-                KeyWord = keyword
+                KeyWords = string.IsNullOrWhiteSpace(keyword) ? null : keyword.Split(' '),
+                PersonRequest = string.IsNullOrWhiteSpace(tboxSearchFirstNameOrLastName.Text)
+                ? null
+                : new ISearchPersons.Request
+                {
+                    Keywords = tboxSearchFirstNameOrLastName.Text.Trim().Split(' ')
+                }
             }
         });
-
-        if (!string.IsNullOrWhiteSpace(tboxSearchFirstNameOrLastName.Text))
-            response = GetUsersPage.Respond(new IGetUsersPage.Request
-            {
-                PageNumber = CurrentPage,
-                SearchRequest = new ISearchUsers.Request
-                {
-                    KeyWord = keyword,
-                    PersonRequest = new ISearchPersons.Request
-                    {
-                        Keyword = tboxSearchFirstNameOrLastName.Text.Trim()
-                    }
-                }
-            });
 
         if (response is null)
         {

@@ -36,7 +36,7 @@ public class UserDataAccess(IDb db, ISearchUsers searchUsers) : IUserDataAccess
     {
         return searchUsers.Respond(new ISearchUsers.Request
         {
-            KeyWord = email
+            Email = email
         }).SingleOrDefault(r => r.Email == email);
     }
 
@@ -49,7 +49,7 @@ public class UserDataAccess(IDb db, ISearchUsers searchUsers) : IUserDataAccess
     {
         return searchUsers.Respond(new ISearchUsers.Request
         {
-            KeyWord = email
+            Email = email
         }).Any();
     }
 
@@ -58,7 +58,7 @@ public class UserDataAccess(IDb db, ISearchUsers searchUsers) : IUserDataAccess
         return searchUsers.Respond(new ISearchUsers.Request
         {
             Id = excludedUserId,
-            KeyWord = email
+            Email = email
         }).Any(u => u.Id != excludedUserId);
     }
 

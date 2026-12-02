@@ -21,8 +21,8 @@ public class SearchPersons(IDb db) : ISearchPersons
         if (request.Id.HasValue)
             items = items.FilterById(request.Id);
 
-        if (!string.IsNullOrEmpty(request.Keyword))
-            items = items.FilterByName(request.Keyword);
+        if (request.Keywords is not null)
+            items = items.FilterByName(request.Keywords);
 
         return items;
     }
