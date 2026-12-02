@@ -3,7 +3,7 @@ using PracticeProject.Application;
 using PracticeProject.Application.BaseInfos;
 using PracticeProject.Domain.SystemManagement.Logs;
 
-namespace PracticeProject.Persistence.DataAccess.BaseInfos.LogManagement;
+namespace PracticeProject.Persistence.DataAccess.SystemManagement.LogManagement;
 
 public class LogDataAccess(IDb db) : ILogDataAccess
 {

@@ -13,7 +13,7 @@ using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
 using PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
 using PracticeProject.Application.SystemManagement.LogManagement.GetLogs;
 using PracticeProject.Persistence.Contexts;
-using PracticeProject.Persistence.DataAccess.BaseInfos.LogManagement;
+using PracticeProject.Persistence.DataAccess.SystemManagement.LogManagement;
 using PracticeProject.Persistence.DataAccess.BaseInfos.PersonManagement;
 using PracticeProject.Persistence.DataAccess.BaseInfos.Security;
 using PracticeProject.Persistence.DataAccess.BaseInfos.UserManagement;
