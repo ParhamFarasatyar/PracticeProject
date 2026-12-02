@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Web.UI;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.LoginUser;
 using PracticeProject.Domain.BaseInfo.Users;
 using PracticeProject.Domain.Exceptions;
@@ -46,10 +47,12 @@ public partial class Login : Page
             lblMessage.ForeColor = Color.Red;
             lblMessage.Text = ex.Message;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             lblMessage.ForeColor = Color.Red;
             lblMessage.Text = "Something went wrong!\nTry again later.";
+
+            ExceptionLoggers.LogException(ex);
         }
     }
 }

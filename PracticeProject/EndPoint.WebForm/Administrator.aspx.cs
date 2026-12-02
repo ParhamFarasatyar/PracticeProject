@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Linq;
 using System.Web.UI.WebControls;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
@@ -105,10 +106,12 @@ public partial class Administrator : AdminBasePage
 
                     Response.Redirect($"./EditUser.aspx?id={userId}");
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
                     lblMessage.ForeColor = Color.Red;
                     lblMessage.Text = "Something went wrong!\nTry again later.";
+
+                    ExceptionLoggers.LogException(ex);
                 }
 
                 break;
@@ -145,10 +148,12 @@ public partial class Administrator : AdminBasePage
                     lblMessage.ForeColor = Color.Red;
                     lblMessage.Text = ex.Message;
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
                     lblMessage.ForeColor = Color.Red;
                     lblMessage.Text = "Something went wrong!\nTry again later.";
+
+                    ExceptionLoggers.LogException(ex);
                 }
 
                 break;

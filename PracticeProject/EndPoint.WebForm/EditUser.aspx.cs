@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using EndPoint.WebForm.Extensions;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUserById;
 using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
@@ -34,9 +35,11 @@ public partial class EditUser : AdminBasePage
             lblMessage.ForeColor = Color.Red;
             lblMessage.Text = ex.Message;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             Response.Redirect("./Administrator.aspx");
+
+            ExceptionLoggers.LogException(ex);
         }
     }
 
@@ -84,9 +87,11 @@ public partial class EditUser : AdminBasePage
             lblMessage.ForeColor = Color.Red;
             lblMessage.Text = ex.Message;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             Response.Redirect("./Administrator.aspx");
+
+            ExceptionLoggers.LogException(ex);
         }
     }
 }
