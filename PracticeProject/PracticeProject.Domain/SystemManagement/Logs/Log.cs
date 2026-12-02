@@ -4,6 +4,7 @@ namespace PracticeProject.Domain.SystemManagement.Logs;
 
 public class Log : IEntity
 {
+    public int Id { get; set; }
     public DateTime Date { get; set; }
     public string Location { get; set; }
     public string Ip { get; set; }
@@ -13,5 +14,4 @@ public class Log : IEntity
     public string RequestMethod { get; set; }
     public int? UserId { get; set; }
     public string UserAgent { get; set; }
-    public int Id { get; set; }
 }
