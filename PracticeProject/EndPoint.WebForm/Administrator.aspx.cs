@@ -99,16 +99,25 @@ public partial class Administrator : AdminBasePage
         switch (e.CommandName)
         {
             case "EditUser":
-                var userId = Convert.ToInt32(e.CommandArgument);
+                try
+                {
+                    var userId = Convert.ToInt32(e.CommandArgument);
 
-                Response.Redirect($"./EditUser.aspx?id={userId}");
+                    Response.Redirect($"./EditUser.aspx?id={userId}");
+                }
+                catch (Exception)
+                {
+                    lblMessage.ForeColor = Color.Red;
+                    lblMessage.Text = "Something went wrong!\nTry again later.";
+                }
+
                 break;
 
             case "DeleteUser":
                 try
                 {
                     var ids = e.CommandArgument.ToString().Split(',');
-                    userId = Convert.ToInt32(ids[0]);
+                    var userId = Convert.ToInt32(ids[0]);
                     var personId = Convert.ToInt32(ids[1]);
 
                     DeleteUser.Execute(new IDeleteUser.Request
@@ -135,6 +144,11 @@ public partial class Administrator : AdminBasePage
                 {
                     lblMessage.ForeColor = Color.Red;
                     lblMessage.Text = ex.Message;
+                }
+                catch (Exception)
+                {
+                    lblMessage.ForeColor = Color.Red;
+                    lblMessage.Text = "Something went wrong!\nTry again later.";
                 }
 
                 break;
