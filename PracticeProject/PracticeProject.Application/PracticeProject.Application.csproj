@@ -52,7 +52,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="BaseInfos\Extensions\SearchExtensions.cs" />
+    <Compile Include="BaseInfos\Extensions\QueryableExtensions.cs" />
     <Compile Include="BaseInfos\ILogDataAccess.cs" />
     <Compile Include="BaseInfos\IPersonDataAccess.cs" />
     <Compile Include="SystemManagement\LogManagement\CreateLog\CreateLog.cs" />
