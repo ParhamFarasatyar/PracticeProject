@@ -1,9 +1,10 @@
-﻿using System.Linq;
-using PracticeProject.Application;
+﻿using PracticeProject.Application;
 using PracticeProject.Application.BaseInfos.Extensions;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
+using PracticeProject.Domain.BaseInfo.Persons;
 using PracticeProject.Domain.BaseInfo.Users;
+using System.Linq;
 
 namespace PracticeProject.Persistence.DataAccess.BaseInfos.UserManagement;
 
@@ -25,10 +26,15 @@ public class SearchUsers(IDb db, ISearchPersons searchPersons) : ISearchUsers
             items = items.Where(i => i.Email.Contains(request.Email));
 
         if (request.KeyWords is not null)
-            items = items.FilterByEmail(request.KeyWords);
+            items = items.Where(i => 
+            request.KeyWords.Any(keyword => 
+            i.Email.Contains(keyword)));
 
         if (request.PersonRequest is not null)
-            items = items.FilterByPerson(searchPersons.Respond(request.PersonRequest));
+            items = from user in items
+                    join person in searchPersons.Respond(request.PersonRequest)
+                        on user.PersonId equals person.Id
+                    select user;
 
         return items;
     }
