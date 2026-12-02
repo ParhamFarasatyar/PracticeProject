@@ -160,16 +160,6 @@ public partial class Administrator : AdminBasePage
         Response.Redirect("./AddUser.aspx");
     }
 
-    protected void btnLogout_Click(object sender, EventArgs e)
-    {
-        Session["UserId"] = null;
-        Session["UserRole"] = null;
-        Session["UserFullName"] = null;
-        Session["IsAuthenticated"] = false;
-
-        Response.Redirect("./Login.aspx");
-    }
-
     protected void btnPrevious_Click(object sender, EventArgs e)
     {
         if (CurrentPage > 1)
