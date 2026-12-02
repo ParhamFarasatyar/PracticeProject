@@ -89,29 +89,18 @@ public partial class Administrator : AdminBasePage
 
     protected void gvUsers_RowCommand(object sender, GridViewCommandEventArgs e)
     {
-        switch (e.CommandName)
+        try
         {
-            case "EditUser":
-                try
-                {
+            switch (e.CommandName)
+            {
+                case "EditUser":
                     var userId = Convert.ToInt32(e.CommandArgument);
 
                     Response.Redirect($"./EditUser.aspx?id={userId}", false);
                     Context.ApplicationInstance.CompleteRequest();
                     return;
-                }
-                catch (Exception ex)
-                {
-                    lblMessage.ShowError("Something went wrong!\nTry again later.");
 
-                    ExceptionLoggers.LogException(ex);
-                }
-
-                break;
-
-            case "DeleteUser":
-                try
-                {
+                case "DeleteUser":
                     var ids = e.CommandArgument.ToString().Split(',');
                     var userId = Convert.ToInt32(ids[0]);
                     var personId = Convert.ToInt32(ids[1]);
@@ -136,44 +125,44 @@ public partial class Administrator : AdminBasePage
                     BindUsers();
                     lblMessage.ForeColor = Color.Green;
                     lblMessage.Text = "User deleted successfully.";
-                }
-                catch (AppException ex)
-                {
-                    lblMessage.ShowError(ex.Message);
-                }
-                catch (Exception ex)
-                {
-                    lblMessage.ShowError("Something went wrong!\nTry again later.");
-
-                    ExceptionLoggers.LogException(ex);
-                }
-
-                break;
+            }
         }
+        catch (AppException ex)
+        {
+            lblMessage.ShowError(ex.Message);
+        }
+        catch (Exception ex)
+        {
+            lblMessage.ShowError("Something went wrong!\nTry again later.");
+
+            ExceptionLoggers.LogException(ex);
+        }
+    }
+}
     }
 
     protected void btnAddUser_Click(object sender, EventArgs e)
-    {
-        Response.Redirect("./AddUser.aspx", false);
-        Context.ApplicationInstance.CompleteRequest();
-        return;
-    }
+{
+    Response.Redirect("./AddUser.aspx", false);
+    Context.ApplicationInstance.CompleteRequest();
+    return;
+}
 
-    protected void btnPrevious_Click(object sender, EventArgs e)
+protected void btnPrevious_Click(object sender, EventArgs e)
+{
+    if (CurrentPage > 1)
     {
-        if (CurrentPage > 1)
-        {
-            CurrentPage--;
-            BindUsers();
-        }
+        CurrentPage--;
+        BindUsers();
     }
+}
 
-    protected void btnNext_Click(object sender, EventArgs e)
+protected void btnNext_Click(object sender, EventArgs e)
+{
+    if (btnNext.Enabled)
     {
-        if (btnNext.Enabled)
-        {
-            CurrentPage++;
-            BindUsers();
-        }
+        CurrentPage++;
+        BindUsers();
     }
+}
 }
