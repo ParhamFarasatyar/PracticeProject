@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
 using PracticeProject.Domain.BaseInfo.Users;
@@ -41,10 +42,12 @@ public partial class AddUser : AdminBasePage
             lblMessage.ForeColor = Color.Red;
             lblMessage.Text = ex.Message;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             lblMessage.ForeColor = Color.Red;
-            lblMessage.Text = "Something went wrong!\nTry again later.";
+            lblMessage.Text = "Something went wrong!\nTry again later.";\
+
+            ExceptionLoggers.LogException(ex);
         }
     }
 }
