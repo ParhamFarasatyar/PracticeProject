@@ -41,5 +41,10 @@ public partial class AddUser : AdminBasePage
             lblMessage.ForeColor = Color.Red;
             lblMessage.Text = ex.Message;
         }
+        catch (Exception)
+        {
+            lblMessage.ForeColor = Color.Red;
+            lblMessage.Text = "Something went wrong!\nTry again later.";
+        }
     }
 }
