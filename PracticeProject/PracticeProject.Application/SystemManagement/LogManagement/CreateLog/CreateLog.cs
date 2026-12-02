@@ -14,7 +14,7 @@ public class CreateLog(ILogDataAccess logDataAccess, IDb db) : ICreateLog
 
         var log = new Log
         {
-            Date = DateTime.UtcNow,
+            Date = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "Iran Standard Time"),
             Location = request.Location,
             Ip = request.Ip,
             Description = request.Description,
