@@ -102,7 +102,7 @@ public partial class Administrator : AdminBasePage
 
                 case "DeleteUser":
                     var ids = e.CommandArgument.ToString().Split(',');
-                    var userId = Convert.ToInt32(ids[0]);
+                    userId = Convert.ToInt32(ids[0]);
                     var personId = Convert.ToInt32(ids[1]);
 
                     DeleteUser.Execute(new IDeleteUser.Request
@@ -119,12 +119,12 @@ public partial class Administrator : AdminBasePage
                         Session["IsAuthenticated"] = false;
                         Response.Redirect("./Login.aspx", false);
                         Context.ApplicationInstance.CompleteRequest();
-                        return;
                     }
 
                     BindUsers();
                     lblMessage.ForeColor = Color.Green;
                     lblMessage.Text = "User deleted successfully.";
+                    return;
             }
         }
         catch (AppException ex)
@@ -138,31 +138,29 @@ public partial class Administrator : AdminBasePage
             ExceptionLoggers.LogException(ex);
         }
     }
-}
-    }
 
     protected void btnAddUser_Click(object sender, EventArgs e)
-{
-    Response.Redirect("./AddUser.aspx", false);
-    Context.ApplicationInstance.CompleteRequest();
-    return;
-}
-
-protected void btnPrevious_Click(object sender, EventArgs e)
-{
-    if (CurrentPage > 1)
     {
-        CurrentPage--;
-        BindUsers();
+        Response.Redirect("./AddUser.aspx", false);
+        Context.ApplicationInstance.CompleteRequest();
+        return;
     }
-}
 
-protected void btnNext_Click(object sender, EventArgs e)
-{
-    if (btnNext.Enabled)
+    protected void btnPrevious_Click(object sender, EventArgs e)
     {
-        CurrentPage++;
-        BindUsers();
+        if (CurrentPage > 1)
+        {
+            CurrentPage--;
+            BindUsers();
+        }
     }
-}
+
+    protected void btnNext_Click(object sender, EventArgs e)
+    {
+        if (btnNext.Enabled)
+        {
+            CurrentPage++;
+            BindUsers();
+        }
+    }
 }
