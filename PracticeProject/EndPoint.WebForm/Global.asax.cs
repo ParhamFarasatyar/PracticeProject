@@ -36,7 +36,6 @@ public class Global : HttpApplication, IContainerProviderAccessor
     {
         try
         {
-            
             var exception = Server.GetLastError();
 
             if (exception is null)
