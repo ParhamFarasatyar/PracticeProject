@@ -21,7 +21,7 @@ public partial class Login : Page
         if (!Page.IsValid)
             return;
 
-        try
+        this.ExecuteSafely(() =>
         {
             var request = new ILoginUser.LoginUserRequest
             {
@@ -43,17 +43,6 @@ public partial class Login : Page
                 Response.Redirect("./Users.aspx", false);
 
             Context.ApplicationInstance.CompleteRequest();
-            return;
-        }
-        catch (AppException ex)
-        {
-            lblMessage.ShowError(ex.Message);
-        }
-        catch (Exception ex)
-        {
-            lblMessage.ShowError("Something went wrong!\nTry again later.");
-
-            ExceptionLoggers.LogException(ex);
-        }
+        }, lblMessage);
     }
 }

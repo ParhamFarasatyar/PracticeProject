@@ -19,7 +19,8 @@ public partial class EditUser : AdminBasePage
     {
         if (IsPostBack)
             return;
-        try
+        
+        this.ExecuteSafely(() =>
         {
             var user = GetUserById.Execute(UserId);
 
@@ -28,19 +29,7 @@ public partial class EditUser : AdminBasePage
             tboxAge.Text = user.Person.Age.ToString();
             tboxEmail.Text = user.Email;
             tboxPassword.Text = user.Password;
-        }
-        catch (AppException ex)
-        {
-            lblMessage.ShowError(ex.Message);
-        }
-        catch (Exception ex)
-        {
-            Response.Redirect("./Administrator.aspx",false);
-
-            ExceptionLoggers.LogException(ex);
-            Context.ApplicationInstance.CompleteRequest();
-            return;
-        }
+        }, lblMessage);
     }
 
     protected void btnSubmit_Click(object sender, EventArgs e)
@@ -48,7 +37,7 @@ public partial class EditUser : AdminBasePage
         if (!Page.IsValid)
             return;
 
-        try
+        this.ExecuteSafely(() =>
         {
             var request = new IUpdateUser.Request
             {
@@ -77,25 +66,11 @@ public partial class EditUser : AdminBasePage
                 Context.ApplicationInstance.CompleteRequest();
                 return;
             }
-
-
+            
             UpdateUser.Execute(request);
 
             Response.Redirect("./Administrator.aspx", false);
             Context.ApplicationInstance.CompleteRequest();
-            return;
-        }
-        catch (AppException ex)
-        {
-            lblMessage.ShowError(ex.Message);
-        }
-        catch (Exception ex)
-        {
-            Response.Redirect("./Administrator.aspx", false);
-
-            ExceptionLoggers.LogException(ex);
-            Context.ApplicationInstance.CompleteRequest();
-            return;
-        }
+        }, lblMessage);
     }
 }

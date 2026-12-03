@@ -89,7 +89,7 @@ public partial class Administrator : AdminBasePage
 
     protected void gvUsers_RowCommand(object sender, GridViewCommandEventArgs e)
     {
-        try
+        this.ExecuteSafely(() =>
         {
             switch (e.CommandName)
             {
@@ -126,17 +126,7 @@ public partial class Administrator : AdminBasePage
                     lblMessage.Text = "User deleted successfully.";
                     return;
             }
-        }
-        catch (AppException ex)
-        {
-            lblMessage.ShowError(ex.Message);
-        }
-        catch (Exception ex)
-        {
-            lblMessage.ShowError("Something went wrong!\nTry again later.");
-
-            ExceptionLoggers.LogException(ex);
-        }
+        }, lblMessage);
     }
 
     protected void btnAddUser_Click(object sender, EventArgs e)
