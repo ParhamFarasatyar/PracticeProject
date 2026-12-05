@@ -1,13 +1,11 @@
 ﻿using System;
-using System.Web.UI;
-using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
 using PracticeProject.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm;
 
-public partial class Register : Page
+public partial class Register : BasePage
 {
     public ICreateUser CreateUserUseCase { get; set; }
 
@@ -20,7 +18,7 @@ public partial class Register : Page
         if (!Page.IsValid)
             return;
 
-        TryCatchException.Execute(() =>
+        TryCatchException(() =>
         {
             var request = new ICreateUser.Request
             {

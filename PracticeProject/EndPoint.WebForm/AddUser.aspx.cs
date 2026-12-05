@@ -1,5 +1,4 @@
 ﻿using System;
-using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
 using PracticeProject.Domain.BaseInfo.Users;
@@ -19,7 +18,7 @@ public partial class AddUser : AdminBasePage
         if (!Page.IsValid)
             return;
         
-        TryCatchException.Execute(() =>
+        TryCatchException(() =>
         {
             var request = new ICreateUser.Request
             {

@@ -1,6 +1,5 @@
 ﻿using System;
 using EndPoint.WebForm.Extensions;
-using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUserById;
 using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
@@ -19,7 +18,7 @@ public partial class EditUser : AdminBasePage
         if (IsPostBack)
             return;
         
-        TryCatchException.Execute(() =>
+        TryCatchException(() =>
         {
             var user = GetUserById.Execute(UserId);
 
@@ -36,7 +35,7 @@ public partial class EditUser : AdminBasePage
         if (!Page.IsValid)
             return;
 
-        TryCatchException.Execute(() =>
+        TryCatchException(() =>
         {
             var request = new IUpdateUser.Request
             {

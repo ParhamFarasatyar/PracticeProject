@@ -3,7 +3,6 @@ using System.Drawing;
 using System.Linq;
 using System.Web.UI.WebControls;
 using EndPoint.WebForm.Extensions;
-using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
@@ -88,7 +87,7 @@ public partial class Administrator : AdminBasePage
 
     protected void gvUsers_RowCommand(object sender, GridViewCommandEventArgs e)
     {
-        TryCatchException.Execute(() =>
+        TryCatchException(() =>
         {
             switch (e.CommandName)
             {

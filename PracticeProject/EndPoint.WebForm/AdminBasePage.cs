@@ -1,10 +1,9 @@
 ﻿using System;
-using System.Web.UI;
 using PracticeProject.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm;
 
-public class AdminBasePage : Page
+public class AdminBasePage : BasePage
 {
     protected override void OnInit(EventArgs e)
     {
@@ -24,4 +23,6 @@ public class AdminBasePage : Page
             return;
         }
     }
+    
+
 }
