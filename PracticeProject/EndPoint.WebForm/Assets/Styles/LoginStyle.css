@@ -171,6 +171,67 @@
     font-size: 12px;
 }
 
+/* Password field */
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+/* Reserve space for the toggle button */
+.password-field .form-control {
+    padding-right: 48px;
+}
+
+/* Password visibility button */
+.password-toggle {
+    position: absolute;
+    top: 24px;
+    right: 10px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    color: #94a3b8;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.password-toggle:hover {
+    color: #60a5fa;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.password-toggle .eye-off-icon {
+    display: none;
+}
+
+.password-toggle.show-password .eye-icon {
+    display: none;
+}
+
+.password-toggle.show-password .eye-off-icon {
+    display: block;
+}
+
 @media (max-width: 576px) {
     .login-card {
         padding: 38px 24px 26px;
