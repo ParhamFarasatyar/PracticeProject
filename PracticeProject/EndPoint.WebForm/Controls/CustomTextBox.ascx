@@ -8,7 +8,8 @@
     Display="Dynamic"
     ControlToValidate="tboxInput"
     ErrorMessage="This field is required"
-    Enabled="False"></asp:RequiredFieldValidator>
+    Enabled="False"
+    ForeColor="Red"></asp:RequiredFieldValidator>
     
 <asp:RangeValidator 
     ID="rvInput"
@@ -16,7 +17,8 @@
     Display="Dynamic"
     ControlToValidate="tboxInput"
     ErrorMessage="Out of range input"
-    Enabled="False"></asp:RangeValidator>
+    Enabled="False"
+    ForeColor="Red"></asp:RangeValidator>
     
 <asp:RegularExpressionValidator 
     ID="revInput"
@@ -24,4 +26,5 @@
     Display="Dynamic"
     ErrorMessage="Input doesn't match with pattern"
     Enabled="False"
-    ControlToValidate="tboxInput"></asp:RegularExpressionValidator>
+    ControlToValidate="tboxInput"
+    ForeColor="Red"></asp:RegularExpressionValidator>
