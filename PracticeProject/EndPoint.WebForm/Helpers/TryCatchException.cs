@@ -1,14 +1,13 @@
 ﻿using System;
-using System.Web.UI;
 using System.Web.UI.WebControls;
-using EndPoint.WebForm.Helpers;
+using EndPoint.WebForm.Extensions;
 using PracticeProject.Domain.Exceptions;
 
-namespace EndPoint.WebForm.Extensions;
+namespace EndPoint.WebForm.Helpers;
 
-public static class PageExtensions
+public static class TryCatchException
 {
-    public static void ExecuteSafely(this Page page, Action action, Label label)
+    public static void Execute(Action action, Label label)
     {
         try
         {

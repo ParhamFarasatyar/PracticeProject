@@ -8,7 +8,6 @@ using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
 using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
-using PracticeProject.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
 
@@ -89,7 +88,7 @@ public partial class Administrator : AdminBasePage
 
     protected void gvUsers_RowCommand(object sender, GridViewCommandEventArgs e)
     {
-        this.ExecuteSafely(() =>
+        TryCatchException.Execute(() =>
         {
             switch (e.CommandName)
             {

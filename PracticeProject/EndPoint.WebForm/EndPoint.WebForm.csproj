@@ -157,9 +157,9 @@
       <DependentUpon>EditUser.aspx</DependentUpon>
     </Compile>
     <Compile Include="Extensions\LabelExtensions.cs" />
-    <Compile Include="Extensions\PageExtensions.cs" />
     <Compile Include="Extensions\QueryStringExtensions.cs" />
     <Compile Include="Helpers\ExceptionLoggers.cs" />
+    <Compile Include="Helpers\TryCatchException.cs" />
     <Compile Include="HomePage.aspx.cs">
       <DependentUpon>HomePage.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

@@ -1,17 +1,15 @@
 ﻿using System;
-using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
 using PracticeProject.Domain.BaseInfo.Users;
-using PracticeProject.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
 
 public partial class AddUser : AdminBasePage
 {
     public ICreateUser CreateUser { get; set; }
-
+    
     protected void Page_Load(object sender, EventArgs e)
     {
     }
@@ -21,7 +19,7 @@ public partial class AddUser : AdminBasePage
         if (!Page.IsValid)
             return;
         
-        this.ExecuteSafely(() =>
+        TryCatchException.Execute(() =>
         {
             var request = new ICreateUser.Request
             {

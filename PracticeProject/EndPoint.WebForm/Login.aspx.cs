@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Web.UI;
-using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.LoginUser;
 using PracticeProject.Domain.BaseInfo.Users;
-using PracticeProject.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
 
@@ -21,7 +19,7 @@ public partial class Login : Page
         if (!Page.IsValid)
             return;
 
-        this.ExecuteSafely(() =>
+        TryCatchException.Execute(() =>
         {
             var request = new ILoginUser.LoginUserRequest
             {
