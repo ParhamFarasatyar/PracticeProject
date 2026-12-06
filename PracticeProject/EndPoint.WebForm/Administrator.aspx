@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Administrator.aspx.cs" Inherits="EndPoint.WebForm.Administrator" %>
+<%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/AdministratorStyle.css" rel="stylesheet" />
@@ -15,8 +16,18 @@
 
     <div class="admin-container">
         <div id="searchBox" class="d-flex flex-row mb-3">
-            <asp:TextBox ID="tboxSearchEmail" runat="server" CssClass="form-control" placeholder="Search for user by email" MaxLength="100"></asp:TextBox>
-            <asp:TextBox ID="tboxSearchFirstNameOrLastName" runat="server" CssClass="form-control" placeholder="Search for user by firstname or lastname" MaxLength="100"></asp:TextBox>
+            <string:StringTextBox
+                ID="tboxSearchEmail"
+                runat="server"
+                CssClass="form-control"
+                Placeholder="Search for user by email"
+                MaxLength="100"></string:StringTextBox>
+            <string:StringTextBox 
+                ID="tboxSearchFirstNameOrLastName" 
+                runat="server"
+                CssClass="form-control"
+                Placeholder="Search for user by firstname or lastname"
+                MaxLength="100"></string:StringTextBox>
 
             <asp:LinkButton
                 ID="btnSearch"

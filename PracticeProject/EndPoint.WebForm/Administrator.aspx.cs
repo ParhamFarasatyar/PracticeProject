@@ -38,11 +38,11 @@ public partial class Administrator : AdminBasePage
             SearchRequest = new ISearchUsers.Request
             {
                 KeyWords = string.IsNullOrWhiteSpace(keyword) ? null : keyword.Split(' '),
-                PersonRequest = string.IsNullOrWhiteSpace(tboxSearchFirstNameOrLastName.Text)
+                PersonRequest = string.IsNullOrWhiteSpace(tboxSearchFirstNameOrLastName.Value)
                 ? null
                 : new ISearchPersons.Request
                 {
-                    Keywords = tboxSearchFirstNameOrLastName.Text.Trim().Split(' ')
+                    Keywords = tboxSearchFirstNameOrLastName.Value.Split(' ')
                 }
             }
         });
@@ -82,7 +82,7 @@ public partial class Administrator : AdminBasePage
     protected void btnSearch_Click(object sender, EventArgs e)
     {
         CurrentPage = 1;
-        BindUsers(tboxSearchEmail.Text.Trim());
+        BindUsers(tboxSearchEmail.Value);
     }
 
     protected void gvUsers_RowCommand(object sender, GridViewCommandEventArgs e)

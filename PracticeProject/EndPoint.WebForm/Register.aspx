@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Register.aspx.cs" Inherits="EndPoint.WebForm.Register" %>
+<%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/RegisterStyle.css" rel="stylesheet" />
@@ -20,29 +21,23 @@
             </header>
 
             <div class="register-fields">
-                <asp:TextBox
+                <string:StringTextBox
                     ID="tboxFirstName"
                     runat="server"
-                    placeholder="First Name"
+                    Placeholder="First Name"
                     CssClass="form-control"
-                    MaxLength="100">
-                </asp:TextBox>
-                <asp:RequiredFieldValidator
-                    ID="rfvFirstName"
-                    runat="server"
-                    ErrorMessage="First name required"
-                    ForeColor="Red"
-                    ControlToValidate="tboxFirstName"
-                    Display="Dynamic">
-                </asp:RequiredFieldValidator>
+                    MaxLength="100"
+                    IsRequired="True"
+                    RequiredErrorMessage="First name required">
+                </string:StringTextBox>
 
-                <asp:TextBox
+                <string:StringTextBox
                     ID="tboxLastName"
                     runat="server"
-                    placeholder="Last Name"
+                    Placeholder="Last Name"
                     CssClass="form-control"
                     MaxLength="100">
-                </asp:TextBox>
+                </string:StringTextBox>
 
                 <asp:TextBox
                     ID="tboxAge"

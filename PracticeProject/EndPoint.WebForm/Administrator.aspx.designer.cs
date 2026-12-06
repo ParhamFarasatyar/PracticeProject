@@ -15,22 +15,13 @@ namespace EndPoint.WebForm
     {
 
         /// <summary>
-        /// adminForm control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm adminForm;
-
-        /// <summary>
         /// tboxSearchEmail control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxSearchEmail;
+        protected global::EndPoint.WebForm.Controls.StringTextBox tboxSearchEmail;
 
         /// <summary>
         /// tboxSearchFirstNameOrLastName control.
@@ -39,7 +30,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxSearchFirstNameOrLastName;
+        protected global::EndPoint.WebForm.Controls.StringTextBox tboxSearchFirstNameOrLastName;
 
         /// <summary>
         /// btnSearch control.
@@ -58,15 +49,6 @@ namespace EndPoint.WebForm
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAddUser;
-
-        /// <summary>
-        /// btnLogout control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnLogout;
 
         /// <summary>
         /// gvUsers control.
@@ -112,5 +94,19 @@ namespace EndPoint.WebForm
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMessage;
+
+        /// <summary>
+        /// Master property.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated property.
+        /// </remarks>
+        public new EndPoint.WebForm.MasterPages.MainMaster Master
+        {
+            get
+            {
+                return ((EndPoint.WebForm.MasterPages.MainMaster)(base.Master));
+            }
+        }
     }
 }

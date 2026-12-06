@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="EditUser.aspx.cs" Inherits="EndPoint.WebForm.EditUser" %>
+<%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/EditUserStyle.css" rel="stylesheet" />
@@ -49,14 +50,22 @@
 
                         <div class="form-group">
                             <label for="<%= tboxFirstName.ClientID %>">First Name</label>
-                            <asp:TextBox ID="tboxFirstName" runat="server"
-                                placeholder="Enter first name" CssClass="form-control" MaxLength="100" />
+                            <string:StringTextBox
+                                ID="tboxFirstName"
+                                runat="server"
+                                Placeholder="Enter first name" 
+                                CssClass="form-control"
+                                MaxLength="100" />
                         </div>
 
                         <div class="form-group">
                             <label for="<%= tboxLastName.ClientID %>">Last Name</label>
-                            <asp:TextBox ID="tboxLastName" runat="server"
-                                placeholder="Enter last name" CssClass="form-control" MaxLength="100" />
+                            <string:StringTextBox
+                                ID="tboxLastName"
+                                runat="server"
+                                Placeholder="Enter last name"
+                                CssClass="form-control"
+                                MaxLength="100" />
                         </div>
 
                         <div class="form-group">

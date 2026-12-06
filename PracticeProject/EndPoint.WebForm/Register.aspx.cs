@@ -22,8 +22,8 @@ public partial class Register : BasePage
         {
             var request = new ICreateUser.Request
             {
-                FirstName = tboxFirstName.Text.Trim(),
-                LastName = tboxLastName.Text.Trim(),
+                FirstName = tboxFirstName.Value,
+                LastName = tboxLastName.Value,
                 Age = Convert.ToInt32(tboxAge.Text.Trim()),
                 Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = Role.User,

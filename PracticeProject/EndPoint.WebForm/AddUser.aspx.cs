@@ -22,8 +22,8 @@ public partial class AddUser : AdminBasePage
         {
             var request = new ICreateUser.Request
             {
-                FirstName = tboxFirstName.Text.Trim(),
-                LastName = tboxLastName.Text.Trim(),
+                FirstName = tboxFirstName.Value,
+                LastName = tboxLastName.Value,
                 Age = Convert.ToInt32(tboxAge.Text),
                 Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = Role.User,

@@ -22,8 +22,8 @@ public partial class EditUser : AdminBasePage
         {
             var user = GetUserById.Execute(UserId);
 
-            tboxFirstName.Text = user.Person.FirstName;
-            tboxLastName.Text = user.Person.LastName;
+            tboxFirstName.Value = user.Person.FirstName;
+            tboxLastName.Value = user.Person.LastName;
             tboxAge.Text = user.Person.Age.ToString();
             tboxEmail.Text = user.Email;
             tboxPassword.Text = user.Password;
@@ -40,8 +40,8 @@ public partial class EditUser : AdminBasePage
             var request = new IUpdateUser.Request
             {
                 Id = UserId,
-                FirstName = string.IsNullOrWhiteSpace(tboxFirstName.Text) ? null : tboxFirstName.Text.Trim(),
-                LastName = string.IsNullOrWhiteSpace(tboxLastName.Text) ? null : tboxLastName.Text.Trim(),
+                FirstName = string.IsNullOrWhiteSpace(tboxFirstName.Value) ? null : tboxFirstName.Value,
+                LastName = string.IsNullOrWhiteSpace(tboxLastName.Value) ? null : tboxLastName.Value,
                 Age = string.IsNullOrWhiteSpace(tboxAge.Text) ? null : Convert.ToInt32(tboxAge.Text),
                 Gender = ddlGender.SelectedValue == "" ? null : (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = ddlRole.SelectedValue == "" ? null : (Role)Convert.ToInt32(ddlRole.SelectedValue),
