@@ -113,6 +113,7 @@
     <Content Include="Assets\Styles\LogsStyle.css" />
     <Content Include="Assets\Styles\MasterPageStyle.css" />
     <Content Include="Assets\Videos\usersPageVideo.mp4" />
+    <Content Include="Controls\AgeTextBox.ascx" />
     <Content Include="Controls\StringTextBox.ascx" />
     <Content Include="EditUser.aspx" />
     <Content Include="HomePage.aspx" />
@@ -151,6 +152,13 @@
       <DependentUpon>Administrator.aspx</DependentUpon>
     </Compile>
     <Compile Include="BasePage.cs" />
+    <Compile Include="Controls\AgeTextBox.ascx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>AgeTextBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\AgeTextBox.ascx.designer.cs">
+      <DependentUpon>AgeTextBox.ascx</DependentUpon>
+    </Compile>
     <Compile Include="Controls\StringTextBox.ascx.cs">
       <SubType>ASPXCodeBehind</SubType>
       <DependentUpon>StringTextBox.ascx</DependentUpon>
