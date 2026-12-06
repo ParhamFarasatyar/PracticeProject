@@ -1,5 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="AddUser.aspx.cs" Inherits="EndPoint.WebForm.AddUser" %>
 <%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
+<%@ Register tagPrefix="age" tagName="AgeTextBox" src="Controls/AgeTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/AddUserStyle.css" rel="stylesheet" />
@@ -74,24 +75,18 @@
 
                     <div class="form-group">
                         <label for="<%= tboxAge.ClientID %>">Age</label>
-                        <asp:TextBox ID="tboxAge" TextMode="Number" runat="server"
-                            placeholder="Enter age"
-                            CssClass="form-control" min="18" max="80" />
-                        <asp:RequiredFieldValidator ID="rfvAge" runat="server"
-                            ErrorMessage="Age is required"
-                            ForeColor="Red"
-                            ControlToValidate="tboxAge"
-                            Display="Dynamic"
-                            CssClass="validation-message" />
-                        <asp:RangeValidator ID="rvAge" runat="server"
-                            ErrorMessage="Age must be between 18 and 80"
-                            ForeColor="Red"
-                            ControlToValidate="tboxAge"
-                            Display="Dynamic"
-                            Type="Integer"
-                            MinimumValue="18"
-                            MaximumValue="80"
-                            CssClass="validation-message" />
+                        <age:AgeTextBox
+                            ID="tboxAge"
+                            runat="server"
+                            Placeholder="Enter age"
+                            CssClass="form-control"
+                            IsRequired="True"
+                            RequiredErrorMessage="Age required"
+                            UseRange="True"
+                            RangeErrorMessage="Age must be between 18 and 80"
+                            RangeMinValue="18"
+                            RangeMaxValue="80"
+                            ValidatorsCssClass="validation-message"></age:AgeTextBox>
                     </div>
 
                     <div class="form-group">

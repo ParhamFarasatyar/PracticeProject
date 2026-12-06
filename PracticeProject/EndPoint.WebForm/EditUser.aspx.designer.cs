@@ -48,16 +48,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxAge;
-
-        /// <summary>
-        /// rvAge control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RangeValidator rvAge;
+        protected global::EndPoint.WebForm.Controls.AgeTextBox tboxAge;
 
         /// <summary>
         /// ddlGender control.

@@ -24,7 +24,7 @@ public partial class AddUser : AdminBasePage
             {
                 FirstName = tboxFirstName.Value,
                 LastName = tboxLastName.Value,
-                Age = Convert.ToInt32(tboxAge.Text),
+                Age = tboxAge.Value,
                 Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = Role.User,
                 Email = tboxEmail.Text.Trim().ToLower(),

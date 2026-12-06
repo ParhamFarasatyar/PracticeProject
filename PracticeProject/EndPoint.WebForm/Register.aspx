@@ -1,5 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Register.aspx.cs" Inherits="EndPoint.WebForm.Register" %>
 <%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
+<%@ Register tagPrefix="age" tagName="AgeTextBox" src="Controls/AgeTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/RegisterStyle.css" rel="stylesheet" />
@@ -39,34 +40,18 @@
                     MaxLength="100">
                 </string:StringTextBox>
 
-                <asp:TextBox
+                <age:AgeTextBox
                     ID="tboxAge"
-                    TextMode="Number"
                     runat="server"
-                    placeholder="Age"
+                    Placeholder="Age"
                     CssClass="form-control"
-                    min="18"
-                    max="80">
-                </asp:TextBox>
-                <asp:RequiredFieldValidator
-                    ID="rfvAge"
-                    runat="server"
-                    ErrorMessage="Age required"
-                    ForeColor="Red"
-                    ControlToValidate="tboxAge"
-                    Display="Dynamic">
-                </asp:RequiredFieldValidator>
-                <asp:RangeValidator
-                    ID="rvAge"
-                    runat="server"
-                    ErrorMessage="Age should between 18 to 80"
-                    ForeColor="Red"
-                    ControlToValidate="tboxAge"
-                    Display="Dynamic"
-                    Type="Integer"
-                    MinimumValue="18"
-                    MaximumValue="80">
-                </asp:RangeValidator>
+                    IsRequired="True"
+                    RequiredErrorMessage="Age required"
+                    UseRange="True"
+                    RangeErrorMessage="Age should between 18 to 80"
+                    RangeMinValue="18"
+                    RangeMaxValue="80">
+                </age:AgeTextBox>
 
                 <asp:DropDownList
                     ID="ddlGender"

@@ -24,7 +24,7 @@ public partial class Register : BasePage
             {
                 FirstName = tboxFirstName.Value,
                 LastName = tboxLastName.Value,
-                Age = Convert.ToInt32(tboxAge.Text.Trim()),
+                Age = tboxAge.Value,
                 Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = Role.User,
                 Email = tboxEmail.Text.Trim().ToLower(),
