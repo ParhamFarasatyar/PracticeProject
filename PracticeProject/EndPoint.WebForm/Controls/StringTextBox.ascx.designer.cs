@@ -11,7 +11,7 @@ namespace EndPoint.WebForm.Controls
 {
 
 
-    public partial class CustomTextBox
+    public partial class StringTextBox
     {
 
         /// <summary>
@@ -31,23 +31,5 @@ namespace EndPoint.WebForm.Controls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvInput;
-
-        /// <summary>
-        /// rvInput control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RangeValidator rvInput;
-
-        /// <summary>
-        /// revInput control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RegularExpressionValidator revInput;
     }
 }
