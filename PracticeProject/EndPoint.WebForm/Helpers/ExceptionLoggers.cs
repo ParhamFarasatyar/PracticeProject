@@ -27,8 +27,7 @@ public static class ExceptionLoggers
 
             int? userId = null;
 
-            if (context.Session?["UserId"] is not null &&
-                int.TryParse(context.Session["UserId"].ToString(), out var id))
+            if (int.TryParse(context.Session["UserId"].ToString(), out var id))
                 userId = id;
 
             createLog.Execute(new ICreateLog.Request
