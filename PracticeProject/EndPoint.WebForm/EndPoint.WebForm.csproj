@@ -108,6 +108,7 @@
     <Content Include="Assets\Styles\AddUserStyle.css" />
     <Content Include="Assets\Styles\AdministratorStyle.css" />
     <Content Include="Assets\Styles\EditUserStyle.css" />
+    <Content Include="Assets\Styles\ErrorStyle.css" />
     <Content Include="Assets\Styles\HomePageStyle.css" />
     <Content Include="Assets\Styles\LoginStyle.css" />
     <Content Include="Assets\Styles\LogsStyle.css" />
@@ -118,6 +119,7 @@
     <Content Include="Controls\PasswordTextBox.ascx" />
     <Content Include="Controls\StringTextBox.ascx" />
     <Content Include="EditUser.aspx" />
+    <Content Include="Error.aspx" />
     <Content Include="HomePage.aspx" />
     <Content Include="Login.aspx" />
     <Content Include="Logs.aspx" />
@@ -188,6 +190,13 @@
     </Compile>
     <Compile Include="EditUser.aspx.designer.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>Error.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error.aspx.designer.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
     </Compile>
     <Compile Include="Extensions\LabelExtensions.cs" />
     <Compile Include="Extensions\QueryStringExtensions.cs" />
