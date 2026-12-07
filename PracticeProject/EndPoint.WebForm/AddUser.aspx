@@ -1,6 +1,7 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="AddUser.aspx.cs" Inherits="EndPoint.WebForm.AddUser" %>
 <%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
 <%@ Register tagPrefix="age" tagName="AgeTextBox" src="Controls/AgeTextBox.ascx" %>
+<%@ Register tagPrefix="email" tagName="EmailTextBox" src="Controls/EmailTexttBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/AddUserStyle.css" rel="stylesheet" />
@@ -123,24 +124,17 @@
 
                 <div class="form-group full-width">
                     <label for="<%= tboxEmail.ClientID %>">Email Address</label>
-                    <asp:TextBox ID="tboxEmail" runat="server"
-                        placeholder="example@example.com"
-                        CssClass="form-control" MaxLength="250" />
-
-                    <asp:RequiredFieldValidator ID="rfvEmail" runat="server"
-                        ErrorMessage="Email is required"
-                        ForeColor="Red"
-                        ControlToValidate="tboxEmail"
-                        Display="Dynamic"
-                        CssClass="validation-message" />
-
-                    <asp:RegularExpressionValidator ID="revEmail" runat="server"
-                        ErrorMessage="Enter a valid email address"
-                        ForeColor="Red"
-                        ControlToValidate="tboxEmail"
-                        ValidationExpression="^[a-zA-Z0-9._%+-]+@example\.com$"
-                        Display="Dynamic"
-                        CssClass="validation-message" />
+                    <email:EmailTextBox
+                        ID="tboxEmail"
+                        runat="server"
+                        Placeholder="example@example.com"
+                        CssClass="form-control"
+                        MaxLength="250"
+                        IsRequired="True"
+                        RequiredErrorMessage="Email required"
+                        UseRegex="True"
+                        RegexErrorMessage="Your email should look like this: abc123@example.com"
+                        ValidatorsCssClass="validation-message"/>
                 </div>
 
                 <div class="form-grid">

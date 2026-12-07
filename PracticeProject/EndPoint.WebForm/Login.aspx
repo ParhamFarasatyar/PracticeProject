@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="EndPoint.WebForm.Login" %>
+<%@ Register tagPrefix="email" tagName="EmailTextBox" src="Controls/EmailTexttBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/LoginStyle.css" rel="stylesheet" />
@@ -34,35 +35,18 @@
             <div class="form-fields">
 
                 <div class="form-group">
-                    <asp:TextBox
+                    <email:EmailTextBox
                         ID="tboxEmail"
                         runat="server"
-                        placeholder="Email"
-                        TextMode="Email"
+                        Placeholder="Email"
                         CssClass="form-control"
-                        MaxLength="250">
-                    </asp:TextBox>
-
-                    <asp:RequiredFieldValidator
-                        ID="rfvEmail"
-                        runat="server"
-                        ErrorMessage="Email required"
-                        ForeColor="#f87171"
-                        ControlToValidate="tboxEmail"
-                        Display="Dynamic"
-                        CssClass="validation-message">
-                    </asp:RequiredFieldValidator>
-
-                    <asp:RegularExpressionValidator
-                        ID="revEmail"
-                        runat="server"
-                        ErrorMessage="Your email should look like this: abc123@example.com"
-                        ForeColor="#f87171"
-                        ControlToValidate="tboxEmail"
-                        ValidationExpression="^[a-zA-Z0-9._%+-]+@example\.com$"
-                        Display="Dynamic"
-                        CssClass="validation-message">
-                    </asp:RegularExpressionValidator>
+                        MaxLength="250"
+                        IsRequired="True"
+                        RequiredErrorMessage="Email required"
+                        UseRegex="True"
+                        RegexErrorMessage="Your email should look like this: abc123@example.com"
+                        ValidatorsCssClass="validation-message">
+                    </email:EmailTextBox>
                 </div>
 
                 <div class="form-group">

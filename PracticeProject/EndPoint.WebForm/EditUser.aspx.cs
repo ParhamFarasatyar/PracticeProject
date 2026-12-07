@@ -25,7 +25,7 @@ public partial class EditUser : AdminBasePage
             tboxFirstName.Value = user.Person.FirstName;
             tboxLastName.Value = user.Person.LastName;
             tboxAge.Value = user.Person.Age;
-            tboxEmail.Text = user.Email;
+            tboxEmail.Value = user.Email;
             tboxPassword.Text = user.Password;
         }, lblMessage);
     }
@@ -45,7 +45,7 @@ public partial class EditUser : AdminBasePage
                 Age = tboxAge.Value == 0 ? null : tboxAge.Value,
                 Gender = ddlGender.SelectedValue == "" ? null : (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = ddlRole.SelectedValue == "" ? null : (Role)Convert.ToInt32(ddlRole.SelectedValue),
-                Email = string.IsNullOrWhiteSpace(tboxEmail.Text) ? null : tboxEmail.Text.Trim().ToLower(),
+                Email = string.IsNullOrWhiteSpace(tboxEmail.Value) ? null : tboxEmail.Value,
                 Password = string.IsNullOrWhiteSpace(tboxPassword.Text) ? null : tboxPassword.Text.Trim()
             };
 

@@ -1,6 +1,7 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Register.aspx.cs" Inherits="EndPoint.WebForm.Register" %>
 <%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
 <%@ Register tagPrefix="age" tagName="AgeTextBox" src="Controls/AgeTextBox.ascx" %>
+<%@ Register tagPrefix="email" tagName="EmailTextBox" src="Controls/EmailTexttBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/RegisterStyle.css" rel="stylesheet" />
@@ -71,30 +72,18 @@
                     Display="Dynamic">
                 </asp:RequiredFieldValidator>
 
-                <asp:TextBox
+                <email:EmailTextBox
                     ID="tboxEmail"
                     runat="server"
-                    placeholder="Email"
+                    Placeholder="Email"
                     CssClass="form-control"
-                    MaxLength="250">
-                </asp:TextBox>
-                <asp:RequiredFieldValidator
-                    ID="rfvEmail"
-                    runat="server"
-                    ErrorMessage="Email required"
-                    ForeColor="Red"
-                    ControlToValidate="tboxEmail"
-                    Display="Dynamic">
-                </asp:RequiredFieldValidator>
-                <asp:RegularExpressionValidator
-                    ID="revEmail"
-                    runat="server"
-                    ErrorMessage="Your email should like this: abc123@example.com"
-                    ForeColor="Red"
-                    ControlToValidate="tboxEmail"
-                    ValidationExpression="^[a-zA-Z0-9._%+-]+@example\.com$"
-                    Display="Dynamic">
-                </asp:RegularExpressionValidator>
+                    MaxLength="250"
+                    IsRequired="True"
+                    RequiredErrorMessage="Email required"
+                    UseRegex="True"
+                    RegexErrorMessage="Your email should like this: abc123@example.com"
+                    ValidatorsCssClass="validation-message">
+                </email:EmailTextBox>
 
                 <div class="password-field">
                     <asp:TextBox
