@@ -3,6 +3,7 @@ using System.Web.UI;
 
 namespace EndPoint.WebForm.Controls;
 
+[ValidationProperty(nameof(Value))]
 public partial class EmailTexttBox : UserControl
 {
     public string Value
@@ -24,8 +25,12 @@ public partial class EmailTexttBox : UserControl
     }
     
     public string RequiredErrorMessage { get; set; }
-    
-    public bool UseRegex { get; set; }
+
+    public bool UseRegex
+    {
+        get => (bool?)ViewState[nameof(UseRegex)] ?? false;
+        set => ViewState[nameof(UseRegex)] = value;
+    }
     
     public string RegexErrorMessage { get; set; }
     
