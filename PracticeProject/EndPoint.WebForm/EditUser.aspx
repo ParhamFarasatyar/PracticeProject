@@ -125,7 +125,7 @@
                                 ValidatorsCssClass="validation-message"/>
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group password-group">
                             <label for="<%= tboxPassword.ClientID %>">New Password</label>
                             <div class="password-field">
                                 <password:PasswordTextBox 
