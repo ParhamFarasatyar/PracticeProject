@@ -19,10 +19,5 @@ public class BasePage : Page
         {
             label.ShowError(ex.Message);
         }
-        catch (Exception ex)
-        {
-            label.ShowError("Something went wrong!\nTry again later.");
-            ExceptionLoggers.LogException(ex);
-        }
     }
 }

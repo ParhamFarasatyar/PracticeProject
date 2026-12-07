@@ -46,9 +46,5 @@ public static class ExceptionLoggers
         {
             Trace.TraceError(ex.Message);
         }
-        catch (Exception logException)
-        {
-            Trace.TraceError($"Failed to save application log: {logException}");
-        }
     }
 }

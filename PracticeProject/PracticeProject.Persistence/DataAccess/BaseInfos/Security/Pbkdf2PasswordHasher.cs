@@ -46,49 +46,34 @@ public class Pbkdf2PasswordHasher : IPasswordHasher
         if (string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(password))
             return false;
 
-        try
-        {
-            var parts = hashedPassword.Split('$');
+        var parts = hashedPassword.Split('$');
 
-            if (parts.Length != 5 || parts[0] != "PBKDF2" || parts[1] != "SHA256")
-                return false;
-
-            var iterations = int.Parse(parts[2], CultureInfo.InvariantCulture);
-
-            if (iterations < 100000 || iterations > 1000000)
-                return false;
-
-            var salt = Convert.FromBase64String(parts[3]);
-            var expectedHash = Convert.FromBase64String(parts[4]);
-
-            if (salt.Length != SaltSize || expectedHash.Length != HashSize)
-                return false;
-
-            byte[] actualHash;
-            using (var pbkdf2 = new Rfc2898DeriveBytes(
-                       password,
-                       salt,
-                       iterations,
-                       HashAlgorithmName.SHA256
-                   ))
-            {
-                actualHash = pbkdf2.GetBytes(HashSize);
-            }
-
-            return FixedTimeEquals(actualHash, expectedHash);
-        }
-        catch (FormatException)
-        {
+        if (parts.Length != 5 || parts[0] != "PBKDF2" || parts[1] != "SHA256")
             return false;
-        }
-        catch (ArgumentException)
-        {
+
+        var iterations = int.Parse(parts[2], CultureInfo.InvariantCulture);
+
+        if (iterations < 100000 || iterations > 1000000)
             return false;
-        }
-        catch (OverflowException)
-        {
+
+        var salt = Convert.FromBase64String(parts[3]);
+        var expectedHash = Convert.FromBase64String(parts[4]);
+
+        if (salt.Length != SaltSize || expectedHash.Length != HashSize)
             return false;
+
+        byte[] actualHash;
+        using (var pbkdf2 = new Rfc2898DeriveBytes(
+                   password,
+                   salt,
+                   iterations,
+                   HashAlgorithmName.SHA256
+               ))
+        {
+            actualHash = pbkdf2.GetBytes(HashSize);
         }
+
+        return FixedTimeEquals(actualHash, expectedHash);
     }
 
     private static bool FixedTimeEquals(byte[] a, byte[] b)

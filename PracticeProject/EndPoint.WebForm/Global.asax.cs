@@ -47,10 +47,6 @@ public class Global : HttpApplication, IContainerProviderAccessor
         {
             Trace.TraceError(ex.Message);
         }
-        catch (Exception logException)
-        {
-            Trace.TraceError($"Failed to save application log: {logException}");
-        }
     }
 
     protected void Session_End(object sender, EventArgs e)
