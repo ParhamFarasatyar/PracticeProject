@@ -28,7 +28,7 @@ public partial class Register : BasePage
                 Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = Role.User,
                 Email = tboxEmail.Value,
-                Password = tboxPassword.Text.Trim()
+                Password = tboxPassword.Value
             };
 
             var createdUser = CreateUserUseCase.Execute(request);

@@ -2,6 +2,7 @@
 <%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
 <%@ Register tagPrefix="age" tagName="AgeTextBox" src="Controls/AgeTextBox.ascx" %>
 <%@ Register tagPrefix="email" tagName="EmailTextBox" src="Controls/EmailTexttBox.ascx" %>
+<%@ Register tagPrefix="password" tagName="PasswordTextBox" src="Controls/PasswordTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/AddUserStyle.css" rel="stylesheet" />
@@ -143,10 +144,17 @@
                         <label for="<%= tboxPassword.ClientID %>">Password</label>
 
                         <div class="password-field">
-                            <asp:TextBox ID="tboxPassword" runat="server"
-                                placeholder="Create password"
+                            <password:PasswordTextBox 
+                                ID="tboxPassword"
+                                runat="server"
+                                Placeholder="Create password"
                                 CssClass="form-control"
-                                TextMode="Password" MaxLength="150" />
+                                MaxLength="150"
+                                IsRequired="True"
+                                RequiredErrorMessage="Password required"
+                                UseRegex="True"
+                                RegexErrorMessage="Password must contain lowercase, uppercase, a digit, one of @ # $, and at least 8 characters."
+                                ValidatorsCssClass="validation-message"/>
 
                             <button type="button"
                                 class="password-toggle"
@@ -166,31 +174,21 @@
                                 </svg>
                             </button>
                         </div>
-
-                        <asp:RequiredFieldValidator ID="rfvPassword" runat="server"
-                            ErrorMessage="Password is required"
-                            ForeColor="Red"
-                            ControlToValidate="tboxPassword"
-                            Display="Dynamic"
-                            CssClass="validation-message" />
-
-                        <asp:RegularExpressionValidator ID="revPassword" runat="server"
-                            ErrorMessage="Password must contain lowercase, uppercase, a digit, one of @ # $, and at least 8 characters."
-                            ForeColor="Red"
-                            ControlToValidate="tboxPassword"
-                            Display="Dynamic"
-                            ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$]).{8,}$"
-                            CssClass="validation-message" />
                     </div>
 
                     <div class="form-group">
                         <label for="<%= tboxConfirmPassword.ClientID %>">Confirm Password</label>
 
                         <div class="password-field">
-                            <asp:TextBox ID="tboxConfirmPassword" runat="server"
-                                placeholder="Repeat password"
+                            <password:PasswordTextBox
+                                ID="tboxConfirmPassword"
+                                runat="server"
+                                Placeholder="Repeat password"
                                 CssClass="form-control"
-                                TextMode="Password" MaxLength="150" />
+                                MaxLength="150"
+                                IsRequired="True"
+                                RequiredErrorMessage="Confirm password required"
+                                ValidatorsCssClass="validation-message"/>
 
                             <button type="button"
                                 class="password-toggle"
@@ -217,13 +215,6 @@
                             ControlToValidate="tboxConfirmPassword"
                             Display="Dynamic"
                             ForeColor="Red"
-                            CssClass="validation-message" />
-
-                        <asp:RequiredFieldValidator ID="rfvConfirmPassword" runat="server"
-                            ErrorMessage="Confirm password is required"
-                            ForeColor="Red"
-                            ControlToValidate="tboxConfirmPassword"
-                            Display="Dynamic"
                             CssClass="validation-message" />
                     </div>
 

@@ -2,6 +2,7 @@
 <%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
 <%@ Register tagPrefix="age" tagName="AgeTextBox" src="Controls/AgeTextBox.ascx" %>
 <%@ Register tagPrefix="email" tagName="EmailTextBox" src="Controls/EmailTexttBox.ascx" %>
+<%@ Register tagPrefix="password" tagName="PasswordTextBox" src="Controls/PasswordTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/EditUserStyle.css" rel="stylesheet" />
@@ -127,10 +128,15 @@
                         <div class="form-group">
                             <label for="<%= tboxPassword.ClientID %>">New Password</label>
                             <div class="password-field">
-                                <asp:TextBox ID="tboxPassword" runat="server"
-                                    placeholder="Enter new password"
+                                <password:PasswordTextBox 
+                                    ID="tboxPassword"
+                                    runat="server"
+                                    Placeholder="Enter new password"
                                     CssClass="form-control"
-                                    TextMode="Password" MaxLength="150" />
+                                    MaxLength="150" 
+                                    UseRegex="True"
+                                    RegexErrorMessage="Password must contain lowercase, uppercase, a digit, one of @ # $, and at least 8 characters."
+                                    ValidatorsCssClass="validation-message"/>
                                 <button type="button" class="password-toggle"
                                     onclick="togglePassword(this)"
                                     aria-label="Show password">
@@ -146,46 +152,6 @@
                                     </svg>
                                 </button>
                             </div>
-                            <asp:RegularExpressionValidator
-                                ID="revPassword" runat="server"
-                                ErrorMessage="Password must contain lowercase, uppercase, a digit, one of @ # $, and at least 8 characters."
-                                ForeColor="Red"
-                                ControlToValidate="tboxPassword"
-                                Display="Dynamic"
-                                ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$]).{8,}$"
-                                CssClass="validation-message" />
-                        </div>
-
-                        <div class="form-group">
-                            <label for="<%= tboxConfirmPassword.ClientID %>">Confirm Password</label>
-                            <div class="password-field">
-                                <asp:TextBox ID="tboxConfirmPassword" runat="server"
-                                    placeholder="Confirm new password"
-                                    CssClass="form-control"
-                                    TextMode="Password" MaxLength="150" />
-                                <button type="button" class="password-toggle"
-                                    onclick="togglePassword(this)"
-                                    aria-label="Show password">
-                                    <svg class="eye-icon" viewBox="0 0 24 24">
-                                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
-                                        <circle cx="12" cy="12" r="3" />
-                                    </svg>
-                                    <svg class="eye-off-icon" viewBox="0 0 24 24">
-                                        <path d="m3 3 18 18" />
-                                        <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
-                                        <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8" />
-                                        <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8" />
-                                    </svg>
-                                </button>
-                            </div>
-                            <asp:CompareValidator
-                                ID="cvConfirmPassword" runat="server"
-                                ErrorMessage="Password doesn't match"
-                                ControlToCompare="tboxPassword"
-                                ControlToValidate="tboxConfirmPassword"
-                                Display="Dynamic"
-                                ForeColor="Red"
-                                CssClass="validation-message" />
                         </div>
                     </div>
 

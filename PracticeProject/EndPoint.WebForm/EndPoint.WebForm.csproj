@@ -115,6 +115,7 @@
     <Content Include="Assets\Videos\usersPageVideo.mp4" />
     <Content Include="Controls\AgeTextBox.ascx" />
     <Content Include="Controls\EmailTexttBox.ascx" />
+    <Content Include="Controls\PasswordTextBox.ascx" />
     <Content Include="Controls\StringTextBox.ascx" />
     <Content Include="EditUser.aspx" />
     <Content Include="HomePage.aspx" />
@@ -166,6 +167,13 @@
     </Compile>
     <Compile Include="Controls\EmailTexttBox.ascx.designer.cs">
       <DependentUpon>EmailTexttBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PasswordTextBox.ascx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>PasswordTextBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PasswordTextBox.ascx.designer.cs">
+      <DependentUpon>PasswordTextBox.ascx</DependentUpon>
     </Compile>
     <Compile Include="Controls\StringTextBox.ascx.cs">
       <SubType>ASPXCodeBehind</SubType>

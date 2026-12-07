@@ -28,7 +28,7 @@ public partial class AddUser : AdminBasePage
                 Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = Role.User,
                 Email = tboxEmail.Value,
-                Password = tboxPassword.Text.Trim()
+                Password = tboxPassword.Value
             };
 
             CreateUser.Execute(request);

@@ -1,5 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="EndPoint.WebForm.Login" %>
 <%@ Register tagPrefix="email" tagName="EmailTextBox" src="Controls/EmailTexttBox.ascx" %>
+<%@ Register tagPrefix="password" tagName="PasswordTextBox" src="Controls/PasswordTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/LoginStyle.css" rel="stylesheet" />
@@ -51,14 +52,18 @@
 
                 <div class="form-group">
                     <div class="password-field">
-                        <asp:TextBox
+                        <password:PasswordTextBox
                             ID="tboxPassword"
                             runat="server"
-                            placeholder="Password"
+                            Placeholder="Password"
                             CssClass="form-control"
-                            TextMode="Password"
-                            MaxLength="150">
-                        </asp:TextBox>
+                            MaxLength="150"
+                            IsRequired="True"
+                            RequiredErrorMessage="Password required"
+                            UseRegex="True"
+                            RegexErrorMessage="Password must contain lowercase, uppercase, a digit, one of @ # $, and at least 8 characters."
+                            ValidatorsCssClass="validation-message">
+                        </password:PasswordTextBox>
 
                         <button type="button"
                             class="password-toggle"
@@ -79,27 +84,6 @@
 
                         </button>
                     </div>
-
-                    <asp:RequiredFieldValidator
-                        ID="rfvPassword"
-                        runat="server"
-                        ErrorMessage="Password required"
-                        ForeColor="#f87171"
-                        ControlToValidate="tboxPassword"
-                        Display="Dynamic"
-                        CssClass="validation-message">
-                    </asp:RequiredFieldValidator>
-
-                    <asp:RegularExpressionValidator
-                        ID="revPassword"
-                        runat="server"
-                        ErrorMessage="Password must contain lowercase, uppercase, a digit, one of @ # $, and at least 8 characters."
-                        ForeColor="#f87171"
-                        ControlToValidate="tboxPassword"
-                        Display="Dynamic"
-                        ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$]).{8,}$"
-                        CssClass="validation-message">
-                    </asp:RegularExpressionValidator>
                 </div>
 
                 <asp:Button

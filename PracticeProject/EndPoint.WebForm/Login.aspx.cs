@@ -22,7 +22,7 @@ public partial class Login : BasePage
             var request = new ILoginUser.LoginUserRequest
             {
                 Email = tboxEmail.Value,
-                Password = tboxPassword.Text.Trim()
+                Password = tboxPassword.Value
             };
 
             var user = LoginUser.Execute(request);
