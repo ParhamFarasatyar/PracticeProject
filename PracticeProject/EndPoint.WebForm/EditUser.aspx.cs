@@ -1,5 +1,6 @@
 ﻿using System;
 using EndPoint.WebForm.Extensions;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUserById;
 using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
@@ -27,7 +28,7 @@ public partial class EditUser : AdminBasePage
             tboxAge.Value = user.Person.Age;
             tboxEmail.Value = user.Email;
             tboxPassword.Value = user.Password;
-        }, lblMessage);
+        }, this);
     }
 
     protected void btnSubmit_Click(object sender, EventArgs e)
@@ -60,6 +61,8 @@ public partial class EditUser : AdminBasePage
                     Password: null
                 })
             {
+                Session["Toast.Message"] = "Nothing modified";
+                Session["Toast.Type"] = MessageTypes.Info;
                 Response.Redirect("./Administrator.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
                 return;
@@ -67,8 +70,10 @@ public partial class EditUser : AdminBasePage
             
             UpdateUser.Execute(request);
 
+            Session["Toast.Message"] = "User modified";
+            Session["Toast.Type"] = MessageTypes.Success;
             Response.Redirect("./Administrator.aspx", false);
             Context.ApplicationInstance.CompleteRequest();
-        }, lblMessage);
+        }, this);
     }
 }

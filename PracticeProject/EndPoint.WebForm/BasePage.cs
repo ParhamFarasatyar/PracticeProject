@@ -1,7 +1,6 @@
 ﻿using System;
+using System.Linq;
 using System.Web.UI;
-using System.Web.UI.WebControls;
-using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.Helpers;
 using PracticeProject.Domain.Exceptions;
 
@@ -9,7 +8,7 @@ namespace EndPoint.WebForm;
 
 public class BasePage : Page
 {
-    protected void TryCatchException(Action action, Label label)
+    protected void TryCatchException(Action action, Page page)
     {
         try
         {
@@ -17,7 +16,7 @@ public class BasePage : Page
         }
         catch (AppException ex)
         {
-            label.ShowError(ex.Message);
+            Toast.Error(page, ex.Message, 4000);
         }
     }
 }

@@ -97,13 +97,6 @@
                     <span>Don't have an account?</span>
                     <a href="./Register.aspx">Register</a>
                 </div>
-
-                <asp:Label
-                    ID="lblMessage"
-                    runat="server"
-                    CssClass="server-message">
-                </asp:Label>
-
             </div>
 
         </section>

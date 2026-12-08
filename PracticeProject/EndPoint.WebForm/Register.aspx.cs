@@ -37,6 +37,7 @@ public partial class Register : BasePage
             Session["UserRole"] = createdUser.Role;
             Session["UserFullName"] = createdUser.Person.FirstName + " " + createdUser.Person.LastName;
             Session["IsAuthenticated"] = true;
+            Session["Toast.Message"] = $"Hi! Welcome to Pracice Project {createdUser.Person.FirstName}";
 
             if (createdUser.Role == Role.User)
                 Response.Redirect("./Users.aspx", false);
@@ -44,6 +45,6 @@ public partial class Register : BasePage
                 Response.Redirect("./Administrator.aspx", false);
 
             Context.ApplicationInstance.CompleteRequest();
-        }, lblMessage);
+        }, this);
     }
 }

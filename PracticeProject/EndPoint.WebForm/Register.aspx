@@ -169,11 +169,6 @@
                     <span>Already registered?</span>
                     <a href="./Login.aspx">Login</a>
                 </div>
-
-                <asp:Label
-                    ID="lblMessage"
-                    runat="server">
-                </asp:Label>
             </div>
         </section>
     </div>

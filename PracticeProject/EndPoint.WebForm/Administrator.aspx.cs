@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Linq;
 using System.Web.UI.WebControls;
 using EndPoint.WebForm.Extensions;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
@@ -25,6 +26,24 @@ public partial class Administrator : AdminBasePage
     {
         if (!IsPostBack)
         {
+            if (Session["Toast.Message"] is string message)
+            {
+                if (Session["Toast.Type"] is MessageTypes successType && successType is MessageTypes.Success)
+                {
+                    Toast.Success(this, message, 4000);
+                
+                    Session.Remove("Toast.Message");
+                    Session.Remove("Toast.Type");
+                }
+                else if (Session["Toast.Type"] is MessageTypes infoType && infoType is MessageTypes.Info)
+                {
+                    Toast.Info(this, message, 4000);
+                
+                    Session.Remove("Toast.Message");
+                    Session.Remove("Toast.Type");
+                }
+            }
+            
             CurrentPage = 1;
             BindUsers();
         }
@@ -39,17 +58,17 @@ public partial class Administrator : AdminBasePage
             {
                 KeyWords = string.IsNullOrWhiteSpace(keyword) ? null : keyword.Split(' '),
                 PersonRequest = string.IsNullOrWhiteSpace(tboxSearchFirstNameOrLastName.Value)
-                ? null
-                : new ISearchPersons.Request
-                {
-                    Keywords = tboxSearchFirstNameOrLastName.Value.Split(' ')
-                }
+                    ? null
+                    : new ISearchPersons.Request
+                    {
+                        Keywords = tboxSearchFirstNameOrLastName.Value.Split(' ')
+                    }
             }
         });
 
         if (response is null)
         {
-            lblMessage.ShowError("Request failed.");
+            Toast.Error(this, "Request failed.", 4000);
             return;
         }
 
@@ -120,18 +139,16 @@ public partial class Administrator : AdminBasePage
                     }
 
                     BindUsers();
-                    lblMessage.ForeColor = Color.Green;
-                    lblMessage.Text = "User deleted successfully.";
+                    Toast.Success(this, "User removed", 4000);
                     return;
             }
-        }, lblMessage);
+        }, this);
     }
 
     protected void btnAddUser_Click(object sender, EventArgs e)
     {
         Response.Redirect("./AddUser.aspx", false);
         Context.ApplicationInstance.CompleteRequest();
-        return;
     }
 
     protected void btnPrevious_Click(object sender, EventArgs e)

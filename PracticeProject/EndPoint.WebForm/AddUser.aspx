@@ -222,8 +222,6 @@
             </div>
 
             <div class="form-footer">
-                <asp:Label ID="lblMessage" runat="server" CssClass="form-message" />
-
                 <asp:Button ID="btnSubmit" runat="server"
                     Text="Create User"
                     CssClass="submit-button"

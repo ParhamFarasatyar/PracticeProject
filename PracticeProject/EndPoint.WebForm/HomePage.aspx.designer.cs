@@ -13,5 +13,19 @@ namespace EndPoint.WebForm
 
     public partial class HomePage
     {
+
+        /// <summary>
+        /// Master property.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated property.
+        /// </remarks>
+        public new EndPoint.WebForm.MasterPages.MainMaster Master
+        {
+            get
+            {
+                return ((EndPoint.WebForm.MasterPages.MainMaster)(base.Master));
+            }
+        }
     }
 }

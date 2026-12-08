@@ -1,4 +1,5 @@
 ﻿using System;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
 using PracticeProject.Domain.BaseInfo.Users;
@@ -33,9 +34,11 @@ public partial class AddUser : AdminBasePage
 
             CreateUser.Execute(request);
 
+            Session["Toast.Message"] = $"User {request.FirstName} Created";
+            Session["Toast.Type"] = MessageTypes.Success;
             Response.Redirect("./Administrator.aspx", false);
 
             Context.ApplicationInstance.CompleteRequest();
-        }, lblMessage);
+        }, this);
     }
 }

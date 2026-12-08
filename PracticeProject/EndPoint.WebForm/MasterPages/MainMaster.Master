@@ -10,6 +10,7 @@
         </asp:ContentPlaceHolder>
     </title>
     <link href="../Assets/Styles/MasterPageStyle.css" rel="stylesheet" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Assets/Styles/ToastStyle.css") %>">
     <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
 </head>
 <body>
@@ -103,6 +104,10 @@
             </nav>
         </div>
 
+        <div id="toast-container" class="toast-container" aria-live="polite"></div>
+        
+        <script src="<%= ResolveUrl("~/Assets/Scripts/ToastScript.js") %>"></script>
+        
         <main>
             <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
         </main>

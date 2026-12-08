@@ -173,7 +173,5 @@
                 Text="Next">
             </asp:LinkButton>
         </div>
-
-        <asp:Label ID="lblMessage" runat="server" CssClass="message-label"></asp:Label>
     </div>
 </asp:Content>
