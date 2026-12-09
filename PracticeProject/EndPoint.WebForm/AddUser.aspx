@@ -1,4 +1,8 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="AddUser.aspx.cs" Inherits="EndPoint.WebForm.AddUser" %>
+<%@ Register tagPrefix="string" tagName="StringTextBox" src="Controls/StringTextBox.ascx" %>
+<%@ Register tagPrefix="age" tagName="AgeTextBox" src="Controls/AgeTextBox.ascx" %>
+<%@ Register tagPrefix="email" tagName="EmailTextBox" src="Controls/EmailTexttBox.ascx" %>
+<%@ Register tagPrefix="password" tagName="PasswordTextBox" src="Controls/PasswordTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/AddUserStyle.css" rel="stylesheet" />
@@ -50,44 +54,41 @@
 
                     <div class="form-group">
                         <label for="<%= tboxFirstName.ClientID %>">First Name</label>
-                        <asp:TextBox ID="tboxFirstName" runat="server"
-                            placeholder="Enter first name"
-                            CssClass="form-control" MaxLength="100" />
-                        <asp:RequiredFieldValidator ID="rfvFirstName" runat="server"
-                            ErrorMessage="First name is required"
-                            ForeColor="Red"
-                            ControlToValidate="tboxFirstName"
-                            Display="Dynamic"
-                            CssClass="validation-message" />
+                        <string:StringTextBox 
+                            ID="tboxFirstName"
+                            runat="server"
+                            Placeholder="Enter first name"
+                            CssClass="form-control"
+                            MaxLength="100"
+                            IsRequired="True"
+                            RequiredErrorMessage="First name is required"
+                            ValidatorsCssClass="validation-message"/>
                     </div>
 
                     <div class="form-group">
                         <label for="<%= tboxLastName.ClientID %>">Last Name</label>
-                        <asp:TextBox ID="tboxLastName" runat="server"
-                            placeholder="Enter last name"
-                            CssClass="form-control" MaxLength="100" />
+                        <string:StringTextBox
+                            ID="tboxLastName"
+                            runat="server"
+                            Placeholder="Enter last name"
+                            CssClass="form-control"
+                            MaxLength="100" />
                     </div>
 
                     <div class="form-group">
                         <label for="<%= tboxAge.ClientID %>">Age</label>
-                        <asp:TextBox ID="tboxAge" TextMode="Number" runat="server"
-                            placeholder="Enter age"
-                            CssClass="form-control" min="18" max="80" />
-                        <asp:RequiredFieldValidator ID="rfvAge" runat="server"
-                            ErrorMessage="Age is required"
-                            ForeColor="Red"
-                            ControlToValidate="tboxAge"
-                            Display="Dynamic"
-                            CssClass="validation-message" />
-                        <asp:RangeValidator ID="rvAge" runat="server"
-                            ErrorMessage="Age must be between 18 and 80"
-                            ForeColor="Red"
-                            ControlToValidate="tboxAge"
-                            Display="Dynamic"
-                            Type="Integer"
-                            MinimumValue="18"
-                            MaximumValue="80"
-                            CssClass="validation-message" />
+                        <age:AgeTextBox
+                            ID="tboxAge"
+                            runat="server"
+                            Placeholder="Enter age"
+                            CssClass="form-control"
+                            IsRequired="True"
+                            RequiredErrorMessage="Age required"
+                            UseRange="True"
+                            RangeErrorMessage="Age must be between 18 and 80"
+                            RangeMinValue="18"
+                            RangeMaxValue="80"
+                            ValidatorsCssClass="validation-message"></age:AgeTextBox>
                     </div>
 
                     <div class="form-group">
@@ -124,24 +125,17 @@
 
                 <div class="form-group full-width">
                     <label for="<%= tboxEmail.ClientID %>">Email Address</label>
-                    <asp:TextBox ID="tboxEmail" runat="server"
-                        placeholder="example@example.com"
-                        CssClass="form-control" MaxLength="250" />
-
-                    <asp:RequiredFieldValidator ID="rfvEmail" runat="server"
-                        ErrorMessage="Email is required"
-                        ForeColor="Red"
-                        ControlToValidate="tboxEmail"
-                        Display="Dynamic"
-                        CssClass="validation-message" />
-
-                    <asp:RegularExpressionValidator ID="revEmail" runat="server"
-                        ErrorMessage="Enter a valid email address"
-                        ForeColor="Red"
-                        ControlToValidate="tboxEmail"
-                        ValidationExpression="^[a-zA-Z0-9._%+-]+@example\.com$"
-                        Display="Dynamic"
-                        CssClass="validation-message" />
+                    <email:EmailTextBox
+                        ID="tboxEmail"
+                        runat="server"
+                        Placeholder="example@example.com"
+                        CssClass="form-control"
+                        MaxLength="250"
+                        IsRequired="True"
+                        RequiredErrorMessage="Email required"
+                        UseRegex="True"
+                        RegexErrorMessage="Your email should look like this: abc123@example.com"
+                        ValidatorsCssClass="validation-message"/>
                 </div>
 
                 <div class="form-grid">
@@ -150,10 +144,17 @@
                         <label for="<%= tboxPassword.ClientID %>">Password</label>
 
                         <div class="password-field">
-                            <asp:TextBox ID="tboxPassword" runat="server"
-                                placeholder="Create password"
+                            <password:PasswordTextBox 
+                                ID="tboxPassword"
+                                runat="server"
+                                Placeholder="Create password"
                                 CssClass="form-control"
-                                TextMode="Password" MaxLength="150" />
+                                MaxLength="150"
+                                IsRequired="True"
+                                RequiredErrorMessage="Password required"
+                                UseRegex="True"
+                                RegexErrorMessage="Password must contain lowercase, uppercase, a digit, one of @ # $, and at least 8 characters."
+                                ValidatorsCssClass="validation-message"/>
 
                             <button type="button"
                                 class="password-toggle"
@@ -173,31 +174,21 @@
                                 </svg>
                             </button>
                         </div>
-
-                        <asp:RequiredFieldValidator ID="rfvPassword" runat="server"
-                            ErrorMessage="Password is required"
-                            ForeColor="Red"
-                            ControlToValidate="tboxPassword"
-                            Display="Dynamic"
-                            CssClass="validation-message" />
-
-                        <asp:RegularExpressionValidator ID="revPassword" runat="server"
-                            ErrorMessage="Password must contain lowercase, uppercase, a digit, one of @ # $, and at least 8 characters."
-                            ForeColor="Red"
-                            ControlToValidate="tboxPassword"
-                            Display="Dynamic"
-                            ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$]).{8,}$"
-                            CssClass="validation-message" />
                     </div>
 
                     <div class="form-group">
                         <label for="<%= tboxConfirmPassword.ClientID %>">Confirm Password</label>
 
                         <div class="password-field">
-                            <asp:TextBox ID="tboxConfirmPassword" runat="server"
-                                placeholder="Repeat password"
+                            <password:PasswordTextBox
+                                ID="tboxConfirmPassword"
+                                runat="server"
+                                Placeholder="Repeat password"
                                 CssClass="form-control"
-                                TextMode="Password" MaxLength="150" />
+                                MaxLength="150"
+                                IsRequired="True"
+                                RequiredErrorMessage="Confirm password required"
+                                ValidatorsCssClass="validation-message"/>
 
                             <button type="button"
                                 class="password-toggle"
@@ -225,21 +216,12 @@
                             Display="Dynamic"
                             ForeColor="Red"
                             CssClass="validation-message" />
-
-                        <asp:RequiredFieldValidator ID="rfvConfirmPassword" runat="server"
-                            ErrorMessage="Confirm password is required"
-                            ForeColor="Red"
-                            ControlToValidate="tboxConfirmPassword"
-                            Display="Dynamic"
-                            CssClass="validation-message" />
                     </div>
 
                 </div>
             </div>
 
             <div class="form-footer">
-                <asp:Label ID="lblMessage" runat="server" CssClass="form-message" />
-
                 <asp:Button ID="btnSubmit" runat="server"
                     Text="Create User"
                     CssClass="submit-button"

@@ -24,31 +24,13 @@ namespace EndPoint.WebForm
         protected global::System.Web.UI.WebControls.HyperLink hlBack;
 
         /// <summary>
-        /// addForm control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm addForm;
-
-        /// <summary>
         /// tboxFirstName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxFirstName;
-
-        /// <summary>
-        /// rfvFirstName control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvFirstName;
+        protected global::EndPoint.WebForm.Controls.StringTextBox tboxFirstName;
 
         /// <summary>
         /// tboxLastName control.
@@ -57,7 +39,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxLastName;
+        protected global::EndPoint.WebForm.Controls.StringTextBox tboxLastName;
 
         /// <summary>
         /// tboxAge control.
@@ -66,25 +48,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxAge;
-
-        /// <summary>
-        /// rfvAge control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvAge;
-
-        /// <summary>
-        /// rvAge control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RangeValidator rvAge;
+        protected global::EndPoint.WebForm.Controls.AgeTextBox tboxAge;
 
         /// <summary>
         /// ddlGender control.
@@ -111,25 +75,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxEmail;
-
-        /// <summary>
-        /// rfvEmail control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvEmail;
-
-        /// <summary>
-        /// revEmail control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RegularExpressionValidator revEmail;
+        protected global::EndPoint.WebForm.Controls.EmailTexttBox tboxEmail;
 
         /// <summary>
         /// tboxPassword control.
@@ -138,25 +84,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxPassword;
-
-        /// <summary>
-        /// rfvPassword control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPassword;
-
-        /// <summary>
-        /// revPassword control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RegularExpressionValidator revPassword;
+        protected global::EndPoint.WebForm.Controls.PasswordTextBox tboxPassword;
 
         /// <summary>
         /// tboxConfirmPassword control.
@@ -165,7 +93,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tboxConfirmPassword;
+        protected global::EndPoint.WebForm.Controls.PasswordTextBox tboxConfirmPassword;
 
         /// <summary>
         /// cvConfirmPassword control.
@@ -177,24 +105,6 @@ namespace EndPoint.WebForm
         protected global::System.Web.UI.WebControls.CompareValidator cvConfirmPassword;
 
         /// <summary>
-        /// rfvConfirmPassword control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvConfirmPassword;
-
-        /// <summary>
-        /// lblMessage control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMessage;
-
-        /// <summary>
         /// btnSubmit control.
         /// </summary>
         /// <remarks>
@@ -202,5 +112,19 @@ namespace EndPoint.WebForm
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSubmit;
+
+        /// <summary>
+        /// Master property.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated property.
+        /// </remarks>
+        public new EndPoint.WebForm.MasterPages.MainMaster Master
+        {
+            get
+            {
+                return ((EndPoint.WebForm.MasterPages.MainMaster)(base.Master));
+            }
+        }
     }
 }

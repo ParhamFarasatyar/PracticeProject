@@ -104,17 +104,24 @@
     <Content Include="AccessDenied.aspx" />
     <Content Include="AddUser.aspx" />
     <Content Include="Administrator.aspx" />
+    <Content Include="Assets\Scripts\ToastScript.js" />
     <Content Include="Assets\Styles\AccessDeniedStyle.css" />
     <Content Include="Assets\Styles\AddUserStyle.css" />
     <Content Include="Assets\Styles\AdministratorStyle.css" />
     <Content Include="Assets\Styles\EditUserStyle.css" />
+    <Content Include="Assets\Styles\ErrorStyle.css" />
     <Content Include="Assets\Styles\HomePageStyle.css" />
     <Content Include="Assets\Styles\LoginStyle.css" />
     <Content Include="Assets\Styles\LogsStyle.css" />
     <Content Include="Assets\Styles\MasterPageStyle.css" />
+    <Content Include="Assets\Styles\ToastStyle.css" />
     <Content Include="Assets\Videos\usersPageVideo.mp4" />
-    <Content Include="Controls\CustomTextBox.ascx" />
+    <Content Include="Controls\AgeTextBox.ascx" />
+    <Content Include="Controls\EmailTexttBox.ascx" />
+    <Content Include="Controls\PasswordTextBox.ascx" />
+    <Content Include="Controls\StringTextBox.ascx" />
     <Content Include="EditUser.aspx" />
+    <Content Include="Error.aspx" />
     <Content Include="HomePage.aspx" />
     <Content Include="Login.aspx" />
     <Content Include="Logs.aspx" />
@@ -151,12 +158,33 @@
       <DependentUpon>Administrator.aspx</DependentUpon>
     </Compile>
     <Compile Include="BasePage.cs" />
-    <Compile Include="Controls\CustomTextBox.ascx.cs">
+    <Compile Include="Controls\AgeTextBox.ascx.cs">
       <SubType>ASPXCodeBehind</SubType>
-      <DependentUpon>CustomTextBox.ascx</DependentUpon>
+      <DependentUpon>AgeTextBox.ascx</DependentUpon>
     </Compile>
-    <Compile Include="Controls\CustomTextBox.ascx.designer.cs">
-      <DependentUpon>CustomTextBox.ascx</DependentUpon>
+    <Compile Include="Controls\AgeTextBox.ascx.designer.cs">
+      <DependentUpon>AgeTextBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\EmailTexttBox.ascx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>EmailTexttBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\EmailTexttBox.ascx.designer.cs">
+      <DependentUpon>EmailTexttBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PasswordTextBox.ascx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>PasswordTextBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PasswordTextBox.ascx.designer.cs">
+      <DependentUpon>PasswordTextBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\StringTextBox.ascx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>StringTextBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\StringTextBox.ascx.designer.cs">
+      <DependentUpon>StringTextBox.ascx</DependentUpon>
     </Compile>
     <Compile Include="EditUser.aspx.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
@@ -165,9 +193,18 @@
     <Compile Include="EditUser.aspx.designer.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Emergencies\EmergencyFileLogger.cs" />
+    <Compile Include="Error.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>Error.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error.aspx.designer.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Extensions\LabelExtensions.cs" />
     <Compile Include="Extensions\QueryStringExtensions.cs" />
     <Compile Include="Helpers\ExceptionLoggers.cs" />
+    <Compile Include="Helpers\Toast.cs" />
     <Compile Include="HomePage.aspx.cs">
       <DependentUpon>HomePage.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

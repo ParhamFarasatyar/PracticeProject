@@ -1,5 +1,6 @@
 ﻿using System;
 using EndPoint.WebForm.Extensions;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUserById;
 using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
@@ -22,12 +23,12 @@ public partial class EditUser : AdminBasePage
         {
             var user = GetUserById.Execute(UserId);
 
-            tboxFirstName.Text = user.Person.FirstName;
-            tboxLastName.Text = user.Person.LastName;
-            tboxAge.Text = user.Person.Age.ToString();
-            tboxEmail.Text = user.Email;
-            tboxPassword.Text = user.Password;
-        }, lblMessage);
+            tboxFirstName.Value = user.Person.FirstName;
+            tboxLastName.Value = user.Person.LastName;
+            tboxAge.Value = user.Person.Age;
+            tboxEmail.Value = user.Email;
+            tboxPassword.Value = user.Password;
+        }, this);
     }
 
     protected void btnSubmit_Click(object sender, EventArgs e)
@@ -40,13 +41,13 @@ public partial class EditUser : AdminBasePage
             var request = new IUpdateUser.Request
             {
                 Id = UserId,
-                FirstName = string.IsNullOrWhiteSpace(tboxFirstName.Text) ? null : tboxFirstName.Text.Trim(),
-                LastName = string.IsNullOrWhiteSpace(tboxLastName.Text) ? null : tboxLastName.Text.Trim(),
-                Age = string.IsNullOrWhiteSpace(tboxAge.Text) ? null : Convert.ToInt32(tboxAge.Text),
+                FirstName = string.IsNullOrWhiteSpace(tboxFirstName.Value) ? null : tboxFirstName.Value,
+                LastName = string.IsNullOrWhiteSpace(tboxLastName.Value) ? null : tboxLastName.Value,
+                Age = tboxAge.Value == 0 ? null : tboxAge.Value,
                 Gender = ddlGender.SelectedValue == "" ? null : (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = ddlRole.SelectedValue == "" ? null : (Role)Convert.ToInt32(ddlRole.SelectedValue),
-                Email = string.IsNullOrWhiteSpace(tboxEmail.Text) ? null : tboxEmail.Text.Trim().ToLower(),
-                Password = string.IsNullOrWhiteSpace(tboxPassword.Text) ? null : tboxPassword.Text.Trim()
+                Email = string.IsNullOrWhiteSpace(tboxEmail.Value) ? null : tboxEmail.Value,
+                Password = string.IsNullOrWhiteSpace(tboxPassword.Value) ? null : tboxPassword.Value
             };
 
             if (request is
@@ -60,6 +61,8 @@ public partial class EditUser : AdminBasePage
                     Password: null
                 })
             {
+                Session["Toast.Message"] = "Nothing modified";
+                Session["Toast.Type"] = MessageTypes.Info;
                 Response.Redirect("./Administrator.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
                 return;
@@ -67,8 +70,10 @@ public partial class EditUser : AdminBasePage
             
             UpdateUser.Execute(request);
 
+            Session["Toast.Message"] = "User modified";
+            Session["Toast.Type"] = MessageTypes.Success;
             Response.Redirect("./Administrator.aspx", false);
             Context.ApplicationInstance.CompleteRequest();
-        }, lblMessage);
+        }, this);
     }
 }

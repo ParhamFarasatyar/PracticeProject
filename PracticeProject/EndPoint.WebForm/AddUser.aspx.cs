@@ -1,4 +1,5 @@
 ﻿using System;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
 using PracticeProject.Domain.BaseInfo.Users;
@@ -22,20 +23,22 @@ public partial class AddUser : AdminBasePage
         {
             var request = new ICreateUser.Request
             {
-                FirstName = tboxFirstName.Text.Trim(),
-                LastName = tboxLastName.Text.Trim(),
-                Age = Convert.ToInt32(tboxAge.Text),
+                FirstName = tboxFirstName.Value,
+                LastName = tboxLastName.Value,
+                Age = tboxAge.Value,
                 Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = Role.User,
-                Email = tboxEmail.Text.Trim().ToLower(),
-                Password = tboxPassword.Text.Trim()
+                Email = tboxEmail.Value,
+                Password = tboxPassword.Value
             };
 
             CreateUser.Execute(request);
 
+            Session["Toast.Message"] = $"User {request.FirstName} Created";
+            Session["Toast.Type"] = MessageTypes.Success;
             Response.Redirect("./Administrator.aspx", false);
 
             Context.ApplicationInstance.CompleteRequest();
-        }, lblMessage);
+        }, this);
     }
 }

@@ -195,22 +195,27 @@ select.form-control {
 }
 
 .password-field input {
+    width: 100%;
     padding-right: 48px;
 }
 
 .password-toggle {
     position: absolute;
-    top: 50%;
+    top: 23px;
     right: 12px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 30px;
     height: 30px;
     padding: 4px;
+
     color: #8b949e;
     background: transparent;
     border: none;
+
     cursor: pointer;
     transform: translateY(-50%);
     transition: color 0.2s ease;
@@ -296,6 +301,10 @@ select.form-control {
 
 .btn-submit:active {
     transform: translateY(0) scale(0.99);
+}
+
+.password-group {
+    grid-column: 1 / -1;
 }
 
 @media (max-width: 650px) {

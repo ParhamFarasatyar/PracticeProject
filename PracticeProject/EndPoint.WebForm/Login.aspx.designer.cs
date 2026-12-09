@@ -21,7 +21,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::EndPoint.WebForm.Controls.CustomTextBox tboxEmail;
+        protected global::EndPoint.WebForm.Controls.EmailTexttBox tboxEmail;
 
         /// <summary>
         /// tboxPassword control.
@@ -30,7 +30,7 @@ namespace EndPoint.WebForm
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::EndPoint.WebForm.Controls.CustomTextBox tboxPassword;
+        protected global::EndPoint.WebForm.Controls.PasswordTextBox tboxPassword;
 
         /// <summary>
         /// btnSubmit control.
@@ -40,15 +40,6 @@ namespace EndPoint.WebForm
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSubmit;
-
-        /// <summary>
-        /// lblMessage control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
         /// Master property.

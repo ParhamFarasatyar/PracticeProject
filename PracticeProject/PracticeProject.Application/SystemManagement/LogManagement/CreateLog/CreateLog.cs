@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Data;
 using PracticeProject.Application.BaseInfos;
-using PracticeProject.Domain.Exceptions;
 using PracticeProject.Domain.SystemManagement.Logs;
 
 namespace PracticeProject.Application.SystemManagement.LogManagement.CreateLog;
@@ -35,13 +34,13 @@ public class CreateLog(ILogDataAccess logDataAccess, IDb db) : ICreateLog
             throw new NoNullAllowedException("Request cannot be null");
 
         if (request.Description is null)
-            throw new AppException("Null value for description is not allowed.");
+            throw new NoNullAllowedException("Null value for description is not allowed.");
 
         if ((request.Location is not null && request.Location.Length > 2000) ||
             (request.Ip is not null && request.Ip.Length > 45) ||
             (request.ExceptionType is not null && request.ExceptionType.Length > 500) ||
             (request.RequestMethod is not null && request.RequestMethod.Length > 10) ||
             (request.UserAgent is not null && request.UserAgent.Length > 1000))
-            throw new AppException("One or more fields exceed the maximum allowed length.");
+            throw new ArgumentOutOfRangeException("One or more fields exceed the maximum allowed length.");
     }
 }

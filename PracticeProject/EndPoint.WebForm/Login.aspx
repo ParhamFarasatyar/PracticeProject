@@ -1,5 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="EndPoint.WebForm.Login" %>
-<%@ Register TagPrefix="custom" TagName="CustomTextBox" Src="~/Controls/CustomTextBox.ascx" %>
+<%@ Register tagPrefix="email" tagName="EmailTextBox" src="Controls/EmailTexttBox.ascx" %>
+<%@ Register tagPrefix="password" tagName="PasswordTextBox" src="Controls/PasswordTextBox.ascx" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/LoginStyle.css" rel="stylesheet" />
@@ -35,36 +36,34 @@
             <div class="form-fields">
 
                 <div class="form-group">
-                    <custom:CustomTextBox
+                    <email:EmailTextBox
                         ID="tboxEmail"
                         runat="server"
                         Placeholder="Email"
-                        TextMode="Email"
                         CssClass="form-control"
                         MaxLength="250"
                         IsRequired="True"
-                        ValidationCssClass="validation-message"
                         RequiredErrorMessage="Email required"
                         UseRegex="True"
                         RegexErrorMessage="Your email should look like this: abc123@example.com"
-                        RegexPattern="^[a-zA-Z0-9._%+-]+@example\.com$"></custom:CustomTextBox>
+                        ValidatorsCssClass="validation-message">
+                    </email:EmailTextBox>
                 </div>
 
                 <div class="form-group">
                     <div class="password-field">
-                        <custom:CustomTextBox
+                        <password:PasswordTextBox
                             ID="tboxPassword"
                             runat="server"
                             Placeholder="Password"
                             CssClass="form-control"
-                            TextMode="Password"
                             MaxLength="150"
                             IsRequired="True"
-                            ValidationCssClass="validation-message"
                             RequiredErrorMessage="Password required"
                             UseRegex="True"
                             RegexErrorMessage="Password must contain lowercase, uppercase, a digit, one of @ # $, and at least 8 characters."
-                            RegexPattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$]).{8,}$"></custom:CustomTextBox>
+                            ValidatorsCssClass="validation-message">
+                        </password:PasswordTextBox>
 
                         <button type="button"
                             class="password-toggle"
@@ -98,13 +97,6 @@
                     <span>Don't have an account?</span>
                     <a href="./Register.aspx">Register</a>
                 </div>
-
-                <asp:Label
-                    ID="lblMessage"
-                    runat="server"
-                    CssClass="server-message">
-                </asp:Label>
-
             </div>
 
         </section>

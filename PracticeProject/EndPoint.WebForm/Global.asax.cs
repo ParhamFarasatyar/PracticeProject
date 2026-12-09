@@ -1,9 +1,8 @@
 ﻿using Autofac.Integration.Web;
 using System;
-using System.Diagnostics;
 using System.Web;
+using EndPoint.WebForm.Emergencies;
 using EndPoint.WebForm.Helpers;
-using PracticeProject.Domain.Exceptions;
 
 namespace EndPoint.WebForm;
 
@@ -34,22 +33,17 @@ public class Global : HttpApplication, IContainerProviderAccessor
 
     protected void Application_Error(object sender, EventArgs e)
     {
+        var exception = Server.GetLastError();
         try
         {
-            var exception = Server.GetLastError();
-
             if (exception is null)
                 return;
 
             ExceptionLoggers.LogException(exception);
         }
-        catch (AppException ex)
+        catch (Exception loggingException)
         {
-            Trace.TraceError(ex.Message);
-        }
-        catch (Exception logException)
-        {
-            Trace.TraceError($"Failed to save application log: {logException}");
+            EmergencyFileLogger.Write(exception, loggingException);
         }
     }
 

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Web.UI;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Domain.BaseInfo.Users;
 
 namespace EndPoint.WebForm.MasterPages;
@@ -63,7 +64,8 @@ public partial class MainMaster : MasterPage
     protected void btnMasterLogout_Click(object sender, EventArgs e)
     {
         Session.Clear();
-        Session.Abandon();
+
+        Session["Toast.Message"] = "Hope to see you again";
 
         Response.Redirect("~/Login.aspx", false);
         Context.ApplicationInstance.CompleteRequest();

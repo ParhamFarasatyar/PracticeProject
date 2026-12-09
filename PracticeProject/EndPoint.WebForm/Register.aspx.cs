@@ -22,13 +22,13 @@ public partial class Register : BasePage
         {
             var request = new ICreateUser.Request
             {
-                FirstName = tboxFirstName.Text.Trim(),
-                LastName = tboxLastName.Text.Trim(),
-                Age = Convert.ToInt32(tboxAge.Text.Trim()),
+                FirstName = tboxFirstName.Value,
+                LastName = tboxLastName.Value,
+                Age = tboxAge.Value,
                 Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
                 Role = Role.User,
-                Email = tboxEmail.Text.Trim().ToLower(),
-                Password = tboxPassword.Text.Trim()
+                Email = tboxEmail.Value,
+                Password = tboxPassword.Value
             };
 
             var createdUser = CreateUserUseCase.Execute(request);
@@ -37,6 +37,7 @@ public partial class Register : BasePage
             Session["UserRole"] = createdUser.Role;
             Session["UserFullName"] = createdUser.Person.FirstName + " " + createdUser.Person.LastName;
             Session["IsAuthenticated"] = true;
+            Session["Toast.Message"] = $"Hi! Welcome to Pracice Project {createdUser.Person.FirstName}";
 
             if (createdUser.Role == Role.User)
                 Response.Redirect("./Users.aspx", false);
@@ -44,6 +45,6 @@ public partial class Register : BasePage
                 Response.Redirect("./Administrator.aspx", false);
 
             Context.ApplicationInstance.CompleteRequest();
-        }, lblMessage);
+        }, this);
     }
 }
