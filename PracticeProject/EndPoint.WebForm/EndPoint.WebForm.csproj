@@ -203,6 +203,8 @@
     </Compile>
     <Compile Include="Extensions\LabelExtensions.cs" />
     <Compile Include="Extensions\QueryStringExtensions.cs" />
+    <Compile Include="Helpers\AuthCookie.cs" />
+    <Compile Include="Helpers\CurrentUser.cs" />
     <Compile Include="Helpers\ExceptionLoggers.cs" />
     <Compile Include="Helpers\Toast.cs" />
     <Compile Include="HomePage.aspx.cs">
