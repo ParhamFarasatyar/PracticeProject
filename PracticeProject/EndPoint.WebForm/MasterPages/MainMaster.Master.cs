@@ -15,25 +15,24 @@ public partial class MainMaster : MasterPage
 
     private void ConfigureNavbar()
     {
-        var isAuthenticated =
-            Session["IsAuthenticated"] is bool authenticated &&
-            authenticated;
+        var user = AuthCookie.Get();
 
-        Role? userRole = Session["UserRole"] is Role role
-            ? role
-            : null;
+        if (user is null)
+        {
+            phGuestNavbar.Visible = true;
+            phAdminNavbar.Visible = false;
+            phUserNavbar.Visible = false;
+            return;
+        }
 
-        var isAdmin = isAuthenticated && userRole == Role.Admin;
-        var isUser = isAuthenticated && userRole == Role.User;
+        var isAdmin = user.Role == Role.Admin;
+        var isUser = user.Role == Role.User;
 
-        phGuestNavbar.Visible = !isAuthenticated;
+        phGuestNavbar.Visible = false;
         phAdminNavbar.Visible = isAdmin;
         phUserNavbar.Visible = isUser;
 
-        if (!isAuthenticated)
-            return;
-
-        var fullName = Session["UserFullName"]?.ToString() ?? "";
+        var fullName = user.FullName ?? "";
 
         if (isAdmin)
         {
@@ -63,6 +62,8 @@ public partial class MainMaster : MasterPage
 
     protected void btnMasterLogout_Click(object sender, EventArgs e)
     {
+        AuthCookie.Clear();
+
         Session.Clear();
 
         Session["Toast.Message"] = "Hope to see you again";

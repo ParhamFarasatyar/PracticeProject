@@ -128,12 +128,9 @@ public partial class Administrator : AdminBasePage
                         PersonId = personId
                     });
 
-                    if (Convert.ToInt32(Session["UserId"]) == userId)
+                    if (CurrentUser?.UserId == userId)
                     {
-                        Session["UserId"] = null;
-                        Session["UserRole"] = null;
-                        Session["UserFullName"] = null;
-                        Session["IsAuthenticated"] = false;
+                        AuthCookie.Clear();
                         Response.Redirect("./Login.aspx", false);
                         Context.ApplicationInstance.CompleteRequest();
                     }

@@ -20,10 +20,7 @@ public partial class Users : UserBasePage
 
     protected void btnLogout_Click(object sender, EventArgs e)
     {
-        Session["UserId"] = null;
-        Session["UserRole"] = null;
-        Session["UserFullName"] = null;
-        Session["IsAuthenticated"] = false;
+        AuthCookie.Clear();
 
         Response.Redirect("./Login.aspx", false);
         Context.ApplicationInstance.CompleteRequest();

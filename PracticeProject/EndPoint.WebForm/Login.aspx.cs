@@ -37,10 +37,13 @@ public partial class Login : BasePage
 
             var user = LoginUser.Execute(request);
 
-            Session["UserId"] = user.Id;
-            Session["UserRole"] = user.Role;
-            Session["UserFullName"] = user.Person.FirstName + " " + user.Person.LastName;
-            Session["IsAuthenticated"] = true;
+            AuthCookie.Set(new CurrentUser
+            {
+                UserId = user.Id,
+                Role = user.Role,
+                FullName = user.Person.FirstName + " " + user.Person.LastName
+            });
+
             Session["Toast.Message"] = $"Welcome back {user.Person.FirstName}";
             Session["Toast.Type"] = MessageTypes.Info;
 

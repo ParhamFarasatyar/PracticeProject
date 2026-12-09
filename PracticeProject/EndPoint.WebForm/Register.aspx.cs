@@ -1,4 +1,5 @@
 ﻿using System;
+using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 using PracticeProject.Domain.BaseInfo.Persons;
 using PracticeProject.Domain.BaseInfo.Users;
@@ -33,11 +34,14 @@ public partial class Register : BasePage
 
             var createdUser = CreateUserUseCase.Execute(request);
 
-            Session["UserId"] = createdUser.Id;
-            Session["UserRole"] = createdUser.Role;
-            Session["UserFullName"] = createdUser.Person.FirstName + " " + createdUser.Person.LastName;
-            Session["IsAuthenticated"] = true;
-            Session["Toast.Message"] = $"Hi! Welcome to Pracice Project {createdUser.Person.FirstName}";
+            AuthCookie.Set(new CurrentUser
+            {
+                UserId = createdUser.Id,
+                Role = createdUser.Role,
+                FullName = createdUser.Person.FirstName + " " + createdUser.Person.LastName
+            });
+
+            Session["Toast.Message"] = $"Hi! Welcome to Practice Project {createdUser.Person.FirstName}";
 
             if (createdUser.Role == Role.User)
                 Response.Redirect("./Users.aspx", false);

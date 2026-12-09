@@ -21,10 +21,7 @@ public static class ExceptionLoggers
             .RequestLifetime
             .Resolve<ICreateLog>();
 
-        int? userId = null;
-
-        if (int.TryParse(context.Session["UserId"].ToString(), out var id))
-            userId = id;
+        int? userId = AuthCookie.Get()?.UserId;
 
         createLog.Execute(new ICreateLog.Request
         {
