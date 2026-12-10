@@ -10,6 +10,7 @@ namespace EndPoint.WebForm.Helpers;
 public static class AuthCookie
 {
     private const string CookieName = "__Auth";
+    
     private const int DefaultHours = 5;
 
     private const string Purpose = "EndPoint.WebForm.AuthCookie";
@@ -72,10 +73,6 @@ public static class AuthCookie
 
         context.Response.Cookies.Add(cookie);
     }
-
-    public static bool IsAuthenticated => Get() is not null;
-
-    public static bool HasRole(Role role) => Get()?.Role == role;
 
     private static HttpCookie CreateCookie(string value) => new(CookieName, value)
     {
