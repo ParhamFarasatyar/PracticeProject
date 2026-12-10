@@ -63,8 +63,7 @@ public partial class EditUser : AdminBasePage
             {
                 Session["Toast.Message"] = "Nothing modified";
                 Session["Toast.Type"] = MessageTypes.Info;
-                Response.Redirect("./Administrator.aspx", false);
-                Context.ApplicationInstance.CompleteRequest();
+                RedirectTo("./Administrator.aspx");
                 return;
             }
             
@@ -72,8 +71,7 @@ public partial class EditUser : AdminBasePage
 
             Session["Toast.Message"] = "User modified";
             Session["Toast.Type"] = MessageTypes.Success;
-            Response.Redirect("./Administrator.aspx", false);
-            Context.ApplicationInstance.CompleteRequest();
+            RedirectTo("./Administrator.aspx");
         }, this);
     }
 }

@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Drawing;
 using System.Linq;
 using System.Web.UI.WebControls;
-using EndPoint.WebForm.Extensions;
 using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
@@ -113,8 +111,7 @@ public partial class Administrator : AdminBasePage
                 case "EditUser":
                     var userId = Convert.ToInt32(e.CommandArgument);
 
-                    Response.Redirect($"./EditUser.aspx?id={userId}", false);
-                    Context.ApplicationInstance.CompleteRequest();
+                    RedirectTo($"./EditUser.aspx?id={userId}");
                     return;
 
                 case "DeleteUser":
@@ -131,8 +128,7 @@ public partial class Administrator : AdminBasePage
                     if (CurrentUser?.UserId == userId)
                     {
                         AuthCookie.Clear();
-                        Response.Redirect("./Login.aspx", false);
-                        Context.ApplicationInstance.CompleteRequest();
+                        RedirectTo("./Login.aspx");
                     }
 
                     BindUsers();
@@ -144,8 +140,7 @@ public partial class Administrator : AdminBasePage
 
     protected void btnAddUser_Click(object sender, EventArgs e)
     {
-        Response.Redirect("./AddUser.aspx", false);
-        Context.ApplicationInstance.CompleteRequest();
+        RedirectTo("./AddUser.aspx");
     }
 
     protected void btnPrevious_Click(object sender, EventArgs e)

@@ -48,12 +48,10 @@ public partial class Login : BasePage
             Session["Toast.Type"] = MessageTypes.Info;
 
             if (user.Role == Role.Admin)
-                Response.Redirect("./Administrator.aspx", false);
+                RedirectTo("./Administrator.aspx");
 
             else
-                Response.Redirect("./Users.aspx", false);
-
-            Context.ApplicationInstance.CompleteRequest();
+                RedirectTo("./Users.aspx");
         }, this);
     }
 }

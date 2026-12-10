@@ -36,9 +36,7 @@ public partial class AddUser : AdminBasePage
 
             Session["Toast.Message"] = $"User {request.FirstName} Created";
             Session["Toast.Type"] = MessageTypes.Success;
-            Response.Redirect("./Administrator.aspx", false);
-
-            Context.ApplicationInstance.CompleteRequest();
+            RedirectTo("./Administrator.aspx");
         }, this);
     }
 }

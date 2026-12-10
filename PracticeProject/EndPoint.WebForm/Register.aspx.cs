@@ -44,11 +44,9 @@ public partial class Register : BasePage
             Session["Toast.Message"] = $"Hi! Welcome to Practice Project {createdUser.Person.FirstName}";
 
             if (createdUser.Role == Role.User)
-                Response.Redirect("./Users.aspx", false);
+                RedirectTo("./Users.aspx");
             else
-                Response.Redirect("./Administrator.aspx", false);
-
-            Context.ApplicationInstance.CompleteRequest();
+                RedirectTo("./Administrator.aspx");
         }, this);
     }
 }
