@@ -28,14 +28,14 @@ public partial class Administrator : AdminBasePage
             {
                 if (Session["Toast.Type"] is MessageTypes successType && successType is MessageTypes.Success)
                 {
-                    Toast.Success(this, message, 4000);
+                    Toast.Success(this, message, 3000);
                 
                     Session.Remove("Toast.Message");
                     Session.Remove("Toast.Type");
                 }
                 else if (Session["Toast.Type"] is MessageTypes infoType && infoType is MessageTypes.Info)
                 {
-                    Toast.Info(this, message, 4000);
+                    Toast.Info(this, message, 3000);
                 
                     Session.Remove("Toast.Message");
                     Session.Remove("Toast.Type");
@@ -66,7 +66,7 @@ public partial class Administrator : AdminBasePage
 
         if (response is null)
         {
-            Toast.Error(this, "Request failed.", 4000);
+            Toast.Error(this, "Request failed.", 3000);
             return;
         }
 
@@ -132,7 +132,7 @@ public partial class Administrator : AdminBasePage
                     }
 
                     BindUsers();
-                    Toast.Success(this, "User removed", 4000);
+                    Toast.Success(this, "User removed", 3000);
                     return;
             }
         }, this);

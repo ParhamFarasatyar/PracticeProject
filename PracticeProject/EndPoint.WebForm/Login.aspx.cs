@@ -15,7 +15,7 @@ public partial class Login : BasePage
         {
             if (Session["Toast.Message"] is string message)
             {
-                Toast.Info(this, message, 4000);
+                Toast.Info(this, message, 3000);
                 
                 Session.Remove("Toast.Message");
             }

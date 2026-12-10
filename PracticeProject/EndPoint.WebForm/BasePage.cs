@@ -18,7 +18,7 @@ public class BasePage : Page
         }
         catch (AppException ex)
         {
-            Toast.Error(page, ex.Message, 4000);
+            Toast.Error(page, ex.Message, 3000);
         }
     }
 
