@@ -10,19 +10,19 @@ namespace EndPoint.WebForm.Helpers;
 public static class AuthCookie
 {
     private const string CookieName = "__Auth";
-    private const int DefaultDays = 1;
+    private const int DefaultHours = 5;
 
     private const string Purpose = "EndPoint.WebForm.AuthCookie";
 
     private static readonly JavaScriptSerializer Serializer = new JavaScriptSerializer();
 
-    public static void Set(CurrentUser user, int days = DefaultDays)
+    public static void Set(CurrentUser user, int hours = DefaultHours)
     {
         if (user is null)
             throw new ArgumentNullException(nameof(user));
 
-        if (days <= 0)
-            throw new ArgumentOutOfRangeException(nameof(days));
+        if (hours <= 0)
+            throw new ArgumentOutOfRangeException(nameof(hours));
 
         var context = HttpContext.Current;
 
@@ -33,7 +33,7 @@ public static class AuthCookie
         var protectedBytes = MachineKey.Protect(Encoding.UTF8.GetBytes(json), Purpose);
 
         var cookie = CreateCookie(Convert.ToBase64String(protectedBytes));
-        cookie.Expires = DateTime.Now.AddDays(days);
+        cookie.Expires = DateTime.Now.AddHours(hours);
 
         context.Response.Cookies.Add(cookie);
     }
@@ -68,7 +68,7 @@ public static class AuthCookie
             return;
 
         var cookie = CreateCookie(string.Empty);
-        cookie.Expires = DateTime.Now.AddDays(-1);
+        cookie.Expires = DateTime.Now.AddHours(-1);
 
         context.Response.Cookies.Add(cookie);
     }
