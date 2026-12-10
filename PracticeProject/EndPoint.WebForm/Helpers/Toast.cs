@@ -18,12 +18,12 @@ public static class Toast
         Show(page, message, MessageTypes.Success, duration);
     }
 
-    public static void Error(Page page, string message, int duration)
+    public static void Error(Page page, string message, int duration = 4000)
     {
         Show(page, message, MessageTypes.Error, duration);
     }
 
-    public static void Info(Page page, string message, int duration)
+    public static void Info(Page page, string message, int duration = 4000)
     {
         Show(page, message, MessageTypes.Info, duration);
     }
