@@ -61,16 +61,16 @@ public partial class EditUser : AdminBasePage
                     Password: null
                 })
             {
-                Session["Toast.Message"] = "Nothing modified";
-                Session["Toast.Type"] = MessageTypes.Info;
+                SessionToast.SetSessionMessage("Nothing modified");
+                
                 RedirectTo("./Administrator.aspx");
                 return;
             }
             
             UpdateUser.Execute(request);
 
-            Session["Toast.Message"] = "User modified";
-            Session["Toast.Type"] = MessageTypes.Success;
+            SessionToast.SetSessionMessage("User modified", MessageTypes.Success);
+            
             RedirectTo("./Administrator.aspx");
         }, this);
     }

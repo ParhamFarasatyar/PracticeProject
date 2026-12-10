@@ -41,7 +41,9 @@ public partial class Register : BasePage
                 FullName = createdUser.Person.FirstName + " " + createdUser.Person.LastName
             });
 
-            Session["Toast.Message"] = $"Hi! Welcome to Practice Project {createdUser.Person.FirstName}";
+            SessionToast.SetSessionMessage(
+                $"Hi! Welcome to Practice Project {createdUser.Person.FirstName}",
+                MessageTypes.Success);
 
             if (createdUser.Role == Role.User)
                 RedirectTo("./Users.aspx");

@@ -63,10 +63,9 @@ public partial class MainMaster : MasterPage
     protected void btnMasterLogout_Click(object sender, EventArgs e)
     {
         AuthCookie.Clear();
-
         Session.Clear();
 
-        Session["Toast.Message"] = "Hope to see you again";
+        SessionToast.SetSessionMessage("Hope to see you again");
 
         Response.Redirect("~/Login.aspx", false);
         Context.ApplicationInstance.CompleteRequest();

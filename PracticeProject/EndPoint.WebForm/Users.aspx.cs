@@ -9,12 +9,7 @@ public partial class Users : UserBasePage
     {
         if (!Page.IsPostBack)
         {
-            if (Session["Toast.Message"] is string message)
-            {
-                Toast.Success(this, message);
-                
-                Session.Remove("Toast.Message");
-            }
+            SessionToast.ShowSessionMessage(this);
         }
     }
 }

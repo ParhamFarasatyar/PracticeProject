@@ -24,23 +24,7 @@ public partial class Administrator : AdminBasePage
     {
         if (!IsPostBack)
         {
-            if (Session["Toast.Message"] is string message)
-            {
-                if (Session["Toast.Type"] is MessageTypes successType && successType is MessageTypes.Success)
-                {
-                    Toast.Success(this, message, 3000);
-                
-                    Session.Remove("Toast.Message");
-                    Session.Remove("Toast.Type");
-                }
-                else if (Session["Toast.Type"] is MessageTypes infoType && infoType is MessageTypes.Info)
-                {
-                    Toast.Info(this, message, 3000);
-                
-                    Session.Remove("Toast.Message");
-                    Session.Remove("Toast.Type");
-                }
-            }
+            SessionToast.ShowSessionMessage(this);
             
             CurrentPage = 1;
             BindUsers();

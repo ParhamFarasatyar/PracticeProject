@@ -13,12 +13,7 @@ public partial class Login : BasePage
     {
         if (!Page.IsPostBack)
         {
-            if (Session["Toast.Message"] is string message)
-            {
-                Toast.Info(this, message, 3000);
-                
-                Session.Remove("Toast.Message");
-            }
+            SessionToast.ShowSessionMessage(this);
         }
     }
 
@@ -44,8 +39,7 @@ public partial class Login : BasePage
                 FullName = user.Person.FirstName + " " + user.Person.LastName
             });
 
-            Session["Toast.Message"] = $"Welcome back {user.Person.FirstName}";
-            Session["Toast.Type"] = MessageTypes.Info;
+            SessionToast.SetSessionMessage($"Welcome back {user.Person.FirstName}");
 
             if (user.Role == Role.Admin)
                 RedirectTo("./Administrator.aspx");

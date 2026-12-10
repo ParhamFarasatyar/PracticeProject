@@ -20,23 +20,26 @@ public partial class AddUser : AdminBasePage
             return;
         
         TryCatchException(() =>
-        {
-            var request = new ICreateUser.Request
             {
-                FirstName = tboxFirstName.Value,
-                LastName = tboxLastName.Value,
-                Age = tboxAge.Value,
-                Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
-                Role = Role.User,
-                Email = tboxEmail.Value,
-                Password = tboxPassword.Value
-            };
+                var request = new ICreateUser.Request
+                {
+                    FirstName = tboxFirstName.Value,
+                    LastName = tboxLastName.Value,
+                    Age = tboxAge.Value,
+                    Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
+                    Role = Role.User,
+                    Email = tboxEmail.Value,
+                    Password = tboxPassword.Value
+                };
 
-            CreateUser.Execute(request);
+                CreateUser.Execute(request);
 
-            Session["Toast.Message"] = $"User {request.FirstName} Created";
-            Session["Toast.Type"] = MessageTypes.Success;
-            RedirectTo("./Administrator.aspx");
-        }, this);
+                SessionToast.SetSessionMessage(
+                    $"User {request.FirstName} Created",
+                    MessageTypes.Success);
+
+                RedirectTo("./Administrator.aspx");
+            },
+            this);
     }
 }
