@@ -6,7 +6,7 @@ namespace PracticeProject.Application.SystemManagement.LogManagement.GetLogs;
 
 public class GetLogs(ILogDataAccess logDataAccess) : IGetLogs
 {
-    public IQueryable<Log> Execute()
+    public IQueryable<Log> Respond()
     {
         return logDataAccess.GetLogs();
     }

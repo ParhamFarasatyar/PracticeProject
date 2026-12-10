@@ -17,7 +17,7 @@ public partial class Logs : AdminBasePage
 
     private void LoadLogs()
     {
-        var logs = GetLogs.Execute()
+        var logs = GetLogs.Respond()
             .OrderByDescending(l => l.Date)
             .ToList();
 
@@ -35,7 +35,7 @@ public partial class Logs : AdminBasePage
         if (!int.TryParse(e.CommandArgument.ToString(), out var id))
             return;
 
-        var log = GetLogs.Execute()
+        var log = GetLogs.Respond()
             .FirstOrDefault(l => l.Id == id);
 
         if (log == null)

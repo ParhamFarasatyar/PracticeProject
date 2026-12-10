@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
+using PracticeProject.Application.SystemManagement.LogManagement.GetLogs;
 using PracticeProject.Domain.BaseInfo.Users;
 
 namespace PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
