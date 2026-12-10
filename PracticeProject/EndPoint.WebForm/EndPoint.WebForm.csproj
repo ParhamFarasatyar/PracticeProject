@@ -104,6 +104,7 @@
     <Content Include="AccessDenied.aspx" />
     <Content Include="AddUser.aspx" />
     <Content Include="Administrator.aspx" />
+    <Content Include="Assets\Scripts\PageLoaderScript.js" />
     <Content Include="Assets\Scripts\ToastScript.js" />
     <Content Include="Assets\Styles\AccessDeniedStyle.css" />
     <Content Include="Assets\Styles\AddUserStyle.css" />
@@ -114,6 +115,7 @@
     <Content Include="Assets\Styles\LoginStyle.css" />
     <Content Include="Assets\Styles\LogsStyle.css" />
     <Content Include="Assets\Styles\MasterPageStyle.css" />
+    <Content Include="Assets\Styles\PageLoaderStyle.css" />
     <Content Include="Assets\Styles\ToastStyle.css" />
     <Content Include="Assets\Videos\usersPageVideo.mp4" />
     <Content Include="Controls\AgeTextBox.ascx" />

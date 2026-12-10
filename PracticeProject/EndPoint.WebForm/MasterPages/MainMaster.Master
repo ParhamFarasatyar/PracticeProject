@@ -11,10 +11,11 @@
     </title>
     <link href="../Assets/Styles/MasterPageStyle.css" rel="stylesheet" />
     <link rel="stylesheet" href="<%= ResolveUrl("~/Assets/Styles/ToastStyle.css") %>">
+    <link rel="stylesheet" href="../Assets/Styles/PageLoaderStyle.css">
     <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
 </head>
 <body>
-    <form id="mainForm" runat="server" class="site-form">
+    <form id="mainForm" runat="server" class="site-form" data-loading>
         <div>
 
             <nav class="navbar">
@@ -107,10 +108,18 @@
         <div id="toast-container" class="toast-container" aria-live="polite"></div>
         
         <script src="<%= ResolveUrl("~/Assets/Scripts/ToastScript.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Assets/Scripts/PageLoaderScript.js") %>"></script>
         
         <main>
             <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
         </main>
+        
+        <div id="pageLoader" class="page-loader" aria-hidden="true" role="status" aria-live="polite">
+            <div class="page-loader__box">
+                <div class="page-loader__spinner"></div>
+                <span class="page-loader__text">Please wait...</span>
+            </div>
+        </div>
     </form>
 </body>
 </html>
