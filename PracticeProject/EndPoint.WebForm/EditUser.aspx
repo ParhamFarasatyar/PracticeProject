@@ -161,7 +161,8 @@
                             runat="server"
                             Text="Save Changes"
                             CssClass="btn-submit"
-                            OnClick="btnSubmit_Click" />
+                            OnClick="btnSubmit_Click" 
+                            data-loading-disable/>
                     </div>
                 </div>
             </section>

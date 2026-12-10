@@ -163,7 +163,8 @@
                     runat="server"
                     Text="Create Account"
                     CssClass="register-submit"
-                    OnClick="btnSubmit_Click" />
+                    OnClick="btnSubmit_Click" 
+                    data-loading-disable/>
 
                 <div id="linkToLogin">
                     <span>Already registered?</span>

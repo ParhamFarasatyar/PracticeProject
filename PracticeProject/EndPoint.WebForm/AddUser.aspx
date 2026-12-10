@@ -222,10 +222,12 @@
             </div>
 
             <div class="form-footer">
-                <asp:Button ID="btnSubmit" runat="server"
+                <asp:Button 
+                    ID="btnSubmit" runat="server"
                     Text="Create User"
                     CssClass="submit-button"
-                    OnClick="btnSubmit_Click" />
+                    OnClick="btnSubmit_Click"
+                    data-loading-disable/>
             </div>
 
         </div>

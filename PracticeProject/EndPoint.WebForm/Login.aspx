@@ -91,7 +91,8 @@
                     runat="server"
                     Text="Sign In"
                     CssClass="login-button"
-                    OnClick="btnSubmit_Click" />
+                    OnClick="btnSubmit_Click" 
+                    data-loading-disable/>
 
                 <div class="register-link">
                     <span>Don't have an account?</span>
