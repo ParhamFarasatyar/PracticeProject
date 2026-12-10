@@ -77,7 +77,7 @@ public static class AuthCookie
 
     public static bool HasRole(Role role) => Get()?.Role == role;
 
-    private static HttpCookie CreateCookie(string value) => new HttpCookie(CookieName, value)
+    private static HttpCookie CreateCookie(string value) => new(CookieName, value)
     {
         Path = "/",
         HttpOnly = true,
