@@ -17,13 +17,4 @@ public partial class Users : UserBasePage
             }
         }
     }
-
-    protected void btnLogout_Click(object sender, EventArgs e)
-    {
-        AuthCookie.Clear();
-
-        Response.Redirect("./Login.aspx", false);
-        Context.ApplicationInstance.CompleteRequest();
-        return;
-    }
 }
