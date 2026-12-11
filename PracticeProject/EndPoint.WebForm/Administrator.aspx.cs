@@ -4,7 +4,7 @@ using System.Web.UI.WebControls;
 using EndPoint.WebForm.Helpers;
 using PracticeProject.Application.BaseInfos.PersonManagement.SearchPersons;
 using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
-using PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
+using PracticeProject.Application.Common.GetPage;
 using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
 
 namespace EndPoint.WebForm;
@@ -12,7 +12,8 @@ namespace EndPoint.WebForm;
 public partial class Administrator : AdminBasePage
 {
     public IDeleteUser DeleteUser { get; set; }
-    public IGetUsersPage GetUsersPage { get; set; }
+    public IGetPage GetPage { get; set; }
+    public ISearchUsers SearchUsers { get; set; }
 
     private int CurrentPage
     {
@@ -33,20 +34,20 @@ public partial class Administrator : AdminBasePage
 
     private void BindUsers(string keyword = null)
     {
-        var response = GetUsersPage.Respond(new IGetUsersPage.Request
+        var items = SearchUsers.Respond(new ISearchUsers.Request
         {
-            PageNumber = CurrentPage,
-            SearchRequest = new ISearchUsers.Request
-            {
-                KeyWords = string.IsNullOrWhiteSpace(keyword) ? null : keyword.Split(' '),
-                PersonRequest = string.IsNullOrWhiteSpace(tboxSearchFirstNameOrLastName.Value)
-                    ? null
-                    : new ISearchPersons.Request
-                    {
-                        Keywords = tboxSearchFirstNameOrLastName.Value.Split(' ')
-                    }
-            }
+            KeyWords = string.IsNullOrWhiteSpace(keyword) ? null : keyword.Split(' '),
+            PersonRequest = string.IsNullOrWhiteSpace(tboxSearchFirstNameOrLastName.Value)
+                ? null
+                : new ISearchPersons.Request
+                {
+                    Keywords = tboxSearchFirstNameOrLastName.Value.Split(' ')
+                }
         });
+
+        var response = GetPage.Respond(
+            items.OrderBy(u => u.Id),
+            new IGetPage.Request { PageNumber = CurrentPage });
 
         if (response is null)
         {
@@ -54,7 +55,7 @@ public partial class Administrator : AdminBasePage
             return;
         }
 
-        var resultList = response.Users.Select(i => new
+        var resultList = response.Items.Select(i => new
         {
             i.Id,
             i.Email,

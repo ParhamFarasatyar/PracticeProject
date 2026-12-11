@@ -6,7 +6,7 @@ using PracticeProject.Application.BaseInfos.Security;
 using PracticeProject.Application.BaseInfos.UserManagement.CreateUser;
 using PracticeProject.Application.BaseInfos.UserManagement.DeleteUser;
 using PracticeProject.Application.BaseInfos.UserManagement.GetUserById;
-using PracticeProject.Application.BaseInfos.UserManagement.GetUsersPage;
+using PracticeProject.Application.Common.GetPage;
 using PracticeProject.Application.BaseInfos.UserManagement.LoginUser;
 using PracticeProject.Application.BaseInfos.UserManagement.SearchUsers;
 using PracticeProject.Application.BaseInfos.UserManagement.UpdateUser;
@@ -48,7 +48,7 @@ public static class AutofacConfig
 
         builder.RegisterType<PersonDataAccess>().As<IPersonDataAccess>().InstancePerRequest();
 
-        builder.RegisterType<GetUsersPage>().As<IGetUsersPage>().InstancePerRequest();
+        builder.RegisterType<GetPage>().As<IGetPage>().InstancePerRequest();
 
         builder.RegisterType<CreateLog>().As<ICreateLog>().InstancePerRequest();
 
