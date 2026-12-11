@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Logs.aspx.cs" Inherits="EndPoint.WebForm.Logs" %>
+<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Logs.aspx.cs" Inherits="EndPoint.WebForm.Logs" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/LogsStyle.css" rel="stylesheet" />
@@ -71,6 +71,30 @@
                 </asp:GridView>
 
             </div>
+
+            <div id="pagination">
+                <asp:LinkButton
+                    ID="btnPrevious"
+                    runat="server"
+                    CssClass="pagination-button"
+                    OnClick="btnPrevious_Click"
+                    Text="Previous"></asp:LinkButton>
+
+                <asp:Label
+                    ID="lblCurrentPage"
+                    runat="server"
+                    CssClass="page-info">
+                </asp:Label>
+
+                <asp:LinkButton
+                    ID="btnNext"
+                    runat="server"
+                    CssClass="pagination-button"
+                    OnClick="btnNext_Click"
+                    Text="Next">
+                </asp:LinkButton>
+            </div>
+
         </div>
 
     </div>
