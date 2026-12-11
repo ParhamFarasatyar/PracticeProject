@@ -9,7 +9,7 @@
     ID="rfvInput"
     runat="server"
     Display="Dynamic"
-    ForeColor="Red"
+    CssClass="validation-message"
     ControlToValidate="tboxInput"
     ErrorMessage="Required field"
     Enabled="False"></asp:RequiredFieldValidator>
@@ -18,7 +18,7 @@
     ID="revInput"
     runat="server"
     Display="Dynamic"
-    ForeColor="Red"
+    CssClass="validation-message"
     ControlToValidate="tboxInput"
     ErrorMessage="Invalid email"
     ValidationExpression="^[a-zA-Z0-9._%+-]+@example\.com$"

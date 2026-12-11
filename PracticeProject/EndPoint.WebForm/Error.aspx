@@ -4,7 +4,7 @@
     <link href="./Assets/Styles/ErrorStyle.css" rel="stylesheet" />
 </asp:Content>
 
-<asp:Content ID="TitleSection" runat="server" ContentPlaceHolderID="TitleContent"></asp:Content>
+<asp:Content ID="TitleSection" runat="server" ContentPlaceHolderID="TitleContent">PracticeProject - Error</asp:Content>
 
 <asp:Content ID="ErrorContent" runat="server" ContentPlaceHolderID="MainContent">
     <main class="error-container">

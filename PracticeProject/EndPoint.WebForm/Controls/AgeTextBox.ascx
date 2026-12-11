@@ -9,16 +9,16 @@
     ID="rfvInput"
     runat="server"
     ErrorMessage="Required field"
-    ForeColor="Red"
     ControlToValidate="tboxInput"
     Display="Dynamic"
+    CssClass="validation-message"
     Enabled="False"></asp:RequiredFieldValidator>
     
 <asp:RangeValidator 
     ID="rvInput"
     runat="server"
     Display="Dynamic"
-    ForeColor="Red"
+    CssClass="validation-message"
     Type="Integer"
     ErrorMessage="Out of range value"
     ControlToValidate="tboxInput"

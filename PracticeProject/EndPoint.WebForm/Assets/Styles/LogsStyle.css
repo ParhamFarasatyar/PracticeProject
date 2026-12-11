@@ -1,35 +1,9 @@
-﻿/* ==============================
-   Logs Container
-================================ */
+/* Logs page only - shared look comes from Theme.css */
 
 .logs-container {
     width: min(94%, 1200px);
-    margin: 45px auto 60px;
-    animation: fadeIn .6s ease;
-}
-
-.logs-container h1 {
-    margin: 0 0 30px;
-    color: #f8fafc;
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    font-weight: 750;
-    letter-spacing: -1px;
-    text-align: center;
-}
-
-/* ==============================
-   Logs Card
-================================ */
-
-.logs-card {
-    width: 100%;
-    padding: 28px;
-    background: rgba(30, 41, 59, .65);
-    border: 1px solid rgba(255, 255, 255, .08);
-    border-radius: 20px;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .04);
+    margin: 46px auto 60px;
+    animation: fadeIn .6s var(--ease);
 }
 
 .logs-header {
@@ -37,190 +11,41 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 22px;
+    text-align: left;
+}
+
+.logs-header h1 {
+    color: var(--text);
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    font-weight: 750;
+    letter-spacing: -1px;
 }
 
 .logs-count {
-    color: #94a3b8;
+    color: var(--muted);
     font-size: 14px;
     font-weight: 600;
 }
 
 .logs-count span {
-    color: #60a5fa;
-    margin-left: 5px;
+    margin-left: 6px;
+    color: var(--accent);
     font-size: 17px;
-}
-
-/* ==============================
-   Logs Table
-================================ */
-
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.logs-grid {
-    width: 100%;
-    min-width: 850px;
-    color: #e2e8f0;
-    text-align: center;
-    vertical-align: middle;
-    border-collapse: separate;
-    border-spacing: 0;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, .08);
-}
-
-.logs-grid th {
-    padding: 16px 14px;
-    color: #cbd5e1;
-    background: rgba(15, 23, 42, .9);
-    font-size: 13px;
     font-weight: 700;
-    letter-spacing: .3px;
-    border-bottom: 1px solid rgba(255, 255, 255, .1);
-    white-space: nowrap;
 }
 
-.logs-grid td {
-    padding: 14px;
-    color: #cbd5e1;
-    background: rgba(30, 41, 59, .45);
-    border-bottom: 1px solid rgba(255, 255, 255, .06);
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-.logs-grid tr:last-child td {
-    border-bottom: none;
-}
-
-.logs-grid tr:hover td {
-    background: rgba(51, 65, 85, .55);
-}
-
-/* ==============================
-   Details Button
-================================ */
-
-.action-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 55px;
-    min-height: 34px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 600;
-    transition: all .2s ease;
-}
-
-.detail-button {
-    color: #60a5fa;
-    background: rgba(59, 130, 246, .08);
-    border: 1px solid rgba(59, 130, 246, .4);
-}
-
-.detail-button:hover {
-    color: white;
-    background: #2563eb;
-    border-color: #2563eb;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, .2);
-}
-
-/* ==============================
-   Details Modal
-================================ */
-
-.modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
+.logs-card {
     width: 100%;
-    height: 100%;
-    z-index: 9999;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: rgba(11, 17, 32, .85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    padding: 26px;
 }
 
-.modal-overlay.active {
-    display: flex;
+.logs-card .data-grid {
+    min-width: 860px;
 }
 
-.modal {
-    width: min(100%, 800px);
-    max-height: 85vh;
-    overflow-y: auto;
-    margin: auto;
-    padding: 28px;
-    background: #1e293b;
-    border: 1px solid rgba(255, 255, 255, .1);
-    border-radius: 18px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, .4);
+.logs-card .table-wrapper {
+    border-radius: var(--radius);
 }
-
-.modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 25px;
-}
-
-.modal-header h2 {
-    color: #f8fafc;
-    font-size: 22px;
-}
-
-.close-button {
-    color: #f87171;
-    text-decoration: none;
-    font-size: 28px;
-    transition: .2s ease;
-}
-
-.close-button:hover {
-    color: #ef4444;
-    transform: scale(1.1);
-}
-
-.detail-item {
-    margin-bottom: 20px;
-}
-
-.detail-item label {
-    display: block;
-    margin-bottom: 8px;
-    color: #60a5fa;
-    font-size: 13px;
-    font-weight: 650;
-}
-
-.detail-item pre {
-    padding: 14px;
-    color: #cbd5e1;
-    background: rgba(11, 17, 32, .75);
-    border: 1px solid rgba(148, 163, 184, .12);
-    border-radius: 9px;
-    font-family: Consolas, monospace;
-    font-size: 12px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    max-height: 250px;
-    overflow-y: auto;
-}
-
-/* ==============================
-   Responsive
-================================ */
 
 @media (max-width: 768px) {
     .logs-container {
@@ -228,64 +53,13 @@
         margin: 30px auto 40px;
     }
 
-    .logs-container h1 {
-        margin-bottom: 22px;
-        font-size: 2rem;
+    .logs-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
     }
 
     .logs-card {
         padding: 16px;
     }
-
-    .modal {
-        padding: 18px;
-    }
-}
-
-/* ==============================
-   Pagination
-================================ */
-
-#pagination {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    margin: 25px auto 10px;
-}
-
-.pagination-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 90px;
-    padding: 10px 18px;
-    color: #60a5fa;
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.4);
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.2s ease;
-}
-
-.pagination-button:hover {
-    color: white;
-    background: #2563eb;
-    border-color: #2563eb;
-}
-
-.pagination-button[disabled],
-.pagination-button.aspNetDisabled {
-    opacity: 0.35;
-    pointer-events: none;
-    cursor: not-allowed;
-}
-
-.page-info {
-    color: #cbd5e1;
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
 }

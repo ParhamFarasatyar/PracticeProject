@@ -13,11 +13,11 @@
 
     <div class="logs-container">
 
-        <h1>Logs Page</h1>
-
         <div class="logs-card">
 
             <div class="logs-header">
+                <h1>Logs Page</h1>
+
                 <div class="logs-count">
                     Total Logs:
                    
@@ -31,7 +31,7 @@
                     ID="gvLogs"
                     runat="server"
                     AutoGenerateColumns="False"
-                    CssClass="logs-grid"
+                    CssClass="data-grid"
                     GridLines="None"
                     DataKeyNames="Id"
                     EmptyDataText="No logs found."

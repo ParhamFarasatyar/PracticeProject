@@ -103,21 +103,4 @@
         </section>
     </div>
 
-    <script>
-        function togglePassword(button) {
-            const wrapper = button.closest(".password-field");
-            const input = wrapper.querySelector("input");
-
-            const isPassword = input.type === "password";
-
-            input.type = isPassword ? "text" : "password";
-
-            button.classList.toggle("show-password", isPassword);
-
-            button.setAttribute(
-                "aria-label",
-                isPassword ? "Hide password" : "Show password"
-            );
-        }
-    </script>
 </asp:Content>

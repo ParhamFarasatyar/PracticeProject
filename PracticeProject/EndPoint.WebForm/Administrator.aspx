@@ -10,12 +10,13 @@
 </asp:Content>
 
 <asp:Content runat="server" ID="AdminContent" ContentPlaceHolderID="MainContent">
-    <header>
+    <header class="admin-header">
         <h1>Admin Page</h1>
+        <p>Manage users and their access</p>
     </header>
 
     <div class="admin-container">
-        <div id="searchBox" class="d-flex flex-row mb-3">
+        <div id="searchBox">
             <string:StringTextBox
                 ID="tboxSearchEmail"
                 runat="server"
@@ -57,7 +58,7 @@
                 OnClick="btnAddUser_Click" />
         </div>
 
-        <asp:GridView OnRowCommand="gvUsers_RowCommand" CssClass="users-grid" ID="gvUsers" runat="server" AutoGenerateColumns="false" EmptyDataText="No users found">
+        <asp:GridView OnRowCommand="gvUsers_RowCommand" CssClass="data-grid" ID="gvUsers" runat="server" AutoGenerateColumns="false" EmptyDataText="No users found">
             <Columns>
                 <asp:TemplateField HeaderText="FirstName">
                     <ItemTemplate>

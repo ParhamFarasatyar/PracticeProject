@@ -12,7 +12,6 @@
     max-width: calc(100vw - 48px);
 
     pointer-events: none;
-    direction: rtl;
 }
 
 /* ==============================
@@ -33,7 +32,6 @@
     padding: 18px 16px 22px;
 
     overflow: hidden;
-    direction: rtl;
 
     color: #f8fafc;
     font-family: inherit;
@@ -172,7 +170,7 @@
 
 .toast-progress {
     position: absolute;
-    right: 0;
+    left: 0;
     bottom: 0;
 
     width: 100%;
@@ -181,7 +179,7 @@
     background: var(--toast-color);
     opacity: 0.9;
 
-    transform-origin: right;
+    transform-origin: left;
     animation: toast-progress var(--toast-duration) linear forwards;
 }
 

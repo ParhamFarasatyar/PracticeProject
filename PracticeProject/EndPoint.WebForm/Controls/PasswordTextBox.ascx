@@ -9,7 +9,7 @@
     ID="rfvInput"
     runat="server"
     Display="Dynamic"
-    ForeColor="Red"
+    CssClass="validation-message"
     ErrorMessage="Required field"
     ControlToValidate="tboxInput"
     Enabled="False"></asp:RequiredFieldValidator>
@@ -18,7 +18,7 @@
     ID="revInput"
     runat="server"
     Display="Dynamic"
-    ForeColor="Red"
+    CssClass="validation-message"
     ErrorMessage="Invalid password"
     ControlToValidate="tboxInput"
     ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$]).{8,}$"

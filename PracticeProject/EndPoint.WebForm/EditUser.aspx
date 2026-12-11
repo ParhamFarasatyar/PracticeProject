@@ -17,20 +17,21 @@
 
         <main class="page-container">
 
-            <div class="back-container">
-                <asp:HyperLink
-                    ID="hlBack"
-                    runat="server"
-                    NavigateUrl="~/Administrator.aspx"
-                    CssClass="back-button">
-                <span class="back-icon">&#8592;</span>
-                Back to Admin
-                </asp:HyperLink>
-            </div>
-
             <section class="form-card">
 
                 <div class="form-header">
+
+                    <div class="back-container">
+                        <asp:HyperLink
+                            ID="hlBack"
+                            runat="server"
+                            NavigateUrl="~/Administrator.aspx"
+                            CssClass="back-button">
+                        <span class="back-icon">&#8592;</span>
+                        Back to Admin
+                        </asp:HyperLink>
+                    </div>
+
                     <div class="header-icon">
                         <svg viewBox="0 0 24 24">
                             <path d="M12 20h9" />
@@ -168,19 +169,4 @@
             </section>
         </main>
     </div>
-    <script>
-        function togglePassword(button) {
-            const wrapper = button.closest(".password-field");
-            const input = wrapper.querySelector("input");
-            const isPassword = input.type === "password";
-
-            input.type = isPassword ? "text" : "password";
-            button.classList.toggle("show-password", isPassword);
-
-            button.setAttribute(
-                "aria-label",
-                isPassword ? "Hide password" : "Show password"
-            );
-        }
-    </script>
 </asp:Content>

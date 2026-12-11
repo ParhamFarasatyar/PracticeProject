@@ -6,7 +6,7 @@
     ID="rfvInput"
     runat="server"
     Display="Dynamic"
+    CssClass="validation-message"
     ErrorMessage="Required field"
     ControlToValidate="tboxInput"
-    ForeColor="Red"
     Enabled="False"></asp:RequiredFieldValidator>

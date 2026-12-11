@@ -65,11 +65,11 @@
                 </asp:DropDownList>
                 <asp:RequiredFieldValidator
                     ID="rfvGender"
+                    CssClass="validation-message"
                     runat="server"
                     ControlToValidate="ddlGender"
                     InitialValue=""
                     ErrorMessage="Please select your gender"
-                    ForeColor="Red"
                     Display="Dynamic">
                 </asp:RequiredFieldValidator>
 
@@ -150,12 +150,13 @@
                 </div>
                 <asp:CompareValidator
                     ID="cvConfirmPassword"
+                    CssClass="validation-message"
                     runat="server"
                     ErrorMessage="Password doesn't match"
                     ControlToCompare="tboxPassword"
                     ControlToValidate="tboxConfirmPassword"
                     Display="Dynamic"
-                    ForeColor="Red">
+                   >
                 </asp:CompareValidator>
 
                 <asp:Button
@@ -173,21 +174,4 @@
             </div>
         </section>
     </div>
-    <script>
-        function togglePassword(button) {
-            const wrapper = button.closest(".password-field");
-            const input = wrapper.querySelector("input");
-
-            const isPassword = input.type === "password";
-
-            input.type = isPassword ? "text" : "password";
-
-            button.classList.toggle("show-password", isPassword);
-
-            button.setAttribute(
-                "aria-label",
-                isPassword ? "Hide password" : "Show password"
-            );
-        }
-    </script>
 </asp:Content>

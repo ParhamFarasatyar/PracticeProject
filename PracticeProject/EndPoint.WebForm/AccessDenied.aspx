@@ -4,7 +4,10 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head runat="server">
-    <link href="./Assets/Styles/AccessDeniedStyle.css" rel="stylesheet" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./Assets/Styles/Theme.css" />
+    <link rel="stylesheet" href="./Assets/Styles/AccessDeniedStyle.css" />
     <title>PracticeProject - Access Denied</title>
 </head>
 

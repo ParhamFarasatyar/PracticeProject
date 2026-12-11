@@ -26,22 +26,22 @@
         <p>Create a new account in your system</p>
     </header>
 
-    <div class="back-container">
-        <asp:HyperLink
-            ID="hlBack"
-            runat="server"
-            NavigateUrl="~/Administrator.aspx"
-            CssClass="back-button">
-        <span class="back-icon">&#8592;</span>
-        Back to Admin
-        </asp:HyperLink>
-    </div>
-
     <div id="addForm">
 
         <div class="form-card">
 
-            <div class="form-section">
+            <div class="back-container">
+                <asp:HyperLink
+                    ID="hlBack"
+                    runat="server"
+                    NavigateUrl="~/Administrator.aspx"
+                    CssClass="back-button">
+                <span class="back-icon">&#8592;</span>
+                Back to Admin
+                </asp:HyperLink>
+            </div>
+
+            <div>
                 <div class="section-heading">
                     <span class="section-number">01</span>
                     <div>
@@ -104,7 +104,6 @@
                             ControlToValidate="ddlGender"
                             InitialValue=""
                             ErrorMessage="Please select your gender"
-                            ForeColor="Red"
                             Display="Dynamic"
                             CssClass="validation-message" />
                     </div>
@@ -114,7 +113,7 @@
 
             <div class="section-divider"></div>
 
-            <div class="form-section">
+            <div>
                 <div class="section-heading">
                     <span class="section-number">02</span>
                     <div>
@@ -214,7 +213,6 @@
                             ControlToCompare="tboxPassword"
                             ControlToValidate="tboxConfirmPassword"
                             Display="Dynamic"
-                            ForeColor="Red"
                             CssClass="validation-message" />
                     </div>
 
@@ -234,20 +232,4 @@
 
     </div>
 
-    <script>
-        function togglePassword(button) {
-            const wrapper = button.closest(".password-field");
-            const input = wrapper.querySelector("input");
-
-            const isPassword = input.type === "password";
-            input.type = isPassword ? "text" : "password";
-
-            button.classList.toggle("show-password", isPassword);
-
-            button.setAttribute(
-                "aria-label",
-                isPassword ? "Hide password" : "Show password"
-            );
-        }
-    </script>
 </asp:Content>

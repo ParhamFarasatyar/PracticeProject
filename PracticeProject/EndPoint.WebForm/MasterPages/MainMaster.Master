@@ -1,125 +1,81 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MainMaster.master.cs" Inherits="EndPoint.WebForm.MasterPages.MainMaster" %>
-
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MainMaster.master.cs" Inherits="EndPoint.WebForm.MasterPages.MainMaster" %>
 <!DOCTYPE html>
-
 <html lang="en">
 <head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-        <asp:ContentPlaceHolder ID="TitleContent" runat="server">
-            PracticeProject
-        </asp:ContentPlaceHolder>
+        <asp:ContentPlaceHolder ID="TitleContent" runat="server">PracticeProject</asp:ContentPlaceHolder>
     </title>
-    <link href="../Assets/Styles/MasterPageStyle.css" rel="stylesheet" />
-    <link rel="stylesheet" href="<%= ResolveUrl("~/Assets/Styles/ToastStyle.css") %>">
-    <link rel="stylesheet" href="../Assets/Styles/PageLoaderStyle.css">
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Assets/Styles/Theme.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Assets/Styles/ToastStyle.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Assets/Styles/PageLoaderStyle.css") %>" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
 </head>
 <body>
     <form id="mainForm" runat="server" class="site-form" data-loading>
-        <div>
 
-            <nav class="navbar">
+        <nav class="navbar">
+            <a href="<%= ResolveUrl("~/HomePage.aspx") %>" class="logo">
+                <span class="logo-icon">P</span>
+                <span>PracticeProject</span>
+            </a>
 
-                <a href="<%= ResolveUrl("~/HomePage.aspx") %>" class="logo">
-                    <div class="logo-icon">P</div>
-                    <span>PracticeProject</span>
-                </a>
+            <div class="nav-links">
 
-                <div class="nav-links">
+                <asp:PlaceHolder ID="phAdminNavbar" runat="server" Visible="false">
+                    <asp:Label ID="lblAdminFullName" runat="server" CssClass="nav-user-name" />
 
-                    <asp:PlaceHolder ID="phAdminNavbar" runat="server" Visible="false">
+                    <asp:HyperLink ID="hlAdminNavigation" runat="server" CssClass="nav-register" />
 
-                        <asp:Label
-                            ID="lblAdminFullName"
-                            runat="server"
-                            CssClass="nav-user-name" />
+                    <asp:LinkButton ID="btnMasterLogout" runat="server" CssClass="nav-logout" ToolTip="Log Out" OnClick="btnMasterLogout_Click">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                        <span>Log Out</span>
+                    </asp:LinkButton>
+                </asp:PlaceHolder>
 
-                        <asp:HyperLink
-                            ID="hlAdminNavigation"
-                            runat="server"
-                            CssClass="nav-register" />
+                <asp:PlaceHolder ID="phUserNavbar" runat="server" Visible="false">
+                    <asp:Label ID="lblUserFullName" runat="server" CssClass="nav-user-name" />
 
-                        <asp:LinkButton
-                            ID="btnMasterLogout"
-                            runat="server"
-                            CssClass="nav-logout"
-                            ToolTip="Log Out" OnClick="btnMasterLogout_Click">
+                    <asp:LinkButton ID="btnUserLogout" runat="server" CssClass="nav-logout" ToolTip="Log Out" OnClick="btnMasterLogout_Click">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                        <span>Log Out</span>
+                    </asp:LinkButton>
+                </asp:PlaceHolder>
 
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 width="18"
-                                 height="18"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
+                <asp:PlaceHolder ID="phGuestNavbar" runat="server">
+                    <a href="<%= ResolveUrl("~/Login.aspx") %>">Login</a>
+                    <a href="<%= ResolveUrl("~/Register.aspx") %>" class="nav-register">Register</a>
+                </asp:PlaceHolder>
 
-                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                                <polyline points="16 17 21 12 16 7"/>
-                                <line x1="21" y1="12" x2="9" y2="12"/>
-                            </svg>
-
-                            <span>Log Out</span>
-                        </asp:LinkButton>
-                    </asp:PlaceHolder>
-
-                    <asp:PlaceHolder ID="phUserNavbar" runat="server" Visible="false">
-
-                        <asp:Label
-                            ID="lblUserFullName"
-                            runat="server"
-                            CssClass="nav-user-name" />
-
-                        <asp:LinkButton
-                            ID="btnUserLogout"
-                            runat="server"
-                            CssClass="nav-logout"
-                            ToolTip="Log Out" OnClick="btnMasterLogout_Click">
-
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 width="18"
-                                 height="18"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                                <polyline points="16 17 21 12 16 7"/>
-                                <line x1="21" y1="12" x2="9" y2="12"/>
-                            </svg>
-
-                            <span>Log Out</span>
-                        </asp:LinkButton>
-
-                    </asp:PlaceHolder>
-
-                    <asp:PlaceHolder ID="phGuestNavbar" runat="server">
-                        <a href="<%= ResolveUrl("~/Login.aspx") %>">Login</a>
-                        <a href="<%= ResolveUrl("~/Register.aspx") %>" class="nav-register">Register</a>
-                    </asp:PlaceHolder>
-                </div>
-            </nav>
-        </div>
+            </div>
+        </nav>
 
         <div id="toast-container" class="toast-container" aria-live="polite"></div>
-        
-        <script src="<%= ResolveUrl("~/Assets/Scripts/ToastScript.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Assets/Scripts/PageLoaderScript.js") %>"></script>
-        
+
         <main>
             <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
         </main>
-        
+
         <div id="pageLoader" class="page-loader" aria-hidden="true" role="status" aria-live="polite">
             <div class="page-loader__box">
                 <div class="page-loader__spinner"></div>
                 <span class="page-loader__text">Please wait...</span>
             </div>
         </div>
+
+        <script src="<%= ResolveUrl("~/Assets/Scripts/ToastScript.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Assets/Scripts/PageLoaderScript.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Assets/Scripts/FormScripts.js") %>"></script>
+
     </form>
 </body>
 </html>
