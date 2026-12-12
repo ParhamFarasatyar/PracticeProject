@@ -123,6 +123,23 @@
                 </div>
 
                 <div class="form-group full-width">
+                    <label for="<%= ddlRole.ClientID %>">Role</label>
+                    <asp:DropDownList ID="ddlRole" runat="server" CssClass="form-control">
+                        <asp:ListItem Text="Select Role" Value="" />
+                        <asp:ListItem Text="Admin" Value="0" />
+                        <asp:ListItem Text="Instructor" Value="1" />
+                        <asp:ListItem Text="Student" Value="2" />
+                    </asp:DropDownList>
+
+                    <asp:RequiredFieldValidator ID="rfvRole" runat="server"
+                        ControlToValidate="ddlRole"
+                        InitialValue=""
+                        ErrorMessage="Please select a role"
+                        Display="Dynamic"
+                        CssClass="validation-message" />
+                </div>
+
+                <div class="form-group full-width">
                     <label for="<%= tboxEmail.ClientID %>">Email Address</label>
                     <email:EmailTextBox
                         ID="tboxEmail"

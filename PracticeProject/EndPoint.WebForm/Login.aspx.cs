@@ -43,7 +43,8 @@ public partial class Login : BasePage
 
             if (user.Role == Role.Admin)
                 RedirectTo("./Administrator.aspx");
-
+            else if (user.Role == Role.Student)
+                RedirectTo("./Students.aspx");
             else
                 RedirectTo("./Instructors.aspx");
         }, this);

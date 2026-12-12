@@ -27,7 +27,7 @@ public partial class Register : BasePage
                 LastName = tboxLastName.Value,
                 Age = tboxAge.Value,
                 Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
-                Role = Role.Instructor,
+                Role = (Role)Convert.ToInt32(ddlRole.SelectedValue),
                 Email = tboxEmail.Value,
                 Password = tboxPassword.Value
             };
@@ -47,6 +47,8 @@ public partial class Register : BasePage
 
             if (createdUser.Role == Role.Instructor)
                 RedirectTo("./Instructors.aspx");
+            else if(createdUser.Role == Role.Student)
+                RedirectTo("./Students.aspx");
             else
                 RedirectTo("./Administrator.aspx");
         }, this);

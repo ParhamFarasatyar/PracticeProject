@@ -73,6 +73,24 @@
                     Display="Dynamic">
                 </asp:RequiredFieldValidator>
 
+                <asp:DropDownList
+                    ID="ddlRole"
+                    runat="server"
+                    CssClass="form-control">
+                    <asp:ListItem Text="Select Role" Value="" />
+                    <asp:ListItem Text="Instructor" Value="1" />
+                    <asp:ListItem Text="Student" Value="2" />
+                </asp:DropDownList>
+                <asp:RequiredFieldValidator
+                    ID="rfvRole"
+                    CssClass="validation-message"
+                    runat="server"
+                    ControlToValidate="ddlRole"
+                    InitialValue=""
+                    ErrorMessage="Please select your role"
+                    Display="Dynamic">
+                </asp:RequiredFieldValidator>
+
                 <email:EmailTextBox
                     ID="tboxEmail"
                     runat="server"

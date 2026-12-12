@@ -109,7 +109,8 @@
                             <asp:DropDownList ID="ddlRole" runat="server" CssClass="form-control">
                                 <asp:ListItem Text="Select Role" Value="" />
                                 <asp:ListItem Text="Admin" Value="0" />
-                                <asp:ListItem Text="User" Value="1" />
+                                <asp:ListItem Text="Instructor" Value="1" />
+                                <asp:ListItem Text="Student" Value="2" />
                             </asp:DropDownList>
                         </div>
 
