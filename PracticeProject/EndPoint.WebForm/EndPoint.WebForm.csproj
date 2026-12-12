@@ -133,6 +133,7 @@
     <Content Include="Assets\Styles\RegisterStyle.css" />
     <Content Include="Global.asax" />
     <Content Include="Register.aspx" />
+    <Content Include="Students.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -261,6 +262,14 @@
     </Compile>
     <Compile Include="Register.aspx.designer.cs">
       <DependentUpon>Register.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StudentBasePage.cs" />
+    <Compile Include="Students.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>Students.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Students.aspx.designer.cs">
+      <DependentUpon>Students.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
