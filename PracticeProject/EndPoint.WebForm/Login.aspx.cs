@@ -45,7 +45,7 @@ public partial class Login : BasePage
                 RedirectTo("./Administrator.aspx");
 
             else
-                RedirectTo("./Users.aspx");
+                RedirectTo("./Instructors.aspx");
         }, this);
     }
 }

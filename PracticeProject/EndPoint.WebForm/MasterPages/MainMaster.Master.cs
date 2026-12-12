@@ -26,11 +26,11 @@ public partial class MainMaster : MasterPage
         }
 
         var isAdmin = user.Role == Role.Admin;
-        var isUser = user.Role == Role.User;
+        var isInstructor = user.Role == Role.Instructor;
 
         phGuestNavbar.Visible = false;
         phAdminNavbar.Visible = isAdmin;
-        phUserNavbar.Visible = isUser;
+        phUserNavbar.Visible = isInstructor;
 
         var fullName = user.FullName ?? "";
 
@@ -54,7 +54,7 @@ public partial class MainMaster : MasterPage
                 hlAdminNavigation.NavigateUrl = "~/Logs.aspx";
             }
         }
-        else if (isUser)
+        else if (isInstructor)
         {
             lblUserFullName.Text = fullName;
         }

@@ -3,7 +3,7 @@ using EndPoint.WebForm.Helpers;
 
 namespace EndPoint.WebForm;
 
-public partial class Users : UserBasePage
+public partial class Instructors : InstructorBasePage
 {
     protected void Page_Load(object sender, EventArgs e)
     {

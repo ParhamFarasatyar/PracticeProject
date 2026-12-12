@@ -27,7 +27,7 @@ public partial class Register : BasePage
                 LastName = tboxLastName.Value,
                 Age = tboxAge.Value,
                 Gender = (Gender)Convert.ToInt32(ddlGender.SelectedValue),
-                Role = Role.User,
+                Role = Role.Instructor,
                 Email = tboxEmail.Value,
                 Password = tboxPassword.Value
             };
@@ -45,8 +45,8 @@ public partial class Register : BasePage
                 $"Hi! Welcome to Practice Project {createdUser.Person.FirstName}",
                 MessageTypes.Success);
 
-            if (createdUser.Role == Role.User)
-                RedirectTo("./Users.aspx");
+            if (createdUser.Role == Role.Instructor)
+                RedirectTo("./Instructors.aspx");
             else
                 RedirectTo("./Administrator.aspx");
         }, this);

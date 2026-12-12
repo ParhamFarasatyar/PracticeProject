@@ -128,7 +128,7 @@
     <Content Include="HomePage.aspx" />
     <Content Include="Login.aspx" />
     <Content Include="Logs.aspx" />
-    <Content Include="Users.aspx" />
+    <Content Include="Instructors.aspx" />
     <Content Include="Assets\Styles\UsersStyle.css" />
     <Content Include="Assets\Styles\RegisterStyle.css" />
     <Content Include="Global.asax" />
@@ -240,15 +240,15 @@
     <Compile Include="MasterPages\MainMaster.Master.designer.cs">
       <DependentUpon>MainMaster.Master</DependentUpon>
     </Compile>
-    <Compile Include="UserBasePage.cs">
+    <Compile Include="InstructorBasePage.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Users.aspx.cs">
-      <DependentUpon>Users.aspx</DependentUpon>
+    <Compile Include="Instructors.aspx.cs">
+      <DependentUpon>Instructors.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Users.aspx.designer.cs">
-      <DependentUpon>Users.aspx</DependentUpon>
+    <Compile Include="Instructors.aspx.designer.cs">
+      <DependentUpon>Instructors.aspx</DependentUpon>
     </Compile>
     <Compile Include="App_Start\AutofacConfig.cs" />
     <Compile Include="Global.asax.cs">

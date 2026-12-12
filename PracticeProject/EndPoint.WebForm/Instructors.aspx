@@ -1,11 +1,11 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="Users.aspx.cs" Inherits="EndPoint.WebForm.Users" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/MainMaster.Master" AutoEventWireup="true" CodeBehind="~/Instructors.aspx.cs" Inherits="EndPoint.WebForm.Instructors" %>
 
 <asp:Content runat="server" ID="HeadSection" ContentPlaceHolderID="HeadContent">
     <link href="./Assets/Styles/UsersStyle.css" rel="stylesheet" />
 </asp:Content>
 
 <asp:Content runat="server" ID="TitleSection" ContentPlaceHolderID="TitleContent">
-    PracticeProject - Users
+    PracticeProject - Instructors
 </asp:Content>
 
 <asp:Content runat="server" ID="UsersContent" ContentPlaceHolderID="MainContent">
@@ -21,7 +21,7 @@
                 </svg>
             </div>
 
-            <h1>Users Page</h1>
+            <h1>Instructors Page</h1>
             <p>Welcome to your personal workspace</p>
         </header>
 
